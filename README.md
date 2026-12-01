@@ -16,7 +16,7 @@ Needs RTX 3060 or better, >32GB RAM, and PCIe 4+ NVMe SSD:
 5. ???
 6. Profit.
 
-## Rules
+## My Rules
 
 Copy `rules\` into OMP, overwriting same-named files and leaving anything else there alone (run from this folder, no admin needed):
 
@@ -24,9 +24,7 @@ Copy `rules\` into OMP, overwriting same-named files and leaving anything else t
 $d = "$env:USERPROFILE\.omp\agent\rules"; New-Item -ItemType Directory -Force $d | Out-Null; Copy-Item .\rules\* $d -Force
 ```
 
-## Maya `DS41`
-
-My best settings tune:
+## My best settings - Maya `DS41`
 
 ```json
  "args": [
@@ -77,4 +75,82 @@ My best settings tune:
   "temperature": 0.9,
   "top_p": 0.95
  },
+```
+
+## My best settings - Strata `Qwen`
+
+### Single requests: Dflash2 drafter
+
+```json
+// Roaming - launch-presets/*.json:
+"draft_vocab": "en",
+"drafting": "dflash2",
+"extra": {
+    "STRATA_HC_REQ8": "1"
+},
+
+// Local - launch/*.json:
+"drafting": "dflash2",
+"user_args": [
+    "--vram-reserve-mib",
+    "960",
+    "--kv-resident",
+    "20480",
+    "--short-read",
+    "128",
+    "--mtp-draft-vocab",
+    "...\\Strata\\mtp\\rt\\draft_vocab_en.bin",
+    "--pool-affinity",
+    "all",
+    "--pool-workers",
+    "23",
+    "--host-core",
+    "last",
+    "--pcie-frac",
+    "0.25",
+    "--spec",
+    "6",
+    "--draft-conf",
+    "0.5"
+],
+```
+
+### Parallel requests: Mtp drafter
+
+```json
+// Roaming - launch-presets/*.json:
+"draft_vocab": "en",
+"drafting": null,
+"extra": {
+    "STRATA_HC_REQ8": "1"
+},
+
+// Local - launch/*.json:
+"drafting": "dflash2",
+"user_args": [
+    "--vram-reserve-mib",
+    "960",
+    "--kv-resident",
+    "20480",
+    "--short-read",
+    "128",
+    "--mtp-q4",
+    "all",
+    "--mtp-hnorm",
+    "stream",
+    "--mtp-draft-vocab",
+    "C:\\Users\\Bob\\AppData\\Local\\Strata\\components\\control\\0.1.70\\data\\draft_vocab_en.bin",
+    "--pool-affinity",
+    "all",
+    "--pool-workers",
+    "23",
+    "--host-core",
+    "last",
+    "--pcie-frac",
+    "0.25",
+    "--spec",
+    "4",
+    "--spec-min-p",
+    "0.7"
+],
 ```
