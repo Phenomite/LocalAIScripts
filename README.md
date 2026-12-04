@@ -126,7 +126,7 @@ $d = "$env:USERPROFILE\.omp\agent\rules"; New-Item -ItemType Directory -Force $d
 },
 
 // Local - launch/*.json:
-"drafting": "dflash2",
+"drafting": "mtp",
 "user_args": [
     "--vram-reserve-mib",
     "960",
