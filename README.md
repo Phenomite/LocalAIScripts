@@ -1,20 +1,18 @@
 # Phenom LocalLLM
 
-Needs RTX 3060 or better, >32GB RAM, and PCIe 4+ NVMe SSD:
+Needs RTX 3060 or better, >=16GB RAM, and PCIe 4+ NVMe SSD:
 
 1. Install:
     - `1-INSTALL-OMP.bat`;
     - `2-INSTALL-STRATA.bat` - pick `BOTH` for easiest next steps.
-2. Run Strata GUI.
+2. Open Strata GUI.
 3. Pick Best Model (examples for 12 Gb VRAM) (or swap for ablated `~/Documents/Strata/Models/`):
     - DeepSeek 4.1 Flash 1017 -> `IQ2_XXS`
     - Qwen3.8 Flash Next -> `IQ3_S`
-4. Start `StrataController.bat`
+4. (Optional) Use `StrataController.bat`
     - `Start Model`
     - `Sync OMP`
     - `Start OMP`
-5. ???
-6. Profit.
 
 ## My Rules
 
@@ -24,7 +22,117 @@ Copy `rules\` into OMP, overwriting same-named files and leaving anything else t
 $d = "$env:USERPROFILE\.omp\agent\rules"; New-Item -ItemType Directory -Force $d | Out-Null; Copy-Item .\rules\* $d -Force
 ```
 
-## My best settings - Maya `DS41`
+## My best settings
+
+System: 3080Ti 12G, 270K Plus, 96GB Samsung DDR5, WD Black 8100 NVMe
+
+- Qwen3.8FN:
+  - ~80–85 tok/s decode, ~1470–1505 tok/s 4K prefill, ~1820 tok/s 16K prefill
+- Qwen4 IQ4_XS:
+  - ~155-160 tok/s decode, ~3800 tok/s 4K prefill, ~4150 tok/s 16K prefill
+
+### Strata `Qwen4-UD-IQ4_XS` with Q8 N-gram (MTP only for now)
+
+`Qwen4-Champ.ps1` or launch json:
+
+```json
+"qwen4_mtp_spec": 4,
+"--mtp-draft-vocab", "...\\Strata\\components\\control\\0.1.75.2\\data\\draft_vocab_en.bin",
+"user_args": [
+    "--vram-reserve-mib",
+    "1088",
+    "--pcie-frac",
+    "0.15",
+    "--mtp-draft-vocab",
+    "...\\Strata\\dflash2\\draft_vocab.bin",
+    "--mtp-q4",
+    "all",
+    "--short-read",
+    "128",
+    "--ple-gguf",
+    "...\\Strata\\Models\\qwen4-35b-a3b\\Qwen4-35B-A3B-PLE-Q8_0.gguf"
+],
+```
+
+### Strata `Qwen3.8-Flash-Next`
+
+#### Single requests: Dflash2 drafter
+
+```json
+// Roaming - launch-presets/*.json:
+"draft_vocab": "en",
+"drafting": "dflash2",
+"extra": {
+    "STRATA_HC_REQ8": "1"
+},
+
+// Local - launch/*.json:
+"drafting": "dflash2",
+"user_args": [
+    "--vram-reserve-mib",
+    "960",
+    "--kv-resident",
+    "20480",
+    "--short-read",
+    "128",
+    "--mtp-draft-vocab",
+    "...\\Strata\\mtp\\rt\\draft_vocab_en.bin",
+    "--pool-affinity",
+    "all",
+    "--pool-workers",
+    "23",
+    "--host-core",
+    "last",
+    "--pcie-frac",
+    "0.25",
+    "--spec",
+    "6",
+    "--draft-conf",
+    "0.5"
+],
+```
+
+#### Parallel requests: Mtp drafter
+
+```json
+// Roaming - launch-presets/*.json:
+"draft_vocab": "en",
+"drafting": null,
+"extra": {
+    "STRATA_HC_REQ8": "1"
+},
+
+// Local - launch/*.json:
+"drafting": "mtp",
+"user_args": [
+    "--vram-reserve-mib",
+    "960",
+    "--kv-resident",
+    "20480",
+    "--short-read",
+    "128",
+    "--mtp-q4",
+    "all",
+    "--mtp-hnorm",
+    "stream",
+    "--mtp-draft-vocab",
+    "C:\\Users\\Bob\\AppData\\Local\\Strata\\components\\control\\0.1.70\\data\\draft_vocab_en.bin",
+    "--pool-affinity",
+    "all",
+    "--pool-workers",
+    "23",
+    "--host-core",
+    "last",
+    "--pcie-frac",
+    "0.25",
+    "--spec",
+    "4",
+    "--spec-min-p",
+    "0.7"
+],
+```
+
+### Maya `DS41`
 
 ```json
  "args": [
@@ -75,82 +183,4 @@ $d = "$env:USERPROFILE\.omp\agent\rules"; New-Item -ItemType Directory -Force $d
   "temperature": 0.9,
   "top_p": 0.95
  },
-```
-
-## My best settings - Strata `Qwen`
-
-### Single requests: Dflash2 drafter
-
-```json
-// Roaming - launch-presets/*.json:
-"draft_vocab": "en",
-"drafting": "dflash2",
-"extra": {
-    "STRATA_HC_REQ8": "1"
-},
-
-// Local - launch/*.json:
-"drafting": "dflash2",
-"user_args": [
-    "--vram-reserve-mib",
-    "960",
-    "--kv-resident",
-    "20480",
-    "--short-read",
-    "128",
-    "--mtp-draft-vocab",
-    "...\\Strata\\mtp\\rt\\draft_vocab_en.bin",
-    "--pool-affinity",
-    "all",
-    "--pool-workers",
-    "23",
-    "--host-core",
-    "last",
-    "--pcie-frac",
-    "0.25",
-    "--spec",
-    "6",
-    "--draft-conf",
-    "0.5"
-],
-```
-
-### Parallel requests: Mtp drafter
-
-```json
-// Roaming - launch-presets/*.json:
-"draft_vocab": "en",
-"drafting": null,
-"extra": {
-    "STRATA_HC_REQ8": "1"
-},
-
-// Local - launch/*.json:
-"drafting": "mtp",
-"user_args": [
-    "--vram-reserve-mib",
-    "960",
-    "--kv-resident",
-    "20480",
-    "--short-read",
-    "128",
-    "--mtp-q4",
-    "all",
-    "--mtp-hnorm",
-    "stream",
-    "--mtp-draft-vocab",
-    "C:\\Users\\Bob\\AppData\\Local\\Strata\\components\\control\\0.1.70\\data\\draft_vocab_en.bin",
-    "--pool-affinity",
-    "all",
-    "--pool-workers",
-    "23",
-    "--host-core",
-    "last",
-    "--pcie-frac",
-    "0.25",
-    "--spec",
-    "4",
-    "--spec-min-p",
-    "0.7"
-],
 ```

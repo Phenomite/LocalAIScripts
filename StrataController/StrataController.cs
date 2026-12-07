@@ -21,9 +21,9 @@ using System.Windows.Forms;
 [assembly: System.Reflection.AssemblyCompany("Phenomite")]
 [assembly: System.Reflection.AssemblyProduct("Strata Controller")]
 [assembly: System.Reflection.AssemblyCopyright("Copyright (c) 2026 Phenomite")]
-[assembly: System.Reflection.AssemblyVersion("1.0.0.3")]
-[assembly: System.Reflection.AssemblyFileVersion("1.0.0.3")]
-[assembly: System.Reflection.AssemblyInformationalVersion("1.0.3")]
+[assembly: System.Reflection.AssemblyVersion("1.0.0.4")]
+[assembly: System.Reflection.AssemblyFileVersion("1.0.0.4")]
+[assembly: System.Reflection.AssemblyInformationalVersion("1.0.4")]
 [assembly: ComVisible(false)]
 
 namespace StrataControllerApp {
@@ -31,16 +31,20 @@ namespace StrataControllerApp {
     internal enum PillKind { Neutral, Ok, Warn, Err }
     internal enum BtnTone { Neutral, Primary, Accent, Warning, Danger }
 
-    internal sealed class ModelInfo { public string Family, FamilyTitle, Model, Display; }
-    internal sealed class ThinkingProfile { public string Key, DefaultLevel; public string[] UiLevels, Efforts; }
+    internal sealed class PresetInfo {
+        public string Name, ConfigPath, Family, Model, Context, Speed;
+        public int Port;
+        public bool HasPrimaryFile;
+    }
+
     internal sealed class PendingOmpSyncInfo {
-        public ModelInfo Info;
         public string Level, ConfigPath, OriginalConfigText;
         public bool HadOriginalConfig;
     }
+
     internal sealed class PollSnapshot {
         public bool HasEngine, Serving;
-        public int EnginePid;
+        public int EnginePid, Port;
         public string EngineName, LoadedModelId, RamText;
         public int RamPct;
     }
@@ -741,7 +745,7 @@ namespace StrataControllerApp {
             } catch { return false; }
         }
 
-        public static void UpdatePidFile(int addPid, long addStartFt, int removePid) {
+public static void UpdatePidFile(int addPid, long addStartFt, int removePid) {
             lock (PidLock) {
                 try {
                     Directory.CreateDirectory(LogsDir);
@@ -797,14 +801,19 @@ namespace StrataControllerApp {
     }
 
     internal sealed class StrataControllerForm : Form {
-        private const string LocalModelsUrl = "http://127.0.0.1:8080/v1/models";
-        private static readonly string[] EngineProcNames = { "strata-hy4", "strata-dsv41", "strata-inkling", "strata-server", "strata" };
-        private static readonly string[] StopProcNames   = { "strata-hy4", "strata-dsv41", "strata-inkling", "strata-server", "strata-vision", "strata" };
-        private static readonly Dictionary<string, string> FamilyTitles = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
-            { "deepseek41", "DeepSeek V4.1-Flash" }, { "hy4-flash", "Tencent Hy4-Flash" },
-            { "coder", "Qwen3.8 Coder" }, { "gyro", "Qwen3.8 Gyro" },
-            { "swift", "Qwen3.8 Swift 1.5" }, { "unsloth", "Qwen3.8 Unsloth" },
-            { "nvfp4", "Qwen3.8 NVFP4" }, { "qwen36", "Qwen3.6-35B-A3B" }
+        private const int DefaultPort = 8080;
+        private static readonly string[] ThinkingUiLevels = { "auto", "off", "low", "medium", "high", "xhigh", "max" };
+        private static readonly string[] ThinkingEfforts  = { "low", "medium", "high", "xhigh", "max" };
+        private static readonly string[] IgnoredPresetSuffixes = {
+            ".tune.json", ".state.json", ".runtime.json", ".metrics.json",
+            ".bench.json", ".benchmark.json", ".status.json", ".lock.json",
+            ".pid.json", ".meta.json", ".probe.json", ".log.json",
+            ".tmp.json", ".bak.json"
+        };
+        private static readonly string[] NonEngineProcNames = {
+            "strata-desktop", "strata-app", "strata-gui", "strata-tray",
+            "strata-updater", "strata-installer", "strata-setup",
+            "strata-controller", "stratacontroller"
         };
 
         private readonly Font fontHead = new Font("Segoe UI Semibold", 8f);
@@ -813,16 +822,15 @@ namespace StrataControllerApp {
         private readonly Font fontBold = new Font("Segoe UI Semibold", 9.5f);
         private readonly Font fontMono = new Font("Consolas", 9f);
 
-        private readonly JavaScriptSerializer json = new JavaScriptSerializer();
         private readonly IPGlobalProperties ipProps = IPGlobalProperties.GetIPGlobalProperties();
         private readonly Microsoft.VisualBasic.Devices.ComputerInfo compInfo = new Microsoft.VisualBasic.Devices.ComputerInfo();
         private HttpClient localHttp = new HttpClient(new HttpClientHandler { UseProxy = false }) { Timeout = TimeSpan.FromMilliseconds(500) };
         private CancellationTokenSource closeCts = new CancellationTokenSource();
 
-        private readonly string userProfile, strataLocalDir, launchDir, installDir, ompAgentDir, launchLogPath, cmdLogPath;
-        private readonly Dictionary<string, ModelInfo> modelMap = new Dictionary<string, ModelInfo>(StringComparer.OrdinalIgnoreCase);
-        private readonly List<string> modelKeys = new List<string>();
-        private string initialThinking = "medium", lastThinkingKey = "", currentEngineLog = "";
+        private readonly string userProfile, strataLocalDir, launchDir, localPresetsDir, roamingPresetsDir, ompAgentDir, launchLogPath, cmdLogPath;
+        private readonly Dictionary<string, PresetInfo> presetMap = new Dictionary<string, PresetInfo>(StringComparer.OrdinalIgnoreCase);
+        private readonly List<string> presetKeys = new List<string>();
+        private string initialThinking = "medium", currentEngineLog = "";
 
         private Icon appIcon;
         private ToolTip toolTip;
@@ -831,7 +839,7 @@ namespace StrataControllerApp {
         private StatusHeader statusHeader;
         private StatusPill pillRam, pillEndpoint;
         private ThemeToggle themeToggle;
-        private ThemedCombo cmbModel, cmbCtx, cmbSpeed, cmbPleIo, cmbVramReserve, cmbThinking;
+        private ThemedCombo cmbPreset, cmbCtx, cmbSpeed, cmbPleIo, cmbVramReserve, cmbThinking;
         private InputWrap wrapPreset;
         private LogWrap logWrap;
         private ToggleCheck chkOmpContinue;
@@ -839,14 +847,14 @@ namespace StrataControllerApp {
         private RoundButton btnStart, btnStop, btnForceStop, btnTune, btnWireOmp, btnRunOmp, btnOpenLog;
         private System.Windows.Forms.Timer pollTimer;
 
-        private bool suppressThinkingSync, isPrompting, isPolling, resourcesDisposed;
+        private bool suppressThinkingSync, isPrompting, isPolling, isRefreshingPresets, refreshPresetsOnLaunchExit, resourcesDisposed;
         private long engineLogPos, launchLogPos, cmdLogPos, launchStartFt, actionStartFt;
         private Process launchProc, actionProc;
         private LogSink launchSink, actionSink;
         private PendingOmpSyncInfo pendingOmpSync;
         private Action pendingLaunchNext;
         private Action<bool> pendingActionNext;
-        private int lastSyncedEnginePid = -1;
+        private int activePort = DefaultPort, lastSyncedEnginePid = -1;
 
         public StrataControllerForm() {
             using (Graphics g = CreateGraphics()) {
@@ -858,12 +866,13 @@ namespace StrataControllerApp {
             string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
             SetupEnvironmentPath(userProfile, localAppData, appData);
 
-            strataLocalDir = Path.Combine(localAppData, "Strata");
-            launchDir      = Path.Combine(strataLocalDir, "launch");
-            installDir     = Path.Combine(strataLocalDir, "install");
-            ompAgentDir    = Path.Combine(Path.Combine(userProfile, ".omp"), "agent");
-            launchLogPath  = Path.Combine(Program.LogsDir, "strata_gui_launch.log");
-            cmdLogPath     = Path.Combine(Program.LogsDir, "strata_gui_cmd.log");
+            strataLocalDir    = Path.Combine(localAppData, "Strata");
+            launchDir         = Path.Combine(strataLocalDir, "launch");
+            localPresetsDir   = Path.Combine(strataLocalDir, "launch-presets");
+            roamingPresetsDir = Path.Combine(Path.Combine(appData, "Strata"), "launch-presets");
+            ompAgentDir       = Path.Combine(Path.Combine(userProfile, ".omp"), "agent");
+            launchLogPath     = Path.Combine(Program.LogsDir, "strata_gui_launch.log");
+            cmdLogPath        = Path.Combine(Program.LogsDir, "strata_gui_cmd.log");
             try { File.WriteAllText(launchLogPath, "", Program.Utf8NoBom); } catch { }
             try { File.WriteAllText(cmdLogPath, "", Program.Utf8NoBom); } catch { }
 
@@ -949,192 +958,147 @@ namespace StrataControllerApp {
             return (!File.Exists(yml) && File.Exists(yaml)) ? yaml : yml;
         }
 
-        private static bool PathExists(string path) { return !string.IsNullOrEmpty(path) && (File.Exists(path) || Directory.Exists(path)); }
         private static Dictionary<string, object> AsDict(object obj) { return obj as Dictionary<string, object>; }
-        private static string GetJsonStr(Dictionary<string, object> d, string k) { object v; return (d != null && d.TryGetValue(k, out v) && v != null) ? v.ToString() : ""; }
-        private static bool GetJsonBool(Dictionary<string, object> d, string k) { object v; return d != null && d.TryGetValue(k, out v) && v is bool && (bool)v; }
 
-        private static ModelInfo ResolveModelInfo(string rawModel, string rawFamily) {
-            string m = Regex.Replace(Regex.Replace((rawModel ?? "").Trim(), @"^strata-", "", RegexOptions.IgnoreCase), @"\.(?:json|strata)$", "", RegexOptions.IgnoreCase).ToLowerInvariant();
-            string f = (rawFamily ?? "").Trim().ToLowerInvariant();
-            if (f == "hy4" || f == "hy4_flash" || f == "hy4flash" || f == "hunyuan4" || f == "tencent-hy4-flash")
-                f = "hy4-flash";
+        private static string GetJsonStr(Dictionary<string, object> d, string k) {
+            object v;
+            return (d != null && d.TryGetValue(k, out v) && v != null) ? v.ToString().Trim() : "";
+        }
 
-            Match match;
-            if ((match = Regex.Match(m, @"^deepseek-v4\.1-flash-(.+)$", RegexOptions.IgnoreCase)).Success) {
-                m = match.Groups[1].Value; f = "deepseek41";
-            } else if (Regex.IsMatch(m, @"^(?:tencent[-/])?hy4(?:[-_]?flash)?(?:-strata)?$", RegexOptions.IgnoreCase)) {
-                f = "hy4-flash";
-            } else if ((match = Regex.Match(m, @"^(?:tencent[-/])?hy4(?:[-_]?flash)?[-_](.+?)(?:-strata)?$", RegexOptions.IgnoreCase)).Success) {
-                m = match.Groups[1].Value; f = "hy4-flash";
-            } else if ((match = Regex.Match(m, @"^qwen3\.6-(?:35b-a3b-)?(.+)$", RegexOptions.IgnoreCase)).Success) {
-                m = match.Groups[1].Value; if (string.IsNullOrEmpty(f)) f = "qwen36";
-            } else {
-                m = Regex.Replace(m, @"^qwen3\.8-flash-next-", "", RegexOptions.IgnoreCase);
-                if ((match = Regex.Match(m, @"^gyro-(.+)$", RegexOptions.IgnoreCase)).Success) {
-                    m = match.Groups[1].Value; f = "gyro";
-                } else if ((match = Regex.Match(m, @"^(coder|swift|unsloth|nvfp4|qwen36)-(.+)$", RegexOptions.IgnoreCase)).Success) {
-                    if (string.IsNullOrEmpty(f)) f = match.Groups[1].Value;
-                    m = match.Groups[2].Value;
+        private static int GetJsonPort(Dictionary<string, object> d, string k) {
+            string s = GetJsonStr(d, k);
+            int p;
+            return (int.TryParse(s, out p) && p > 0 && p <= 65535) ? p : 0;
+        }
+
+        private static string NormalizeModelToken(string raw) {
+            string s = (raw ?? "").Trim();
+            s = Regex.Replace(s, @"^strata-", "", RegexOptions.IgnoreCase);
+            s = Regex.Replace(s, @"\.(?:json|strata)$", "", RegexOptions.IgnoreCase);
+            return s.Trim();
+        }
+
+        private static string ResolveThinkingChoice(string choice) {
+            string c = (choice ?? "").Trim().ToLowerInvariant();
+            if (Array.IndexOf(ThinkingUiLevels, c) >= 0) return c;
+            if (c == "minimal") return "off";
+            return "medium";
+        }
+
+        private static bool TryParsePresetFileName(string fileName, out string presetName, out bool isChoicesSidecar) {
+            presetName = null;
+            isChoicesSidecar = false;
+            if (string.IsNullOrEmpty(fileName)) return false;
+            if (fileName.StartsWith(".", StringComparison.Ordinal)) return false;
+            if (!fileName.EndsWith(".json", StringComparison.OrdinalIgnoreCase)) return false;
+
+            if (fileName.EndsWith(".choices.json", StringComparison.OrdinalIgnoreCase)) {
+                presetName = fileName.Substring(0, fileName.Length - ".choices.json".Length).Trim();
+                isChoicesSidecar = true;
+                return !string.IsNullOrEmpty(presetName);
+            }
+            foreach (string suffix in IgnoredPresetSuffixes) {
+                if (fileName.EndsWith(suffix, StringComparison.OrdinalIgnoreCase)) return false;
+            }
+            presetName = Path.GetFileNameWithoutExtension(fileName).Trim();
+            return !string.IsNullOrEmpty(presetName);
+        }
+
+        private static void PopulatePresetMetadata(PresetInfo info, Dictionary<string, object> d, int depth) {
+            if (info == null || d == null || depth > 2) return;
+
+            if (string.IsNullOrEmpty(info.Family)) info.Family = GetJsonStr(d, "family");
+            if (string.IsNullOrEmpty(info.Model)) {
+                string m = GetJsonStr(d, "model");
+                if (string.IsNullOrEmpty(m)) m = GetJsonStr(d, "model_id");
+                if (string.IsNullOrEmpty(m)) m = GetJsonStr(d, "id");
+                info.Model = m;
+            }
+            if (string.IsNullOrEmpty(info.Context)) {
+                string c = GetJsonStr(d, "context");
+                if (string.IsNullOrEmpty(c)) c = GetJsonStr(d, "ctx");
+                if (string.IsNullOrEmpty(c)) c = GetJsonStr(d, "context_length");
+                info.Context = c;
+            }
+            if (string.IsNullOrEmpty(info.Speed)) info.Speed = GetJsonStr(d, "speed");
+            if (info.Port <= 0) info.Port = GetJsonPort(d, "port");
+
+            object argsObj;
+            if (d.TryGetValue("args", out argsObj) && argsObj is object[]) {
+                object[] jArgs = (object[])argsObj;
+                for (int i = 0; i < jArgs.Length; i++) {
+                    string a = jArgs[i] != null ? jArgs[i].ToString().Trim() : "";
+                    string next = (i + 1 < jArgs.Length && jArgs[i + 1] != null) ? jArgs[i + 1].ToString().Trim() : "";
+                    if (string.IsNullOrEmpty(info.Family)) {
+                        if (a == "--family" && !string.IsNullOrEmpty(next)) info.Family = next;
+                        else if (a.StartsWith("--family=", StringComparison.Ordinal)) info.Family = a.Substring(9);
+                    }
+                    if (string.IsNullOrEmpty(info.Model)) {
+                        if (a == "--model" && !string.IsNullOrEmpty(next)) info.Model = next;
+                        else if (a.StartsWith("--model=", StringComparison.Ordinal)) info.Model = a.Substring(8);
+                    }
+                    if (string.IsNullOrEmpty(info.Context)) {
+                        if ((a == "--context" || a == "--ctx-size") && !string.IsNullOrEmpty(next)) info.Context = next;
+                        else if (a.StartsWith("--context=", StringComparison.Ordinal)) info.Context = a.Substring(10);
+                        else if (a.StartsWith("--ctx-size=", StringComparison.Ordinal)) info.Context = a.Substring(11);
+                    }
+                    if (string.IsNullOrEmpty(info.Speed)) {
+                        if (a == "--speed" && !string.IsNullOrEmpty(next)) info.Speed = next;
+                        else if (a.StartsWith("--speed=", StringComparison.Ordinal)) info.Speed = a.Substring(8);
+                    }
+                    if (info.Port <= 0) {
+                        int p = 0;
+                        if (a == "--port" && int.TryParse(next, out p) && p > 0 && p <= 65535) info.Port = p;
+                        else if (a.StartsWith("--port=", StringComparison.Ordinal) && int.TryParse(a.Substring(7), out p) && p > 0 && p <= 65535) info.Port = p;
+                    }
                 }
             }
-            if (string.IsNullOrEmpty(f)) {
-                if (Regex.IsMatch(m, @"^(ist-?a?-?das|deepseek|dsv41)|bpw$", RegexOptions.IgnoreCase)) f = "deepseek41";
-                else if (Regex.IsMatch(m, @"^(?:hy4|sq-(?:64|96|128)(?:-strata)?$)", RegexOptions.IgnoreCase)) f = "hy4-flash";
-                else if (Regex.IsMatch(m, @"^iq1_m$", RegexOptions.IgnoreCase)) f = "coder";
-                else if (Regex.IsMatch(m, @"^gyro-", RegexOptions.IgnoreCase)) f = "gyro";
-                else if (Regex.IsMatch(m, @"^nvfp4", RegexOptions.IgnoreCase)) f = "nvfp4";
-                else if (Regex.IsMatch(m, @"^(ud-|q8_0)", RegexOptions.IgnoreCase)) f = "unsloth";
-                else f = "qwen";
+
+            foreach (string nestedKey in new[] { "choices", "preset", "launch", "config" }) {
+                object sub;
+                if (d.TryGetValue(nestedKey, out sub)) {
+                    Dictionary<string, object> subDict = AsDict(sub);
+                    if (subDict != null) PopulatePresetMetadata(info, subDict, depth + 1);
+                }
             }
-            if (f == "hy4-flash")
-                m = Regex.Replace(m, @"-strata$", "", RegexOptions.IgnoreCase);
-
-            string fTitle;
-            if (!FamilyTitles.TryGetValue(f, out fTitle)) fTitle = "Qwen3.8-Flash-Next";
-            return new ModelInfo { Family = f, FamilyTitle = fTitle, Model = m, Display = string.Format("[{0}]  {1}", fTitle, m) };
         }
 
-        private static ThinkingProfile GetThinkingProfile(string family) {
-            if (family == "deepseek41")
-                return new ThinkingProfile { Key = "deepseek41", UiLevels = new[] { "auto", "off", "low", "medium", "high", "max" }, Efforts = new[] { "low", "medium", "high", "max" }, DefaultLevel = "high" };
-            if (family == "hy4-flash")
-                return new ThinkingProfile { Key = "hy4-flash", UiLevels = new[] { "auto", "off", "low", "medium", "high" }, Efforts = new[] { "low", "medium", "high" }, DefaultLevel = "high" };
-            if (family == "qwen36")
-                return new ThinkingProfile { Key = "qwen36", UiLevels = new[] { "auto", "off", "low", "medium", "high" }, Efforts = new[] { "low", "medium", "high" }, DefaultLevel = "medium" };
-            return new ThinkingProfile { Key = "qwen38", UiLevels = new[] { "auto", "off", "low", "medium", "xhigh" }, Efforts = new[] { "low", "medium", "xhigh" }, DefaultLevel = "medium" };
-        }
-
-        private static string ResolveThinkingChoice(string choice, ThinkingProfile prof) {
-            string c = (choice ?? "").Trim().ToLowerInvariant(), mapped = prof.DefaultLevel;
-            if (Array.IndexOf(prof.UiLevels, c) >= 0) return c;
-            if (c == "minimal") mapped = "off";
-            else if (c == "high") mapped = Array.IndexOf(prof.UiLevels, "xhigh") >= 0 ? "xhigh" : "high";
-            else if (c == "xhigh") mapped = Array.IndexOf(prof.UiLevels, "high") >= 0 ? "high" : "xhigh";
-            else if (c == "max") mapped = Array.IndexOf(prof.UiLevels, "xhigh") >= 0 ? "xhigh" : (Array.IndexOf(prof.UiLevels, "high") >= 0 ? "high" : prof.DefaultLevel);
-            return Array.IndexOf(prof.UiLevels, mapped) >= 0 ? mapped : prof.DefaultLevel;
-        }
-
-        private List<ModelInfo> DiscoverReadyModelsBackground() {
-            Dictionary<string, ModelInfo> foundMap = new Dictionary<string, ModelInfo>(StringComparer.OrdinalIgnoreCase);
-            List<ModelInfo> ordered = new List<ModelInfo>();
-            Action<ModelInfo> addInfo = delegate(ModelInfo info) {
-                if (info != null && !foundMap.ContainsKey(info.Display)) { foundMap[info.Display] = info; ordered.Add(info); }
-            };
-            Action<string, string> addMod = delegate(string mod, string fam) {
-                if (!string.IsNullOrEmpty(mod)) addInfo(ResolveModelInfo(mod, fam));
-            };
-
-            string strataExe = FindCommandOnPath("strata");
-            if (!string.IsNullOrEmpty(strataExe)) {
-                try {
-                    using (Process p = Process.Start(BuildToolStartInfo(strataExe, "models list --installed --output json", false, false, null))) {
-                        if (p != null) {
-                            StringBuilder outBuf = new StringBuilder();
-                            Thread tOut = new Thread(delegate() { try { outBuf.Append(p.StandardOutput.ReadToEnd()); } catch { } }) { IsBackground = true };
-                            Thread tErr = new Thread(delegate() { try { p.StandardError.ReadToEnd(); } catch { } }) { IsBackground = true };
-                            tOut.Start(); tErr.Start();
-                            if (!p.WaitForExit(8000)) { try { if (!p.HasExited) p.Kill(); } catch { } }
-                            tOut.Join(500);
-                            string cliJson = outBuf.ToString();
-                            int brace = cliJson.IndexOf('{'), bracket = cliJson.IndexOf('[');
-                            int start = (brace >= 0 && (bracket < 0 || brace < bracket)) ? brace : bracket;
-                            if (start >= 0) {
-                                JavaScriptSerializer bgJson = new JavaScriptSerializer();
-                                object parsed = bgJson.DeserializeObject(cliJson.Substring(start));
-                                object[] items = parsed as object[];
-                                Dictionary<string, object> root = AsDict(parsed);
-                                if (root != null) {
-                                    object listObj;
-                                    items = (root.TryGetValue("models", out listObj) || root.TryGetValue("items", out listObj)) ? listObj as object[] : new object[] { root };
-                                }
-                                if (items != null) {
-                                    foreach (object itemObj in items) {
-                                        Dictionary<string, object> it = AsDict(itemObj);
-                                        if (it != null && (GetJsonStr(it, "component_status") == "present" || GetJsonBool(it, "ready"))) {
-                                            string id = GetJsonStr(it, "model");
-                                            if (string.IsNullOrEmpty(id)) id = GetJsonStr(it, "model_id");
-                                            if (string.IsNullOrEmpty(id)) id = GetJsonStr(it, "id");
-                                            addMod(id, GetJsonStr(it, "family"));
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                } catch { }
-            }
-
+        private List<PresetInfo> DiscoverPresetsBackground() {
+            Dictionary<string, PresetInfo> found = new Dictionary<string, PresetInfo>(StringComparer.OrdinalIgnoreCase);
             JavaScriptSerializer fsJson = new JavaScriptSerializer();
-            HashSet<string> rootSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            List<string> dataRoots = new List<string>();
-            foreach (string r in new[] {
-                strataLocalDir, Path.Combine(strataLocalDir, "Strata-data"), Path.Combine(userProfile, @".strata\Strata-data"),
-                Path.Combine(userProfile, "Strata"), Path.Combine(userProfile, "Strata-data"), Path.Combine(userProfile, @"Documents\Strata")
-            }) if (!string.IsNullOrEmpty(r) && rootSet.Add(r)) dataRoots.Add(r);
 
-            foreach (string cfgFile in new[] {
-                Path.Combine(strataLocalDir, "settings.json"), Path.Combine(strataLocalDir, "app-settings.json"), Path.Combine(userProfile, @".config\strata\settings.json")
-            }) {
-                if (!File.Exists(cfgFile)) continue;
-                try {
-                    Dictionary<string, object> c = AsDict(fsJson.DeserializeObject(File.ReadAllText(cfgFile, Encoding.UTF8)));
-                    foreach (string key in new[] { "data_dir", "models_dir" }) {
-                        string p = GetJsonStr(c, key);
-                        if (!string.IsNullOrEmpty(p) && rootSet.Add(p)) dataRoots.Add(p);
-                    }
-                } catch { }
-            }
-
-            HashSet<string> readyPacks = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach (string root in dataRoots) {
-                string pkDir = Path.Combine(root, "packs");
-                if (!Directory.Exists(pkDir)) continue;
-                try {
-                    foreach (string sub in Directory.EnumerateDirectories(pkDir)) {
-                        bool hasFiles = false;
-                        try { using (IEnumerator<string> en = Directory.EnumerateFiles(sub).GetEnumerator()) hasFiles = en.MoveNext(); } catch { }
-                        if (hasFiles) {
-                            string name = Path.GetFileName(sub);
-                            ModelInfo packInfo = ResolveModelInfo(name, "");
-                            readyPacks.Add(name);
-                            if (packInfo != null && !string.IsNullOrEmpty(packInfo.Model))
-                                readyPacks.Add(packInfo.Family + ":" + packInfo.Model);
-                            addInfo(packInfo);
-                        }
-                    }
-                } catch { }
-            }
-
-            foreach (string dir in new[] { installDir, launchDir }) {
-                if (!Directory.Exists(dir)) continue;
+            foreach (string dir in new[] { launchDir, localPresetsDir, roamingPresetsDir }) {
+                if (string.IsNullOrEmpty(dir) || !Directory.Exists(dir)) continue;
                 try {
                     foreach (string fPath in Directory.EnumerateFiles(dir, "*.json")) {
+                        string presetName;
+                        bool isChoices;
+                        if (!TryParsePresetFileName(Path.GetFileName(fPath), out presetName, out isChoices)) continue;
+
+                        PresetInfo info;
+                        if (!found.TryGetValue(presetName, out info)) {
+                            info = new PresetInfo { Name = presetName, ConfigPath = fPath, Port = 0, HasPrimaryFile = !isChoices };
+                            found[presetName] = info;
+                        } else if (!isChoices && !info.HasPrimaryFile) {
+                            info.ConfigPath = fPath;
+                            info.HasPrimaryFile = true;
+                        }
+
                         try {
                             Dictionary<string, object> j = AsDict(fsJson.DeserializeObject(File.ReadAllText(fPath, Encoding.UTF8)));
-                            if (j == null) continue;
-                            string baseName = Path.GetFileNameWithoutExtension(fPath);
-                            bool packOk = false;
-                            object argsObj;
-                            if (j.TryGetValue("args", out argsObj) && argsObj is object[]) {
-                                object[] jArgs = (object[])argsObj;
-                                for (int i = 0; i < jArgs.Length; i++) {
-                                    string arg = jArgs[i] != null ? jArgs[i].ToString() : "";
-                                    if (arg == "--pack" && i + 1 < jArgs.Length && jArgs[i + 1] != null && PathExists(jArgs[i + 1].ToString())) { packOk = true; break; }
-                                    if (arg.StartsWith("--pack=", StringComparison.Ordinal) && PathExists(arg.Substring(7))) { packOk = true; break; }
-                                }
-                            }
-                            string mName = GetJsonStr(j, "model");
-                            if (string.IsNullOrEmpty(mName) && baseName.StartsWith("strata-", StringComparison.OrdinalIgnoreCase)) mName = baseName;
-                            if (!string.IsNullOrEmpty(mName)) {
-                                ModelInfo info = ResolveModelInfo(mName, GetJsonStr(j, "family"));
-                                if (packOk || readyPacks.Contains(info.Model) || readyPacks.Contains(info.Family + ":" + info.Model) || File.Exists(Path.Combine(launchDir, baseName + ".engine.log")) || PathExists(GetJsonStr(j, "model_path")))
-                                    addInfo(info);
-                            }
+                            PopulatePresetMetadata(info, j, 0);
                         } catch { }
                     }
                 } catch { }
             }
+
+            List<PresetInfo> ordered = new List<PresetInfo>(found.Values);
+            foreach (PresetInfo info in ordered) {
+                if (info.Port <= 0) info.Port = DefaultPort;
+            }
+            ordered.Sort(delegate(PresetInfo a, PresetInfo b) {
+                return StringComparer.OrdinalIgnoreCase.Compare(a.Name, b.Name);
+            });
             return ordered;
         }
 
@@ -1168,9 +1132,9 @@ namespace StrataControllerApp {
                     } catch { }
                 }
             }
-            if (!string.IsNullOrEmpty(found)) initialThinking = found;
+            if (!string.IsNullOrEmpty(found)) initialThinking = ResolveThinkingChoice(found);
         }
-        
+
         private CardPanel MakeCard(float[] cols, bool autoSize, Padding pad) {
             CardPanel c = new CardPanel {
                 ColumnCount = cols.Length, Dock = autoSize ? DockStyle.Top : DockStyle.Fill, AutoSize = autoSize,
@@ -1228,6 +1192,7 @@ namespace StrataControllerApp {
             try { appIcon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); if (appIcon != null) Icon = appIcon; } catch { }
             AutoScaleMode = AutoScaleMode.None;
             DoubleBuffered = true;
+            KeyPreview = true;
             Size = new Size(Ui.S(960), Ui.S(680));
             MinimumSize = new Size(Ui.S(860), Ui.S(560));
             StartPosition = FormStartPosition.CenterScreen;
@@ -1276,35 +1241,35 @@ namespace StrataControllerApp {
             rootGrid.Controls.Add(cardStatus, 0, 0);
             rootGrid.SetColumnSpan(cardStatus, 2);
 
-            // Row 1 Left: MODEL & PRESET (58%, 3 cols: 32/38/30, mirrored 5-row rhythm)
-            CardPanel cardModel = MakeCard(new[] { 32f, 38f, 30f }, true, cardPad);
-            cardModel.RowCount = 5;
-            cardModel.Margin = new Padding(0, 0, Ui.S(6), Ui.S(10));
-            cardModel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            cardModel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            cardModel.RowStyles.Add(new RowStyle(SizeType.Absolute, inputH));
-            cardModel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            cardModel.RowStyles.Add(new RowStyle(SizeType.Absolute, inputH));
-            AddHead(cardModel, "MODEL & PRESET", 3);
-            AddFieldLbl(cardModel, "Model", 0, 1, 2, 3, 0);
-            AddFieldLbl(cardModel, "Speed (DS41)", 2, 1, 1, 3, 0);
-            cmbModel = new ThemedCombo(false, fontUI);
-            cmbSpeed = new ThemedCombo(false, fontUI);
-            cmbSpeed.SetItems(new[] { "full", "faster" }, "full");
-            PlaceField(cardModel, cmbModel, 0, 2, 2, 3, inputH);
-            PlaceField(cardModel, cmbSpeed, 2, 2, 1, 3, inputH);
-            AddFieldLbl(cardModel, "Context", 0, 3, 1, 3, Ui.S(9));
-            AddFieldLbl(cardModel, "Preset (--save-preset)", 1, 3, 2, 3, Ui.S(9));
+            // Row 1 Left: LAUNCH PRESET (58%, 3 cols: 32/38/30, mirrored 5-row rhythm)
+            CardPanel cardPreset = MakeCard(new[] { 32f, 38f, 30f }, true, cardPad);
+            cardPreset.RowCount = 5;
+            cardPreset.Margin = new Padding(0, 0, Ui.S(6), Ui.S(10));
+            cardPreset.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            cardPreset.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            cardPreset.RowStyles.Add(new RowStyle(SizeType.Absolute, inputH));
+            cardPreset.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            cardPreset.RowStyles.Add(new RowStyle(SizeType.Absolute, inputH));
+            AddHead(cardPreset, "LAUNCH PRESET", 3);
+            AddFieldLbl(cardPreset, "Launch Preset (F5 to refresh)", 0, 1, 2, 3, 0);
+            AddFieldLbl(cardPreset, "Speed Override", 2, 1, 1, 3, 0);
+            cmbPreset = new ThemedCombo(false, fontUI);
+            cmbSpeed  = new ThemedCombo(false, fontUI);
+            cmbSpeed.SetItems(new[] { "preset", "full", "faster" }, "preset");
+            PlaceField(cardPreset, cmbPreset, 0, 2, 2, 3, inputH);
+            PlaceField(cardPreset, cmbSpeed,  2, 2, 1, 3, inputH);
+            AddFieldLbl(cardPreset, "Context Override", 0, 3, 1, 3, Ui.S(9));
+            AddFieldLbl(cardPreset, "Preset Name (--preset / --save-preset)", 1, 3, 2, 3, Ui.S(9));
             cmbCtx = new ThemedCombo(true, fontUI);
-            cmbCtx.SetItems(new[] { "256k", "128k", "64k", "32k", "16k", "8k" }, "256k");
-            wrapPreset = new InputWrap("e.g. ds41-coder-256", fontUI);
+            cmbCtx.SetItems(new[] { "preset", "256k", "128k", "64k", "32k", "16k", "8k" }, "preset");
+            wrapPreset = new InputWrap("e.g. qwen4-ud-iq4_xs-256k", fontUI);
             txtPreset = wrapPreset.Box;
-            PlaceField(cardModel, cmbCtx, 0, 4, 1, 3, inputH);
-            PlaceField(cardModel, wrapPreset, 1, 4, 2, 3, inputH);
-            cardModel.ResumeLayout(false);
-            rootGrid.Controls.Add(cardModel, 0, 1);
+            PlaceField(cardPreset, cmbCtx,     0, 4, 1, 3, inputH);
+            PlaceField(cardPreset, wrapPreset, 1, 4, 2, 3, inputH);
+            cardPreset.ResumeLayout(false);
+            rootGrid.Controls.Add(cardPreset, 0, 1);
 
-            // Row 1 Right: ENGINE & OMP (42%, 2 cols: 46/54, mirrored 5-row rhythm)
+            // Row 1 Right: ENGINE & OMP OPTIONS (42%, 2 cols: 46/54, mirrored 5-row rhythm)
             CardPanel cardOpts = MakeCard(new[] { 46f, 54f }, true, cardPad);
             cardOpts.RowCount = 5;
             cardOpts.Margin = new Padding(Ui.S(6), 0, 0, Ui.S(10));
@@ -1320,13 +1285,16 @@ namespace StrataControllerApp {
             cmbPleIo.SetItems(new[] { "auto", "direct", "ram" }, "auto");
             cmbVramReserve = new ThemedCombo(true, fontUI);
             cmbVramReserve.SetItems(new[] { "auto", "1088", "1280", "1536", "2048" }, "auto");
-            PlaceField(cardOpts, cmbPleIo, 0, 2, 1, 2, inputH);
+            PlaceField(cardOpts, cmbPleIo,       0, 2, 1, 2, inputH);
             PlaceField(cardOpts, cmbVramReserve, 1, 2, 1, 2, inputH);
             AddFieldLbl(cardOpts, "OMP Thinking", 0, 3, 1, 2, Ui.S(9));
             AddFieldLbl(cardOpts, "OMP Session", 1, 3, 1, 2, Ui.S(9));
             cmbThinking = new ThemedCombo(false, fontUI);
+            suppressThinkingSync = true;
+            try { cmbThinking.SetItems(ThinkingUiLevels, ResolveThinkingChoice(initialThinking)); }
+            finally { suppressThinkingSync = false; }
             chkOmpContinue = new ToggleCheck("Continue (-c)", true, fontUI);
-            PlaceField(cardOpts, cmbThinking, 0, 4, 1, 2, inputH);
+            PlaceField(cardOpts, cmbThinking,    0, 4, 1, 2, inputH);
             PlaceField(cardOpts, chkOmpContinue, 1, 4, 1, 2, inputH);
             cardOpts.ResumeLayout(false);
             rootGrid.Controls.Add(cardOpts, 1, 1);
@@ -1352,10 +1320,10 @@ namespace StrataControllerApp {
             cardTools.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             cardTools.RowStyles.Add(new RowStyle(SizeType.Absolute, btnH));
             AddHead(cardTools, "TOOLS & OMP", 4);
-            btnTune    = new RoundButton("Tune Model", BtnTone.Accent, fontBold);
-            btnWireOmp = new RoundButton("Sync omp",   BtnTone.Neutral, fontUI);
-            btnRunOmp  = new RoundButton("Resume omp", BtnTone.Neutral, fontUI);
-            btnOpenLog = new RoundButton("Debug Log",  BtnTone.Neutral, fontUI);
+            btnTune    = new RoundButton("Tune Preset", BtnTone.Accent,  fontBold);
+            btnWireOmp = new RoundButton("Sync omp",    BtnTone.Neutral, fontUI);
+            btnRunOmp  = new RoundButton("Resume omp",  BtnTone.Neutral, fontUI);
+            btnOpenLog = new RoundButton("Debug Log",   BtnTone.Neutral, fontUI);
             PlaceField(cardTools, btnTune,    0, 1, 1, 4, btnH);
             PlaceField(cardTools, btnWireOmp, 1, 1, 1, 4, btnH);
             PlaceField(cardTools, btnRunOmp,  2, 1, 1, 4, btnH);
@@ -1379,19 +1347,24 @@ namespace StrataControllerApp {
             cardControl.ResumeLayout(false);
             rootGrid.Controls.Add(cardControl, 1, 3);
 
-            SetTip(cmbPleIo, "direct: keeps 26.8 GiB PLE table on NVMe SSD (prevents startup/tuning RAM spikes via STRATA_PLE_AUTO_RAM=0).\nauto: lets Strata lock PLE in RAM if free RAM allows.\nram: forces PLE lock in RAM.");
-            SetTip(cmbVramReserve, "MiB kept free on GPU (--vram-reserve-mib). Recommended 1280-1536 on 12 GB Windows cards to avoid WDDM paging (#2065).");
+            SetTip(cmbPreset, "Launch presets discovered from %LOCALAPPDATA%\\Strata\\launch (and launch-presets). Press F5 to refresh.");
+            SetTip(cmbSpeed, "Leave as 'preset' to use the preset's saved setting, or pick an override (--speed).");
+            SetTip(cmbCtx, "Leave as 'preset' to use the preset's saved context length, or pick/type an override (--context).");
+            SetTip(wrapPreset, "Preset name passed to --preset and --stop --preset. Enter a new name to save overrides with --save-preset.");
+            SetTip(cmbPleIo, "auto: use preset/engine default.\ndirect: pass --set STRATA_PLE_AUTO_RAM=0 --set ple-io=direct.\nram: pass --set ple-io=ram.");
+            SetTip(cmbVramReserve, "auto: use preset/engine default. Or set MiB kept free on GPU (--set vram-reserve-mib=N).");
             SetTip(cmbThinking, "Updates modelRoles.default :level suffix and defaultThinkingLevel in ~/.omp/agent/config.yml without overwriting other keys.");
             SetTip(chkOmpContinue, "When unchecked (recommended), Launch omp starts a fresh session using --thinking. When checked, adds -c to resume the previous session.");
-            SetTip(btnStop, "Stop Strata engine gracefully using --stop and cleanup.");
+            SetTip(btnTune, "Tune the selected preset (quick or thorough) and restart.");
+            SetTip(btnStop, "Stop Strata engine gracefully using 'strata launch --stop --preset <name>'.");
             SetTip(btnOpenLog, "Open full debug log file (" + Program.DebugLogPath + ").");
-            SetTip(pillEndpoint, "Local OpenAI-compatible inference endpoint: http://127.0.0.1:8080/v1");
+            SetTip(pillEndpoint, "Local OpenAI-compatible inference endpoint.");
             SetTip(pillRam, "Host physical system memory usage.");
             SetTip(themeToggle, "Switch to light mode");
 
             rootGrid.ResumeLayout(false);
             ResumeLayout(true);
-            SyncModelSelection();
+            SyncPresetSelection();
         }
 
         private void ApplyTheme(bool dark) {
@@ -1430,48 +1403,42 @@ namespace StrataControllerApp {
             }
         }
 
-        private ModelInfo GetSelectedModelInfo() {
-            string item = cmbModel.SelectedItem;
-            ModelInfo info;
-            return (!string.IsNullOrEmpty(item) && modelMap.TryGetValue(item, out info)) ? info : null;
+        private PresetInfo GetSelectedPresetInfo() {
+            string item = cmbPreset.SelectedItem;
+            PresetInfo info;
+            return (!string.IsNullOrEmpty(item) && presetMap.TryGetValue(item, out info)) ? info : null;
         }
 
-        private void UpdateThinkingOptions(string family, string preferred) {
-            ThinkingProfile prof = GetThinkingProfile(family);
-            string cur = !string.IsNullOrEmpty(preferred) ? preferred : (!string.IsNullOrEmpty(cmbThinking.SelectedItem) ? cmbThinking.SelectedItem : initialThinking);
-            string pick = ResolveThinkingChoice(cur, prof);
-            suppressThinkingSync = true;
-            try {
-                if (lastThinkingKey != prof.Key || cmbThinking.Items.Count != prof.UiLevels.Length) {
-                    cmbThinking.SetItems(prof.UiLevels, pick);
-                    lastThinkingKey = prof.Key;
-                } else if (cmbThinking.SelectedItem != pick) {
-                    cmbThinking.SelectedItem = pick;
-                }
-            } finally { suppressThinkingSync = false; }
-        }
-
-        private void SyncModelSelection() {
-            ModelInfo sel = GetSelectedModelInfo();
-            string c = cmbCtx.Text.Trim().ToLowerInvariant().Replace("k", "");
+        private void SyncPresetSelection() {
+            PresetInfo sel = GetSelectedPresetInfo();
             if (sel != null) {
-                cmbSpeed.Enabled = (sel.Family == "deepseek41");
-                txtPreset.Text = string.Equals(sel.Model, "ist-das-coder", StringComparison.OrdinalIgnoreCase)
-                    ? "ds41-coder-" + c
-                    : string.Format("{0}-{1}-{2}", sel.Family, Regex.Replace(sel.Model, @"[^a-zA-Z0-9\-]", "-"), c);
-                UpdateThinkingOptions(sel.Family, null);
+                txtPreset.Text = sel.Name;
+                activePort = (sel.Port > 0) ? sel.Port : DefaultPort;
+                cmbCtx.SelectedItem = "preset";
+                cmbSpeed.SelectedItem = "preset";
             } else {
-                cmbSpeed.Enabled = false;
-                UpdateThinkingOptions("qwen", null);
+                activePort = DefaultPort;
             }
+            pillEndpoint.UpdatePill("127.0.0.1:" + activePort, PillKind.Neutral);
         }
 
-        private bool TryBuildEngineOptionArgs(out string optArgs, out string errorMsg) {
+        private bool TryBuildLaunchOverrideArgs(out string optArgs, out string errorMsg) {
             StringBuilder sb = new StringBuilder();
             errorMsg = null;
-            string pleMode = cmbPleIo.SelectedItem ?? "direct";
-            if (string.Equals(pleMode, "direct", StringComparison.OrdinalIgnoreCase)) sb.Append(" --set STRATA_PLE_AUTO_RAM=0 --set ple-io=direct");
-            else if (string.Equals(pleMode, "ram", StringComparison.OrdinalIgnoreCase)) sb.Append(" --set ple-io=ram");
+
+            string ctx = SanitizeArg(cmbCtx.Text);
+            if (!string.IsNullOrEmpty(ctx) && !string.Equals(ctx, "preset", StringComparison.OrdinalIgnoreCase))
+                sb.Append(" --context \"").Append(ctx).Append("\"");
+
+            string speed = SanitizeArg(cmbSpeed.SelectedItem ?? "");
+            if (!string.IsNullOrEmpty(speed) && !string.Equals(speed, "preset", StringComparison.OrdinalIgnoreCase))
+                sb.Append(" --speed \"").Append(speed).Append("\"");
+
+            string pleMode = cmbPleIo.SelectedItem ?? "auto";
+            if (string.Equals(pleMode, "direct", StringComparison.OrdinalIgnoreCase))
+                sb.Append(" --set STRATA_PLE_AUTO_RAM=0 --set ple-io=direct");
+            else if (string.Equals(pleMode, "ram", StringComparison.OrdinalIgnoreCase))
+                sb.Append(" --set ple-io=ram");
 
             string vramRaw = (cmbVramReserve.Text ?? "").Trim();
             if (!string.IsNullOrEmpty(vramRaw) && !string.Equals(vramRaw, "auto", StringComparison.OrdinalIgnoreCase)) {
@@ -1487,17 +1454,42 @@ namespace StrataControllerApp {
             return true;
         }
 
-        private bool ForceStopAllStrata(bool logOutput) {
-            bool stoppedAny = Program.StopTrackedProcesses();
-            foreach (string name in StopProcNames) {
-                foreach (Process p in Process.GetProcessesByName(name)) {
-                    stoppedAny = true;
-                    if (logOutput) WriteGuiLog(string.Format("Stopping {0} (PID {1})...", p.ProcessName, p.Id));
-                    try { if (!p.HasExited) p.Kill(); } catch { }
-                    finally { p.Dispose(); }
-                }
+        private static bool IsStrataProcessName(string name) {
+            if (string.IsNullOrEmpty(name)) return false;
+            return string.Equals(name, "strata", StringComparison.OrdinalIgnoreCase) ||
+                   name.StartsWith("strata-", StringComparison.OrdinalIgnoreCase) ||
+                   name.StartsWith("strata_", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static bool IsExcludedNonEngineName(string name) {
+            if (string.IsNullOrEmpty(name)) return true;
+            if (name.StartsWith("StrataController", StringComparison.OrdinalIgnoreCase)) return true;
+            foreach (string ex in NonEngineProcNames) {
+                if (string.Equals(name, ex, StringComparison.OrdinalIgnoreCase)) return true;
             }
-            pendingOmpSync = null; pendingActionNext = null; pendingLaunchNext = null; lastSyncedEnginePid = -1;
+            return false;
+        }
+
+        private bool ForceStopAllStrata(bool logOutput) {
+            int selfPid = Process.GetCurrentProcess().Id;
+            bool stoppedAny = Program.StopTrackedProcesses();
+            Process[] all;
+            try { all = Process.GetProcesses(); } catch { all = new Process[0]; }
+            foreach (Process p in all) {
+                try {
+                    if (p.Id != selfPid) {
+                        string name = p.ProcessName;
+                        if (IsStrataProcessName(name) && !IsExcludedNonEngineName(name)) {
+                            stoppedAny = true;
+                            if (logOutput) WriteGuiLog(string.Format("Stopping {0} (PID {1})...", name, p.Id));
+                            if (!p.HasExited) p.Kill();
+                        }
+                    }
+                } catch { }
+                finally { try { p.Dispose(); } catch { } }
+            }
+            pendingOmpSync = null; pendingActionNext = null; pendingLaunchNext = null;
+            refreshPresetsOnLaunchExit = false; lastSyncedEnginePid = -1;
             StopTrackedProc(ref launchProc, ref launchSink, launchStartFt); launchStartFt = 0;
             StopTrackedProc(ref actionProc, ref actionSink, actionStartFt); actionStartFt = 0;
             return stoppedAny;
@@ -1526,25 +1518,33 @@ namespace StrataControllerApp {
         }
 
         private void WireEvents() {
+            KeyDown += async delegate(object s, KeyEventArgs e) {
+                if (e.KeyCode == Keys.F5) {
+                    e.Handled = true;
+                    WriteGuiLog("Refreshing launch presets...");
+                    await RefreshPresetsAsync(true);
+                }
+            };
             themeToggle.Click += delegate { ApplyTheme(!Ui.T.IsDark); };
-            cmbModel.SelectedIndexChanged += delegate { SyncModelSelection(); };
-            cmbCtx.SelectedIndexChanged   += delegate { SyncModelSelection(); };
-            cmbCtx.TextChanged            += delegate { SyncModelSelection(); };
+            cmbPreset.SelectedIndexChanged += delegate { SyncPresetSelection(); };
             chkOmpContinue.CheckedChanged += delegate { btnRunOmp.Text = chkOmpContinue.Checked ? "Resume omp" : "Launch omp"; };
             cmbThinking.SelectedIndexChanged += delegate {
-                if (!suppressThinkingSync) SyncOmpConfigFiles(GetSelectedModelInfo(), cmbThinking.SelectedItem ?? "", null);
+                if (!suppressThinkingSync) SyncOmpConfigFiles(cmbThinking.SelectedItem ?? "", null);
             };
             btnStart.Click += delegate { InvokeStrataLaunch("", "Starting", false); };
             btnTune.Click += delegate {
-                ModelInfo sel = GetSelectedModelInfo();
                 string preset = SanitizeArg(txtPreset.Text);
-                if (sel == null || string.IsNullOrEmpty(preset)) { MessageBox.Show(this, "Select a downloaded ready model and preset name first.", "Missing Input"); return; }
+                if (string.IsNullOrEmpty(preset)) preset = SanitizeArg(cmbPreset.SelectedItem ?? "");
+                if (string.IsNullOrEmpty(preset)) {
+                    MessageBox.Show(this, "Select a launch preset or enter a preset name first.", "Missing Input");
+                    return;
+                }
                 string pleMode = cmbPleIo.SelectedItem ?? "auto";
                 string vramRaw = (cmbVramReserve.Text ?? "").Trim();
                 DialogResult ans = MessageBox.Show(this,
-                    string.Format("Tune [{0}] ({1}) for this PC and save to preset '{2}'?\n(PLE I/O: {3}, VRAM Reserve: {4} MiB)\nAny running engine will be stopped first.\n\nYES = Quick tune (~20 min)\nNO = Thorough tune (up to 2 hours)\nCANCEL = Abort",
-                        sel.FamilyTitle, sel.Model, preset, pleMode, vramRaw),
-                    "Tune Model", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                    string.Format("Tune preset '{0}' for this PC?\n(PLE I/O: {1}, VRAM Reserve: {2})\nAny running engine will be stopped first.\n\nYES = Quick tune (~20 min)\nNO = Thorough tune (up to 2 hours)\nCANCEL = Abort",
+                        preset, pleMode, vramRaw),
+                    "Tune Preset", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
                 if (ans == DialogResult.Cancel) return;
                 string mode = (ans == DialogResult.Yes) ? "quick" : "thorough";
                 InvokeStrataLaunch(" --tune " + mode + " --retune --restart --set STRATA_ARENA_RAM_WAIT_S=60", "Tuning (" + mode + ")", true);
@@ -1553,7 +1553,7 @@ namespace StrataControllerApp {
                 pendingOmpSync = null; pendingActionNext = null;
                 StopTrackedProc(ref actionProc, ref actionSink, actionStartFt);
                 string p = SanitizeArg(txtPreset.Text);
-                WriteGuiLog(string.Format("Stopping Strata engine gracefully (--preset \"{0}\")...", p));
+                if (string.IsNullOrEmpty(p)) p = SanitizeArg(cmbPreset.SelectedItem ?? "");
                 Action runCleanupIfAlive = delegate {
                     bool alive = IsProcRunning(launchProc);
                     if (!alive) using (Process eng = GetEngineProc()) alive = (eng != null);
@@ -1568,6 +1568,7 @@ namespace StrataControllerApp {
                     }
                 };
                 if (!string.IsNullOrEmpty(p)) {
+                    WriteGuiLog(string.Format("Stopping Strata engine gracefully: strata launch --stop --preset \"{0}\"", p));
                     actionProc = StartStrata(string.Format("launch --stop --preset \"{0}\"", p), cmdLogPath, false, ref cmdLogPos, ref actionSink, out actionStartFt);
                     pendingActionNext = delegate(bool ok) {
                         bool alive = !ok || IsProcRunning(launchProc);
@@ -1578,6 +1579,7 @@ namespace StrataControllerApp {
                         }
                     };
                 } else {
+                    WriteGuiLog("Stopping Strata engine gracefully: strata launch --stop");
                     actionProc = StartStrata("launch --stop", cmdLogPath, false, ref cmdLogPos, ref actionSink, out actionStartFt);
                     pendingActionNext = delegate { runCleanupIfAlive(); };
                 }
@@ -1591,25 +1593,25 @@ namespace StrataControllerApp {
                 pendingOmpSync = null; pendingActionNext = null;
                 StopTrackedProc(ref actionProc, ref actionSink, actionStartFt);
                 btnWireOmp.Enabled = false;
+                int port = activePort;
                 string probeId;
                 try {
-                    probeId = await ProbeLocalServerAsync(closeCts.Token);
+                    probeId = await ProbeLocalServerAsync(port, false, closeCts.Token);
                 } finally {
                     if (!IsDisposed && IsHandleCreated) btnWireOmp.Enabled = true;
                 }
                 if (IsDisposed || !IsHandleCreated) return;
                 if (probeId == null) {
-                    WriteGuiLog("WARNING: Server is not responding on http://127.0.0.1:8080; start the engine before clicking 'Sync omp'.");
+                    WriteGuiLog(string.Format("WARNING: Server is not responding on http://127.0.0.1:{0}; start the engine before clicking 'Sync omp'.", port));
                     return;
                 }
-                ModelInfo sel = GetSelectedModelInfo();
                 string lvl = cmbThinking.SelectedItem ?? "";
                 string cfgPath = ResolveOmpFile("config");
                 bool hadCfg = File.Exists(cfgPath);
                 string origCfg = null;
                 if (hadCfg) try { origCfg = File.ReadAllText(cfgPath, Encoding.UTF8); } catch { origCfg = null; }
                 WriteGuiLog(string.Format("Syncing omp (thinking: {0}; preserving existing config.yml keys)...", lvl));
-                pendingOmpSync = new PendingOmpSyncInfo { Info = sel, Level = lvl, ConfigPath = cfgPath, OriginalConfigText = origCfg, HadOriginalConfig = hadCfg };
+                pendingOmpSync = new PendingOmpSyncInfo { Level = lvl, ConfigPath = cfgPath, OriginalConfigText = origCfg, HadOriginalConfig = hadCfg };
                 actionProc = StartStrata("connect omp --write --yes", cmdLogPath, false, ref cmdLogPos, ref actionSink, out actionStartFt);
             };
             btnRunOmp.Click += delegate {
@@ -1619,10 +1621,9 @@ namespace StrataControllerApp {
                     MessageBox.Show(this, "'omp' was not found on PATH.", "Missing Tool", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
-                ModelInfo sel = GetSelectedModelInfo();
                 string lvl = cmbThinking.SelectedItem ?? "";
-                string resolvedLvl = !string.IsNullOrEmpty(lvl) ? ResolveThinkingChoice(lvl, GetThinkingProfile(sel != null ? sel.Family : "qwen")) : "";
-                SyncOmpConfigFiles(sel, resolvedLvl, null);
+                string resolvedLvl = !string.IsNullOrEmpty(lvl) ? ResolveThinkingChoice(lvl) : "";
+                SyncOmpConfigFiles(resolvedLvl, null);
                 string dir = userProfile;
                 using (FolderBrowserDialog dlg = new FolderBrowserDialog { Description = "Select workspace folder for omp (Cancel for user home):" }) {
                     if (dlg.ShowDialog(this) == DialogResult.OK) dir = dlg.SelectedPath;
@@ -1636,29 +1637,54 @@ namespace StrataControllerApp {
         }
 
         private void InvokeStrataLaunch(string extraArgs, string actionLabel, bool stopFirst) {
-            ModelInfo sel = GetSelectedModelInfo();
-            string ctx = SanitizeArg(cmbCtx.Text), preset = SanitizeArg(txtPreset.Text);
-            if (sel == null || string.IsNullOrEmpty(ctx) || string.IsNullOrEmpty(preset)) {
-                MessageBox.Show(this, "Select a downloaded ready model, context, and preset name first.", "Missing Input");
+            PresetInfo sel = GetSelectedPresetInfo();
+            string typedPreset = SanitizeArg(txtPreset.Text);
+            string basePreset = (sel != null) ? sel.Name : typedPreset;
+            string targetPreset = !string.IsNullOrEmpty(typedPreset) ? typedPreset : basePreset;
+
+            if (string.IsNullOrEmpty(targetPreset)) {
+                MessageBox.Show(this, "Select a launch preset or enter a preset name first.", "Missing Input");
                 return;
             }
             string optArgs, optErr;
-            if (!TryBuildEngineOptionArgs(out optArgs, out optErr)) { MessageBox.Show(this, optErr, "Invalid Option"); return; }
+            if (!TryBuildLaunchOverrideArgs(out optArgs, out optErr)) {
+                MessageBox.Show(this, optErr, "Invalid Option");
+                return;
+            }
+
+            bool targetExists = presetMap.ContainsKey(targetPreset);
+            bool savingNewPreset = !string.IsNullOrEmpty(basePreset) &&
+                                   !string.Equals(basePreset, targetPreset, StringComparison.OrdinalIgnoreCase) &&
+                                   !targetExists;
+
+            string presetArgs = savingNewPreset
+                ? string.Format("--preset \"{0}\"{1} --save-preset \"{2}\"", basePreset, optArgs, targetPreset)
+                : string.Format("--preset \"{0}\"{1}", targetPreset, optArgs);
+
+            string launchArgs = string.Format("launch {0}{1} --no-tui", presetArgs, extraArgs);
 
             pendingLaunchNext = null;
             StopTrackedProc(ref launchProc, ref launchSink, launchStartFt);
             lastSyncedEnginePid = -1;
-            currentEngineLog = Path.Combine(launchDir, preset + ".engine.log");
+            refreshPresetsOnLaunchExit = savingNewPreset;
+
+            PresetInfo targetInfo;
+            if (presetMap.TryGetValue(targetPreset, out targetInfo) && targetInfo.Port > 0) activePort = targetInfo.Port;
+            else if (sel != null && sel.Port > 0) activePort = sel.Port;
+            else activePort = DefaultPort;
+
+            currentEngineLog = Path.Combine(launchDir, targetPreset + ".engine.log");
             if (File.Exists(currentEngineLog)) try { File.WriteAllText(currentEngineLog, "", Program.Utf8NoBom); } catch { }
             engineLogPos = 0;
 
-            string spdArg = (sel.Family == "deepseek41") ? " --speed \"" + SanitizeArg(cmbSpeed.Text) + "\"" : "";
-            string launchArgs = string.Format("launch --family \"{0}\" --model \"{1}\" --context \"{2}\"{3} --save-preset \"{4}\"{5}{6} --no-tui",
-                sel.Family, sel.Model, ctx, spdArg, preset, optArgs, extraArgs);
-            WriteGuiLog(string.Format("{0} [{1}]: strata {2}", actionLabel, sel.FamilyTitle, launchArgs));
+            WriteGuiLog(string.Format("{0} [{1}]: strata {2}", actionLabel, targetPreset, launchArgs));
             if (stopFirst) {
-                launchProc = StartStrata("launch --stop", null, false, ref launchLogPos, ref launchSink, out launchStartFt);
-                pendingLaunchNext = delegate { launchProc = StartStrata(launchArgs, launchLogPath, false, ref launchLogPos, ref launchSink, out launchStartFt); };
+                string stopPreset = !string.IsNullOrEmpty(basePreset) ? basePreset : targetPreset;
+                string stopArgs = string.Format("launch --stop --preset \"{0}\"", stopPreset);
+                launchProc = StartStrata(stopArgs, null, false, ref launchLogPos, ref launchSink, out launchStartFt);
+                pendingLaunchNext = delegate {
+                    launchProc = StartStrata(launchArgs, launchLogPath, false, ref launchLogPos, ref launchSink, out launchStartFt);
+                };
             } else {
                 launchProc = StartStrata(launchArgs, launchLogPath, false, ref launchLogPos, ref launchSink, out launchStartFt);
             }
@@ -1737,7 +1763,7 @@ namespace StrataControllerApp {
             return "";
         }
 
-        private bool PatchOmpModelsYml(string path, string providerName, ThinkingProfile prof, string level) {
+        private bool PatchOmpModelsYml(string path, string providerName, string level) {
             if (!File.Exists(path) || string.IsNullOrEmpty(providerName)) return false;
             List<string> lines = new List<string>(Regex.Split(File.ReadAllText(path, Encoding.UTF8), @"\r?\n"));
             while (lines.Count > 0 && lines[lines.Count - 1] == "") lines.RemoveAt(lines.Count - 1);
@@ -1808,10 +1834,12 @@ namespace StrataControllerApp {
                     else { lines.Insert(itStart + 1, propIndent + "reasoning: true"); if (thinkIdx >= 0) thinkIdx++; itEnd++; }
 
                     List<string> thinkLines = new List<string> {
-                        propIndent + "thinking:", propIndent + "  mode: effort",
-                        propIndent + "  efforts: [" + string.Join(", ", prof.Efforts) + "]", propIndent + "  requiresEffort: false"
+                        propIndent + "thinking:",
+                        propIndent + "  mode: effort",
+                        propIndent + "  efforts: [" + string.Join(", ", ThinkingEfforts) + "]",
+                        propIndent + "  requiresEffort: false"
                     };
-                    if (level != "auto" && level != "off" && Array.IndexOf(prof.Efforts, level) >= 0)
+                    if (level != "auto" && level != "off" && Array.IndexOf(ThinkingEfforts, level) >= 0)
                         thinkLines.Add(propIndent + "  defaultLevel: " + level);
 
                     if (thinkIdx >= 0) {
@@ -1829,10 +1857,9 @@ namespace StrataControllerApp {
             return true;
         }
 
-        private void SyncOmpConfigFiles(ModelInfo modelInfo, string level, string forceDefaultBaseModel) {
+        private void SyncOmpConfigFiles(string level, string forceDefaultBaseModel) {
             if (string.IsNullOrEmpty(level)) return;
-            ThinkingProfile prof = GetThinkingProfile(modelInfo != null ? modelInfo.Family : "qwen");
-            string lvl = ResolveThinkingChoice(level, prof), cfgPath = ResolveOmpFile("config"), modPath = ResolveOmpFile("models");
+            string lvl = ResolveThinkingChoice(level), cfgPath = ResolveOmpFile("config"), modPath = ResolveOmpFile("models");
             try {
                 if (!Directory.Exists(ompAgentDir)) Directory.CreateDirectory(ompAgentDir);
                 string txt = File.Exists(cfgPath) ? File.ReadAllText(cfgPath, Encoding.UTF8) : "";
@@ -1874,17 +1901,17 @@ namespace StrataControllerApp {
                         Match dtlM = Regex.Match(lines[dtlIdx], @"^(defaultThinkingLevel:\s*)([^\s#]*)(.*)$");
                         string curDtl = dtlM.Success ? dtlM.Groups[2].Value.ToLowerInvariant() : "";
                         if (Array.IndexOf(validDtl, curDtl) < 0)
-                            lines[dtlIdx] = (dtlM.Success ? dtlM.Groups[1].Value : "defaultThinkingLevel: ") + prof.Efforts[0] + (dtlM.Success ? dtlM.Groups[3].Value : "");
-                    } else lines.Add("defaultThinkingLevel: " + prof.Efforts[0]);
+                            lines[dtlIdx] = (dtlM.Success ? dtlM.Groups[1].Value : "defaultThinkingLevel: ") + ThinkingEfforts[0] + (dtlM.Success ? dtlM.Groups[3].Value : "");
+                    } else lines.Add("defaultThinkingLevel: " + ThinkingEfforts[0]);
                 } else if (dtlIdx >= 0) {
                     Match dtlM = Regex.Match(lines[dtlIdx], @"^(defaultThinkingLevel:\s*)([^\s#]*)(.*)$");
                     lines[dtlIdx] = (dtlM.Success ? dtlM.Groups[1].Value : "defaultThinkingLevel: ") + lvl + (dtlM.Success ? dtlM.Groups[3].Value : "");
                 } else lines.Add("defaultThinkingLevel: " + lvl);
 
                 File.WriteAllText(cfgPath, string.Join("\r\n", lines) + "\r\n", Program.Utf8NoBom);
-                bool patched = PatchOmpModelsYml(modPath, "strata", prof, lvl) ||
-                               (!string.Equals(activeProvider, "strata", StringComparison.OrdinalIgnoreCase) && PatchOmpModelsYml(modPath, activeProvider, prof, lvl));
-                string msg = string.Format("Synced OMP thinking -> {0} (role provider: {1}, efforts: [{2}])", lvl, activeProvider, string.Join(", ", prof.Efforts));
+                bool patched = PatchOmpModelsYml(modPath, "strata", lvl) ||
+                               (!string.Equals(activeProvider, "strata", StringComparison.OrdinalIgnoreCase) && PatchOmpModelsYml(modPath, activeProvider, lvl));
+                string msg = string.Format("Synced OMP thinking -> {0} (role provider: {1}, efforts: [{2}])", lvl, activeProvider, string.Join(", ", ThinkingEfforts));
                 if (!patched) msg += string.Format(" [NOTE: '{0}' is not in models.yml; click 'Sync omp' while serving to configure provider 'strata']", activeProvider);
                 WriteGuiLog(msg);
             } catch (Exception ex) { WriteGuiLog("WARNING: Could not update OMP config: " + ex.Message); }
@@ -1983,37 +2010,53 @@ namespace StrataControllerApp {
         }
 
         private static Process GetEngineProc() {
+            int selfPid = Process.GetCurrentProcess().Id;
             Process best = null;
             long bestWs = -1L;
-            foreach (string name in EngineProcNames) {
-                foreach (Process p in Process.GetProcessesByName(name)) {
-                    try {
-                        long ws = p.WorkingSet64;
-                        bool isMatch = !string.Equals(p.ProcessName, "strata", StringComparison.OrdinalIgnoreCase) || (ws > 250L * 1024L * 1024L);
-                        if (!isMatch) try { isMatch = Regex.IsMatch(p.MainModule.FileName, "engine", RegexOptions.IgnoreCase); } catch { }
-                        if (isMatch && ws > bestWs) {
-                            if (best != null) best.Dispose();
-                            best = p; bestWs = ws; continue;
+            Process[] all;
+            try { all = Process.GetProcesses(); } catch { return null; }
+
+            foreach (Process p in all) {
+                bool keep = false;
+                try {
+                    if (p.Id != selfPid) {
+                        string name = p.ProcessName;
+                        if (IsStrataProcessName(name) && !IsExcludedNonEngineName(name)) {
+                            long ws = p.WorkingSet64;
+                            bool isPlainStrata = string.Equals(name, "strata", StringComparison.OrdinalIgnoreCase);
+                            bool isMatch = !isPlainStrata || (ws > 250L * 1024L * 1024L);
+                            if (!isMatch) {
+                                try { isMatch = Regex.IsMatch(p.MainModule.FileName, "engine", RegexOptions.IgnoreCase); } catch { }
+                            }
+                            if (isMatch && ws > bestWs) {
+                                if (best != null) best.Dispose();
+                                best = p;
+                                bestWs = ws;
+                                keep = true;
+                            }
                         }
-                    } catch { }
-                    p.Dispose();
+                    }
+                } catch { }
+                if (!keep) {
+                    try { p.Dispose(); } catch { }
                 }
             }
             return best;
         }
 
-        private async Task<string> ProbeLocalServerAsync(CancellationToken ct) {
+        private async Task<string> ProbeLocalServerAsync(int port, bool requireOpenAiPayload, CancellationToken ct) {
             bool listening = await Task.Run(delegate {
                 try {
-                    foreach (IPEndPoint ep in ipProps.GetActiveTcpListeners()) if (ep.Port == 8080) return true;
+                    foreach (IPEndPoint ep in ipProps.GetActiveTcpListeners()) if (ep.Port == port) return true;
                     return false;
                 } catch { return true; }
             });
             if (!listening || ct.IsCancellationRequested || localHttp == null) return null;
+            string url = string.Format("http://127.0.0.1:{0}/v1/models", port);
             try {
                 using (CancellationTokenSource linked = CancellationTokenSource.CreateLinkedTokenSource(ct)) {
                     linked.CancelAfter(500);
-                    using (HttpResponseMessage resp = await localHttp.GetAsync(LocalModelsUrl, linked.Token).ConfigureAwait(false)) {
+                    using (HttpResponseMessage resp = await localHttp.GetAsync(url, linked.Token).ConfigureAwait(false)) {
                         if ((int)resp.StatusCode >= 500) return null;
                         if (resp.IsSuccessStatusCode) {
                             string body = await resp.Content.ReadAsStringAsync().ConfigureAwait(false);
@@ -2021,18 +2064,19 @@ namespace StrataControllerApp {
                             object dataObj;
                             if (root != null && root.TryGetValue("data", out dataObj) && dataObj is object[]) {
                                 object[] data = (object[])dataObj;
-                                if (data.Length > 0) return GetJsonStr(AsDict(data[0]), "id");
+                                return (data.Length > 0) ? GetJsonStr(AsDict(data[0]), "id") : "";
                             }
+                            return requireOpenAiPayload ? null : "";
                         }
-                        return "";
+                        return requireOpenAiPayload ? null : "";
                     }
                 }
             } catch { return null; }
         }
 
-        private async Task<PollSnapshot> CaptureSnapshotAsync(CancellationToken ct) {
+        private async Task<PollSnapshot> CaptureSnapshotAsync(int port, CancellationToken ct) {
             PollSnapshot snap = await Task.Run(delegate {
-                PollSnapshot s = new PollSnapshot { LoadedModelId = "", RamText = "RAM N/A" };
+                PollSnapshot s = new PollSnapshot { LoadedModelId = "", RamText = "RAM N/A", Port = port };
                 try {
                     ulong total = compInfo.TotalPhysicalMemory, avail = compInfo.AvailablePhysicalMemory;
                     if (total > 0) {
@@ -2050,23 +2094,90 @@ namespace StrataControllerApp {
                 }
                 return s;
             });
-            if (snap.HasEngine && !ct.IsCancellationRequested) {
-                string loaded = await ProbeLocalServerAsync(ct);
+            if (!ct.IsCancellationRequested) {
+                string loaded = await ProbeLocalServerAsync(port, !snap.HasEngine, ct);
                 if (loaded != null) { snap.Serving = true; snap.LoadedModelId = loaded; }
             }
             return snap;
         }
 
-        private string FindModelMapKey(string loadedId) {
-            if (string.IsNullOrEmpty(loadedId) || loadedId == "strata") return "";
-            ModelInfo info = ResolveModelInfo(loadedId, ""), existing;
-            if (modelMap.TryGetValue(info.Display, out existing)) return existing.Display;
-            foreach (string k in modelKeys) {
-                ModelInfo v = modelMap[k];
-                if (v.Family == info.Family && (string.Equals(v.Model, info.Model, StringComparison.OrdinalIgnoreCase) || loadedId.IndexOf(v.Model, StringComparison.OrdinalIgnoreCase) >= 0))
+        private string FindPresetKeyForLoadedModel(string loadedId) {
+            if (string.IsNullOrEmpty(loadedId) || string.Equals(loadedId, "strata", StringComparison.OrdinalIgnoreCase)) return "";
+            string normLoaded = NormalizeModelToken(loadedId);
+
+            foreach (string k in presetKeys) {
+                PresetInfo p = presetMap[k];
+                if (string.Equals(p.Name, loadedId, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(NormalizeModelToken(p.Name), normLoaded, StringComparison.OrdinalIgnoreCase))
                     return k;
             }
-            return "";
+
+            string partialMatch = "";
+            int partialCount = 0;
+            foreach (string k in presetKeys) {
+                PresetInfo p = presetMap[k];
+                if (!string.IsNullOrEmpty(p.Model)) {
+                    string normModel = NormalizeModelToken(p.Model);
+                    if (string.Equals(p.Model, loadedId, StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(normModel, normLoaded, StringComparison.OrdinalIgnoreCase)) {
+                        partialMatch = k;
+                        partialCount++;
+                        continue;
+                    }
+                    if (!string.IsNullOrEmpty(normModel) &&
+                        (normLoaded.IndexOf(normModel, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                         normModel.IndexOf(normLoaded, StringComparison.OrdinalIgnoreCase) >= 0)) {
+                        partialMatch = k;
+                        partialCount++;
+                    }
+                }
+            }
+            return (partialCount == 1) ? partialMatch : "";
+        }
+
+        private async Task RefreshPresetsAsync(bool logSummary) {
+            if (isRefreshingPresets || IsDisposed || !IsHandleCreated) return;
+            isRefreshingPresets = true;
+            try {
+                string prevSelected = cmbPreset.SelectedItem;
+                string prevTyped = (txtPreset.Text ?? "").Trim();
+                bool hadCustomTyped = !string.IsNullOrEmpty(prevTyped) && !string.Equals(prevTyped, prevSelected, StringComparison.OrdinalIgnoreCase);
+
+                List<PresetInfo> discovered = await Task.Run(delegate { return DiscoverPresetsBackground(); });
+                if (IsDisposed || !IsHandleCreated) return;
+
+                presetMap.Clear();
+                presetKeys.Clear();
+                foreach (PresetInfo info in discovered) {
+                    if (!presetMap.ContainsKey(info.Name)) {
+                        presetMap[info.Name] = info;
+                        presetKeys.Add(info.Name);
+                        if (logSummary) {
+                            List<string> meta = new List<string>();
+                            if (!string.IsNullOrEmpty(info.Family)) meta.Add("family=" + info.Family);
+                            if (!string.IsNullOrEmpty(info.Model)) meta.Add("model=" + info.Model);
+                            if (!string.IsNullOrEmpty(info.Context)) meta.Add("ctx=" + info.Context);
+                            if (info.Port > 0 && info.Port != DefaultPort) meta.Add("port=" + info.Port);
+                            string suffix = meta.Count > 0 ? (" (" + string.Join(", ", meta.ToArray()) + ")") : "";
+                            WriteGuiLog("Preset: " + info.Name + suffix);
+                        }
+                    }
+                }
+                if (presetKeys.Count == 0 && logSummary) {
+                    WriteGuiLog("WARNING: No launch presets found in " + launchDir + ". Save one with 'strata launch --save-preset <name>' then press F5.");
+                }
+
+                string pick = null;
+                if (hadCustomTyped && presetMap.ContainsKey(prevTyped)) pick = presetMap[prevTyped].Name;
+                else if (!string.IsNullOrEmpty(prevSelected) && presetMap.ContainsKey(prevSelected)) pick = presetMap[prevSelected].Name;
+                else if (presetKeys.Count > 0) pick = presetKeys[0];
+
+                cmbPreset.SetItems(presetKeys, pick);
+                SyncPresetSelection();
+                if (hadCustomTyped && !presetMap.ContainsKey(prevTyped)) txtPreset.Text = prevTyped;
+            } finally {
+                isRefreshingPresets = false;
+            }
         }
 
         private async void OnPollTimerTick(object sender, EventArgs e) {
@@ -2083,7 +2194,15 @@ namespace StrataControllerApp {
                     try { Program.UpdatePidFile(0, 0, launchProc.Id); } catch { }
                     try { launchProc.Dispose(); } catch { }
                     launchProc = null; launchStartFt = 0;
-                    if (pendingLaunchNext != null) { Action next = pendingLaunchNext; pendingLaunchNext = null; next(); }
+                    if (pendingLaunchNext != null) {
+                        Action next = pendingLaunchNext;
+                        pendingLaunchNext = null;
+                        next();
+                    } else if (refreshPresetsOnLaunchExit) {
+                        refreshPresetsOnLaunchExit = false;
+                        await RefreshPresetsAsync(false);
+                        if (IsDisposed || !IsHandleCreated) return;
+                    }
                 } else {
                     SyncLogTail(launchLogPath, ref launchLogPos, "LAUNCH_OUT", launchProc);
                 }
@@ -2103,13 +2222,11 @@ namespace StrataControllerApp {
                         if (pending.HadOriginalConfig && pending.OriginalConfigText != null && !string.IsNullOrEmpty(pending.ConfigPath))
                             try { File.WriteAllText(pending.ConfigPath, pending.OriginalConfigText, Program.Utf8NoBom); } catch { }
                         if (exitOk) {
-                            ModelInfo syncInfo = pending.Info;
-                            string loadedId = await ProbeLocalServerAsync(closeCts.Token);
+                            string loadedId = await ProbeLocalServerAsync(activePort, false, closeCts.Token);
                             if (IsDisposed || !IsHandleCreated) return;
-                            if (!string.IsNullOrEmpty(loadedId) && loadedId != "strata") syncInfo = ResolveModelInfo(loadedId, "");
                             string modYmlId = GetModelIdFromModelsYml(ResolveOmpFile("models"), "strata");
                             string targetId = !string.IsNullOrEmpty(modYmlId) ? modYmlId : (!string.IsNullOrEmpty(loadedId) ? loadedId : "strata");
-                            SyncOmpConfigFiles(syncInfo, ResolveThinkingChoice(pending.Level, GetThinkingProfile(syncInfo != null ? syncInfo.Family : "qwen")), "strata/" + targetId);
+                            SyncOmpConfigFiles(ResolveThinkingChoice(pending.Level), "strata/" + targetId);
                             actionProc = StartStrata("connect omp --check", cmdLogPath, true, ref cmdLogPos, ref actionSink, out actionStartFt);
                         } else {
                             WriteGuiLog("WARNING: 'strata connect omp --write --yes' did not complete; original config.yml preserved.");
@@ -2125,28 +2242,45 @@ namespace StrataControllerApp {
 
                 if (!string.IsNullOrEmpty(currentEngineLog)) SyncLogTail(currentEngineLog, ref engineLogPos, "ENGINE_LOG", null);
 
-                PollSnapshot snap = await CaptureSnapshotAsync(closeCts.Token);
+                int portToPoll = activePort;
+                PollSnapshot snap = await CaptureSnapshotAsync(portToPoll, closeCts.Token);
                 if (IsDisposed || !IsHandleCreated) return;
 
-                bool serving = snap.HasEngine && snap.Serving;
+                string endpointText = "127.0.0.1:" + snap.Port;
+                bool serving = snap.Serving;
                 if (serving) {
-                    if (lastSyncedEnginePid != snap.EnginePid && !string.IsNullOrEmpty(snap.LoadedModelId)) {
-                        lastSyncedEnginePid = snap.EnginePid;
-                        string matchedKey = FindModelMapKey(snap.LoadedModelId);
-                        string curSelected = cmbModel.SelectedItem ?? "";
-                        if (!string.IsNullOrEmpty(matchedKey) && curSelected != matchedKey) cmbModel.SelectedItem = matchedKey;
-                        else if (snap.LoadedModelId != "strata") UpdateThinkingOptions(ResolveModelInfo(snap.LoadedModelId, "").Family, null);
+                    if (refreshPresetsOnLaunchExit) {
+                        refreshPresetsOnLaunchExit = false;
+                        await RefreshPresetsAsync(false);
+                        if (IsDisposed || !IsHandleCreated) return;
                     }
-                    statusHeader.SetState(StatusState.Serving, "SERVING · READY", string.Format("{0}.exe (PID {1})", snap.EngineName, snap.EnginePid));
-                    pillEndpoint.UpdatePill("127.0.0.1:8080", PillKind.Ok);
+                    int syncKey = snap.HasEngine ? snap.EnginePid : snap.Port;
+                    if (lastSyncedEnginePid != syncKey && !string.IsNullOrEmpty(snap.LoadedModelId)) {
+                        lastSyncedEnginePid = syncKey;
+                        string matchedKey = FindPresetKeyForLoadedModel(snap.LoadedModelId);
+                        string curSelected = cmbPreset.SelectedItem ?? "";
+                        if (!string.IsNullOrEmpty(matchedKey) && curSelected != matchedKey) cmbPreset.SelectedItem = matchedKey;
+                    }
+                    string detail;
+                    if (snap.HasEngine && !string.IsNullOrEmpty(snap.LoadedModelId))
+                        detail = string.Format("{0} · {1}.exe (PID {2})", snap.LoadedModelId, snap.EngineName, snap.EnginePid);
+                    else if (snap.HasEngine)
+                        detail = string.Format("{0}.exe (PID {1})", snap.EngineName, snap.EnginePid);
+                    else if (!string.IsNullOrEmpty(snap.LoadedModelId))
+                        detail = string.Format("{0} (port {1})", snap.LoadedModelId, snap.Port);
+                    else
+                        detail = string.Format("Endpoint ready (port {0})", snap.Port);
+
+                    statusHeader.SetState(StatusState.Serving, "SERVING · READY", detail);
+                    pillEndpoint.UpdatePill(endpointText, PillKind.Ok);
                 } else if (snap.HasEngine || IsProcRunning(launchProc) || pendingLaunchNext != null) {
-                    string info = snap.HasEngine ? string.Format("PID {0}", snap.EnginePid) : "Initializing...";
+                    string info = snap.HasEngine ? string.Format("{0}.exe (PID {1})", snap.EngineName, snap.EnginePid) : "Initializing...";
                     statusHeader.SetState(StatusState.Loading, "LOADING MODEL...", "Starting engine (" + info + ")");
-                    pillEndpoint.UpdatePill("127.0.0.1:8080", PillKind.Warn);
+                    pillEndpoint.UpdatePill(endpointText, PillKind.Warn);
                 } else {
                     lastSyncedEnginePid = -1;
                     statusHeader.SetState(StatusState.Stopped, "STOPPED", "No engine process running");
-                    pillEndpoint.UpdatePill("127.0.0.1:8080", PillKind.Neutral);
+                    pillEndpoint.UpdatePill(endpointText, PillKind.Neutral);
                 }
 
                 pillRam.UpdatePill(snap.RamText, snap.RamPct >= 88 ? PillKind.Warn : PillKind.Neutral);
@@ -2160,35 +2294,24 @@ namespace StrataControllerApp {
         protected override async void OnShown(EventArgs e) {
             base.OnShown(e);
             Activate();
-            statusHeader.SetState(StatusState.Checking, "CHECKING...", "Scanning installed models & engine...");
+            statusHeader.SetState(StatusState.Checking, "CHECKING...", "Scanning launch presets & engine...");
 
-            List<ModelInfo> discovered = await Task.Run(delegate {
+            string bootProbe = await ProbeLocalServerAsync(DefaultPort, true, closeCts.Token);
+            if (IsDisposed || !IsHandleCreated) return;
+            await Task.Run(delegate {
                 using (Process initEng = GetEngineProc()) {
-                    if (initEng == null && Directory.Exists(launchDir)) {
+                    if (initEng == null && bootProbe == null && Directory.Exists(launchDir)) {
                         try {
                             foreach (string f in Directory.EnumerateFiles(launchDir, "*.engine.log"))
                                 try { File.WriteAllText(f, "", Program.Utf8NoBom); } catch { }
                         } catch { }
                     }
                 }
-                return DiscoverReadyModelsBackground();
             });
 
             if (IsDisposed || !IsHandleCreated) return;
-            modelMap.Clear();
-            modelKeys.Clear();
-            foreach (ModelInfo v in discovered) {
-                if (!modelMap.ContainsKey(v.Display)) {
-                    modelMap[v.Display] = v;
-                    modelKeys.Add(v.Display);
-                    WriteGuiLog(string.Format("Ready Model: {0} [--family {1} --model {2}]", v.FamilyTitle, v.Family, v.Model));
-                }
-            }
-            if (modelKeys.Count == 0)
-                WriteGuiLog("WARNING: No downloaded/prepared Strata models detected. Run 'strata launch' in terminal to download one.");
-
-            cmbModel.SetItems(modelKeys, modelKeys.Count > 0 ? modelKeys[0] : null);
-            SyncModelSelection();
+            await RefreshPresetsAsync(true);
+            if (IsDisposed || !IsHandleCreated) return;
             await PollOnceAsync();
             if (!IsDisposed && IsHandleCreated && pollTimer != null) pollTimer.Start();
         }
