@@ -57,8 +57,8 @@ System: 3080Ti 12G, 270K Plus, 96GB Samsung DDR5, WD Black 8100 NVMe
     "temperature": 0.9,
     "top_p": 0.95,
     "top_k": 20,
-    "min_p": 0.0
-}
+    "min_p": 0.03
+},
 ```
 
 ### Strata `Qwen3.8-Flash-Next`
