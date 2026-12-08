@@ -6,9 +6,10 @@ Needs RTX 3060 or better, >=16GB RAM, and PCIe 4+ NVMe SSD:
     - `1-INSTALL-OMP.bat`;
     - `2-INSTALL-STRATA.bat` - pick `BOTH` for easiest next steps.
 2. Open Strata GUI.
-3. Pick Best Model (examples for 12 Gb VRAM) (or swap for ablated `~/Documents/Strata/Models/`):
+3. Pick Best Model (examples for 12 Gb VRAM + 64+gb RAM) (or swap for ablated `~/Documents/Strata/Models/`):
     - DeepSeek 4.1 Flash 1017 -> `IQ2_XXS`
     - Qwen3.8 Flash Next -> `IQ3_S`
+    - Qwen4-35B-A3B -> `IQ4_XS`
 4. (Optional) Use `StrataController.bat`
     - `Start Model`
     - `Sync OMP`
@@ -26,32 +27,38 @@ $d = "$env:USERPROFILE\.omp\agent\rules"; New-Item -ItemType Directory -Force $d
 
 System: 3080Ti 12G, 270K Plus, 96GB Samsung DDR5, WD Black 8100 NVMe
 
-- Qwen3.8FN:
-  - ~80–85 tok/s decode, ~1470–1505 tok/s 4K prefill, ~1820 tok/s 16K prefill
-- Qwen4 IQ4_XS:
-  - ~155-160 tok/s decode, ~3800 tok/s 4K prefill, ~4150 tok/s 16K prefill
+- Qwen3.8FN (Dflash2):
+  - ~80–85 tok/s short decode, ~1470–1505 tok/s 4K prefill, ~1820 tok/s 16K prefill
+- Qwen4 IQ4_XS (Dflash2):
+  - ~198 tok/s short decode, ~3915 tok/s 4K prefill, ~4220 tok/s 16K prefill
 
-### Strata `Qwen4-UD-IQ4_XS` with Q8 N-gram (MTP only for now)
+### Strata `Qwen4-UD-IQ4_XS` with the fat Q8 N-gram (not 2nd shard)
 
-`Qwen4-Champ.ps1` or launch json:
+`Qwen4-MTP-Champ.ps1` or Dflash2 drafter launch json:
 
 ```json
-"qwen4_mtp_spec": 4,
-"--mtp-draft-vocab", "...\\Strata\\components\\control\\0.1.75.2\\data\\draft_vocab_en.bin",
 "user_args": [
     "--vram-reserve-mib",
     "1088",
     "--pcie-frac",
     "0.15",
-    "--mtp-draft-vocab",
-    "...\\Strata\\dflash2\\draft_vocab.bin",
-    "--mtp-q4",
-    "all",
+    "--kv-resident",
+    "20480",
+    "--spec",
+    "6",
+    "--draft-conf",
+    "0.50",
     "--short-read",
     "128",
     "--ple-gguf",
-    "...\\Strata\\Models\\qwen4-35b-a3b\\Qwen4-35B-A3B-PLE-Q8_0.gguf"
+    "C:\\Users\\<USER>\\Documents\\Strata\\Models\\qwen4-35b-a3b\\Qwen4-35B-A3B-PLE-Q8_0.gguf"
 ],
+"sampling": {
+    "temperature": 0.9,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+}
 ```
 
 ### Strata `Qwen3.8-Flash-Next`
