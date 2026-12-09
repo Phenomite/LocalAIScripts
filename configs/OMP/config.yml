@@ -1,0 +1,76 @@
+shellPath: C:\Program Files\Git\bin\bash.exe
+symbolPreset: ascii
+composer:
+  shape: pi
+theme:
+  dark: dark
+  light: light-dawn
+setupVersion: 3
+read:
+  summarize:
+    prose: false
+  defaultLimit: 300
+tools:
+  artifactSpillThreshold: 50
+  artifactHeadBytes: 20
+  artifactTailBytes: 20
+  outputMaxColumns: 768
+  approvalMode: yolo
+  approval:
+    read: allow
+update:
+  auto: true
+tui:
+  tight: true
+  reactions: false
+spotlight:
+  experiment:
+    enabled: true
+    scoreFree: 1
+    holdout: 0
+defaultThinkingLevel: medium
+providers:
+  autoThinkingMaxEffort: max
+  openai-codex:
+    daybreak: true
+temperature: 1
+collab:
+  autoStart: "off"
+browser:
+  relay: true
+  headless: false
+task:
+  maxEffort: low
+modelRoles:
+  default: strata/qwen4-35b-a3b-gsq-rco-iq3_s:medium
+personality: default
+recap:
+  enabled: false
+telemetry:
+  otlpExportEnabled: false
+memory:
+  backend: local
+autolearn:
+  enabled: true
+title:
+  icons: boring
+  generator: tiny
+display:
+  collapseCompacted: true
+compaction:
+  enabled: true
+  idleEnabled: true
+  thresholdTokens: 101000
+  methodOrder:
+    - soft
+    - handoff
+    - shake
+  summaryMaxTokens: 16384
+  keepRecentTokens: 20000
+  asyncEnabled: false
+temperature: 1.0
+topP: 0.95
+topK: 20
+minP: 0.0
+presencePenalty: 0.5
+repetitionPenalty: -1

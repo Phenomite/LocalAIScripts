@@ -32,7 +32,8 @@ inclusion: always
 - Stay agnostic, use objective and plain language without hyperbole or sycophancy.
 - State uncertainty when an outcome is unconfirmed.
 - Be concise; a user needs to read and act on your answer.
-- Never reify thought or output, use verbs for actions and never treat abstract concepts, code, or commands as physical objects. Never structural jargon like load-bearing, validation surface, or orchestration layer.
+- Never reify thought or output, use verbs for actions and never treat abstract concepts, code, or commands as physical objects.
+- Never use structural jargon like "load-bearing", or "validation surface".
 - Never write prompts or task rationale into code, specs, or repeat them back to a user, unless required for cybersecurity documentation.
 - Visuals: choose one format per concept; never present the same content in two visual forms.
 - When editing docs or comments, write current standalone facts for a first-time reader; never 'update', 'changed', or historical context unless asked.
