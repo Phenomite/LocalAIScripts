@@ -27,16 +27,20 @@ $d = "$env:USERPROFILE\.omp\agent\rules"; New-Item -ItemType Directory -Force $d
 
 System: 3080Ti 12G, 270K Plus, 96GB Samsung DDR5, WD Black 8100 NVMe
 
-- Qwen3.8FN (Dflash2):
-  - ~80–85 tok/s short decode, ~1470–1505 tok/s 4K prefill, ~1820 tok/s 16K prefill
-- Qwen4 IQ4_XS (Dflash2):
-  - ~198 tok/s short decode, ~3915 tok/s 4K prefill, ~4220 tok/s 16K prefill
+- **Qwen3.8FN IQ3_XXS** (Dflash2):
+  - `~75–83` tok/s 16k decode, `~1470–1505` tok/s 4K prefill, `~1820` tok/s 16K prefill
+- **Qwen4 IQ3_S** (Dflash2):
+  - `~220` tok/s 16k decode, `~4200` tok/s 4K prefill, `~5100` tok/s 16K prefill
 
-### Strata `Qwen4-UD-IQ4_XS` with the fat Q8 N-gram (not 2nd shard)
+### Strata `Qwen4-UD-IQ4_XS` or lower with the fat Q8 N-gram (not 2nd shard)
 
-`Qwen4-MTP-Champ.ps1` or Dflash2 drafter launch json:
+Dflash2 drafter launch json:
 
 ```json
+"env": {
+    "STRATA_SPEC_COST": "1"
+},
+"reasoning_budget_tokens": 8192,
 "user_args": [
     "--vram-reserve-mib",
     "1088",
@@ -47,11 +51,17 @@ System: 3080Ti 12G, 270K Plus, 96GB Samsung DDR5, WD Black 8100 NVMe
     "--spec",
     "6",
     "--draft-conf",
-    "0.50",
+    "0.45",
     "--short-read",
     "128",
-    "--ple-gguf",
-    "C:\\Users\\<USER>\\Documents\\Strata\\Models\\qwen4-35b-a3b\\Qwen4-35B-A3B-PLE-Q8_0.gguf"
+    "--prefill",
+    "auto",
+    "--expert-profile",
+    "C:\\Users\\<USER>\\Documents\\Strata\\models\\qwen4-35b-a3b\\expert-profile-gsq-iq3_s.bin",
+    "--expert-profile-save",
+    "C:\\Users\\<USER>\\Documents\\Strata\\models\\qwen4-35b-a3b\\expert-profile-gsq-iq3_s.bin",
+    "--expert-profile-save-every",
+    "10"
 ],
 "sampling": {
     "temperature": 0.9,
