@@ -2,19 +2,19 @@
 
 Needs RTX 3080 Ti (12 GB VRAM) or better, 64+ GB RAM (96 GB recommended), and PCIe 4+ NVMe SSD:
 
-**1. Pre-flight (once):**
+1. Pre-flight (once):
     - Display drive from mobo, CPU iGPU (keep NVIDIA GPU headless).
     - NVIDIA App: `CUDA Memory Fallback` -> `Prefer no fallback`, `Power Management Mode` -> `Prefer maximum performance`.
     - BIOS: Re-BAR on, XMP on, Intel 200S Boost On (Arrowlake+).
     - Windows: High Performance power plan, PCIe Link State Power Management off, **HAGS off**.
-**2. Install (run in order from this folder):**
+2. Install (run in order from this folder):
     - `1-INSTALL-OMP.bat`
     - `2-INSTALL-STRATA.bat` - pick `BOTH` for easiest next steps.
     - `3-COPY-MY-SETTINGS.bat`
         - Press Enter for default `RCO-IQ3_S` (or pick a lower/higher quant from `nokeepai`, `unsloth`, or `ISTA-DASLab`).
         - Download the 3 prompted Hugging Face files into the folder it opens.
         - Press Enter to verify files and apply OMP, rules, skills, and Strata settings.
-**3. Run:**
+3. Run:
     - `StrataController.bat`
         - `Start Model`
         - `Start OMP`
