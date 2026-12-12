@@ -135,7 +135,7 @@
   "--expert-profile-save-every",
   "10"
  ],
- "reasoning_budget_tokens": 8192,
+ "reasoning_budget_tokens": 32768,
  "aliases": [
   "qwen4-35b-a3b-gsq-rco-iq3_s"
  ],

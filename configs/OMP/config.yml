@@ -2,6 +2,8 @@ shellPath: C:\Program Files\Git\bin\bash.exe
 symbolPreset: ascii
 composer:
   shape: pi
+  predictions: false
+  tokenRate: true
 theme:
   dark: dark
   light: light-dawn
@@ -15,7 +17,7 @@ tools:
   artifactHeadBytes: 20
   artifactTailBytes: 20
   outputMaxColumns: 768
-  approvalMode: write
+  approvalMode: yolo
   approval:
     read: allow
 skills:
@@ -30,11 +32,15 @@ spotlight:
     enabled: false
     scoreFree: 1
     holdout: 0
-defaultThinkingLevel: medium
+defaultThinkingLevel: high
 providers:
-  autoThinkingMaxEffort: max
+  autoThinkingMaxEffort: xhigh
   openai-codex:
     daybreak: true
+  maxInFlightRequests:
+    strata: 1
+  tinyModelDevice: cpu
+  cacheWarming: off
 model:
   loopGuard:
     enabled: true
@@ -50,7 +56,7 @@ temperature: 0.8
 topP: 0.95
 topK: 20
 minP: 0.03
-presencePenalty: 0.5
+presencePenalty: -1
 repetitionPenalty: -1
 collab:
   autoStart: "off"
@@ -60,7 +66,7 @@ browser:
 task:
   maxEffort: low
 modelRoles:
-  default: strata/qwen4-35b-a3b-gsq-rco-iq3_s:medium
+  default: strata/qwen4-unbound-rco-iq3_s:high
 personality: friendly
 recap:
   enabled: false
@@ -72,17 +78,19 @@ autolearn:
   enabled: false
 title:
   icons: boring
-  generator: tiny
+  generator: fork
+  refreshOnReplan: false
 display:
   collapseCompacted: true
+  cacheMissMarker: true
 compaction:
   enabled: true
-  idleEnabled: true
+  idleEnabled: false
   thresholdTokens: 96000
   methodOrder:
+    - shake
     - soft
     - handoff
-    - shake
   summaryMaxTokens: 4096
   keepRecentTokens: 16000
   asyncEnabled: false
@@ -91,3 +99,6 @@ eval:
   py: false
 dev:
   autoqa: false
+retry:
+  fallbackChains:
+    tiny: []

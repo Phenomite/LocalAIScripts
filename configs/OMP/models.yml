@@ -11,15 +11,15 @@ providers:
       reasoningDisableMode: none-effort
       disableReasoningOnToolChoice: false
     models:
-      - id: qwen4-35b-a3b-gsq-rco-iq3_s
-        name: Qwen4-35B-A3B (Strata, local)
+      - id: qwen4-unbound-rco-iq3_s
+        name: Qwen4-35B-A3B IQ3_S (Local, Niko Strata)
         reasoning: true
-        input: [text]
+        input: [text, image]
         contextWindow: 262144
-        maxTokens: 32768
+        maxTokens: 49152
         thinking:
           mode: effort
-          efforts: [low, medium, high, xhigh, max]
+          efforts: [low, medium, high, xhigh]
           requiresEffort: false
-          defaultLevel: medium
+          defaultLevel: high
         cost: {input: 0, output: 0, cacheRead: 0, cacheWrite: 0}
