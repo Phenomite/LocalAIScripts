@@ -27,7 +27,7 @@ tui:
   reactions: false
 spotlight:
   experiment:
-    enabled: true
+    enabled: false
     scoreFree: 1
     holdout: 0
 defaultThinkingLevel: medium
@@ -89,3 +89,5 @@ compaction:
 eval:
   js: false
   py: false
+dev:
+  autoqa: false
