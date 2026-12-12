@@ -137,7 +137,7 @@
  ],
  "reasoning_budget_tokens": 32768,
  "aliases": [
-  "qwen4-35b-a3b-gsq-rco-iq3_s"
+  "qwen4-35b-a3b-gsq-rco-iq3_s", "qwen4-unbound-rco-iq3_s"
  ],
  "sampling": {
   "temperature": 0.8,

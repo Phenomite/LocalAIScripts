@@ -1,7 +1,7 @@
 {
  "access": "local",
  "context": 262144,
- "custom_id": "qwen4-35b-a3b-custom-qwen4-unbound-rco-iq3-s",
+ "custom_id": "qwen4-unbound-rco-iq3-s",
  "custom_label": "qwen4-unbound-rco-iq3_s",
  "data_dir": null,
  "dfly_model": null,
