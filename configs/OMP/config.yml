@@ -99,6 +99,3 @@ eval:
   py: false
 dev:
   autoqa: false
-retry:
-  fallbackChains:
-    tiny: []

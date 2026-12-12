@@ -1,6 +1,14 @@
 {
  "exe": "component:strata-q4-lite",
  "args": [
+  "--pack",
+  "C:\\Users\\Bob\\Documents\\Strata\\packs\\qwen4-35b-a3b-custom-qwen4-unbound-rco-iq3-s",
+  "--native",
+  "C:\\Users\\Bob\\Documents\\Strata\\models\\qwen4-35b-a3b\\prepared\\GSQ-RCO-IQ3_S\\trunk40-GSQ-RCO-IQ3_S.gguf",
+  "--native-dense-gguf",
+  "C:\\Users\\Bob\\Documents\\Strata\\models\\qwen4-35b-a3b\\prepared\\GSQ-RCO-IQ3_S\\trunk40-GSQ-RCO-IQ3_S.gguf",
+  "--ple-gguf",
+  "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-unbound-rco-iq3_s\\Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00002-of-00002.gguf",
   "--expert-cache",
   "auto",
   "--kv",
@@ -31,7 +39,8 @@
   "10"
  ],
  "cwd": "C:\\Users\\Bob\\AppData\\Local\\Strata\\components\\control\\0.1.78",
- "model_name": "qwen4-unbound-rco-iq3-s",
+ "tokenizer": "C:\\Users\\Bob\\Documents\\Strata\\packs\\qwen4-35b-a3b-custom-qwen4-unbound-rco-iq3-s\\tokenizer",
+ "model_name": "qwen4-35b-a3b-custom-qwen4-unbound-rco-iq3-s",
  "arch": "qwen4exp_q4_lite",
  "log": "C:\\Users\\Bob\\AppData\\Local\\Strata\\launch\\qwen4-unbound-rco-iq3_s.engine.log",
  "lib_dirs": [],
@@ -47,6 +56,7 @@
  "vision": {
   "exe": "C:\\Users\\Bob\\AppData\\Local\\Strata\\components\\shapes\\q4_lite\\engine\\0.1.77-windows-x86_64-cuda-cuda13\\strata-vision.exe",
   "mmproj": "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-unbound-rco-iq3_s\\mmproj-BF16.gguf",
+  "model": "C:\\Users\\Bob\\Documents\\Strata\\models\\qwen4-35b-a3b\\prepared\\GSQ-RCO-IQ3_S\\trunk40-GSQ-RCO-IQ3_S.gguf",
   "gpu": false,
   "max_tokens": 300,
   "threads": 12
@@ -58,9 +68,17 @@
  "display_name": "qwen4-unbound-rco-iq3_s",
  "base_family": "qwen4-35b-a3b",
  "base_model": "GSQ-RCO-IQ3_S",
- "custom_bytes": 16127163584,
+ "custom_bytes": 16127164128,
  "custom_source": "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-unbound-rco-iq3_s\\Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
  "args_written": [
+  "--pack",
+  "C:\\Users\\Bob\\Documents\\Strata\\packs\\qwen4-35b-a3b-custom-qwen4-unbound-rco-iq3-s",
+  "--native",
+  "C:\\Users\\Bob\\Documents\\Strata\\models\\qwen4-35b-a3b\\prepared\\GSQ-RCO-IQ3_S\\trunk40-GSQ-RCO-IQ3_S.gguf",
+  "--native-dense-gguf",
+  "C:\\Users\\Bob\\Documents\\Strata\\models\\qwen4-35b-a3b\\prepared\\GSQ-RCO-IQ3_S\\trunk40-GSQ-RCO-IQ3_S.gguf",
+  "--ple-gguf",
+  "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-unbound-rco-iq3_s\\Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00002-of-00002.gguf",
   "--expert-cache",
   "auto",
   "--kv",
@@ -133,6 +151,14 @@
   "ui_thinking_written": "on"
  },
  "args_derived": [
+  "--pack",
+  "C:\\Users\\Bob\\Documents\\Strata\\packs\\qwen4-35b-a3b-custom-qwen4-unbound-rco-iq3-s",
+  "--native",
+  "C:\\Users\\Bob\\Documents\\Strata\\models\\qwen4-35b-a3b\\prepared\\GSQ-RCO-IQ3_S\\trunk40-GSQ-RCO-IQ3_S.gguf",
+  "--native-dense-gguf",
+  "C:\\Users\\Bob\\Documents\\Strata\\models\\qwen4-35b-a3b\\prepared\\GSQ-RCO-IQ3_S\\trunk40-GSQ-RCO-IQ3_S.gguf",
+  "--ple-gguf",
+  "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-unbound-rco-iq3_s\\Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00002-of-00002.gguf",
   "--expert-cache",
   "auto",
   "--kv",

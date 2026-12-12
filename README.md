@@ -8,9 +8,9 @@ Needs RTX 3080 Ti (12 GB VRAM) or better, 64+ GB RAM (96 GB recommended), and PC
     - BIOS: Re-BAR on, XMP on, Intel 200S Boost On (Arrowlake+).
     - Windows: High Performance power plan, PCIe Link State Power Management off, **HAGS off**.
 2. Install (run in order from this folder):
-    - `1-INSTALL-OMP.bat`
+    - `0-INSTALL-OMP.bat`
     - Install Strata `irm https://github.com/Niko1221/Strata/releases/latest/download/install.ps1 | iex`
-    - `3-COPY-MY-SETTINGS.bat`
+    - `1-COPY-MY-SETTINGS.bat`
         - Press Enter for default `RCO-IQ3_S` (or pick a lower/higher quant from `nokeepai`, `unsloth`, or `ISTA-DASLab`).
         - Download the 3 prompted Hugging Face files into the folder it opens.
         - Press Enter to verify files and apply OMP, rules, skills, and Strata settings.
@@ -53,7 +53,7 @@ System: RTX 3080 Ti 12 GB (headless), Core Ultra 7 270K Plus, 96 GB 6000CL34 DDR
     "--short-read",
     "128",
     "--mtp-draft-vocab",
-    "...\\Strata\\mtp\\rt\\draft_vocab_en.bin",
+    "C:\\Users\\Bob\\Documents\\Strata\\mtp\\rt\\draft_vocab_en.bin",
     "--pool-affinity",
     "all",
     "--pool-workers",

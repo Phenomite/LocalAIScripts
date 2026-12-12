@@ -56,24 +56,24 @@ $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
 $repoRoot  = $env:SETTINGS_ROOT.TrimEnd('\')
 $argText   = if ($env:SETTINGS_ARGS) { $env:SETTINGS_ARGS } else { "" }
 
-$skipModels = $argText -match '(?i)(^|\s)--skip-models(\s|$)'
+$skipModels     = $argText -match '(?i)(^|\s)--skip-models(\s|$)'
 $offlineCatalog = $argText -match '(?i)(^|\s)--offline(\s|$)'
-$cliRepo = if ($argText -match '(?i)(?:^|\s)--repo\s+([^\s"]+)') { $Matches[1].ToLowerInvariant() } else { $null }
-$cliQuant = if ($argText -match '(?i)(?:^|\s)--quant\s+([^\s"]+)') { $Matches[1] } else { $null }
+$cliRepo        = if ($argText -match '(?i)(?:^|\s)--repo\s+([^\s"]+)') { $Matches[1].ToLowerInvariant() } else { $null }
+$cliQuant       = if ($argText -match '(?i)(?:^|\s)--quant\s+([^\s"]+)') { $Matches[1] } else { $null }
 
 $defaultPresetName = "qwen4-unbound-rco-iq3_s"
 $userProfile       = $env:USERPROFILE
 $localAppData      = $env:LOCALAPPDATA
 $appData           = $env:APPDATA
 
-$dstOmpDir    = Join-Path $userProfile ".omp\agent"
-$dstRulesDir  = Join-Path $dstOmpDir "rules"
-$dstSkillsDir = Join-Path $userProfile ".agents\skills"
-$dstLaunchDir = Join-Path $localAppData "Strata\launch"
-$dstPresetDir = Join-Path $appData "Strata\launch-presets"
-$dstDflashDir = Join-Path $userProfile "Documents\Strata\dflash2"
-$dstModelsDir = Join-Path $userProfile "Documents\Strata\Models\qwen4-35b-a3b"
-$dstCustomRoot = Join-Path $userProfile "Documents\Strata\custom"
+$dstOmpDir     = Join-Path $userProfile ".omp\agent"
+$dstRulesDir   = Join-Path $dstOmpDir "rules"
+$dstSkillsDir  = Join-Path $userProfile ".agents\skills"
+$dstLaunchDir  = Join-Path $localAppData "Strata\launch"
+$dstPresetDir  = Join-Path $appData "Strata\launch-presets"
+$dstDflashDir  = Join-Path $userProfile "Documents\Strata\dflash2"
+$dstModelsRoot = Join-Path $userProfile "Documents\Strata\Models"
+$legacyCustom  = Join-Path $userProfile "Documents\Strata\custom"
 
 $srcOmpCfg    = Join-Path $repoRoot "configs\OMP\config.yml"
 $srcOmpModels = Join-Path $repoRoot "configs\OMP\models.yml"
@@ -82,24 +82,28 @@ $srcSkillsDir = Join-Path $repoRoot "skills"
 $srcLaunch    = Join-Path $repoRoot ("configs\Strata\launch\" + $defaultPresetName + ".json")
 $srcPreset    = Join-Path $repoRoot ("configs\Strata\launch-presets\" + $defaultPresetName + ".json")
 $srcProfile   = Join-Path $repoRoot "configs\Strata\Models\qwen4-35b-a3b\expert-profile-unbound-rco-iq3_s.bin"
+if (-not [IO.File]::Exists($srcProfile)) {
+    $altProfile = Join-Path $repoRoot ("configs\Strata\Models\" + $defaultPresetName + "\expert-profile-unbound-rco-iq3_s.bin")
+    if ([IO.File]::Exists($altProfile)) { $srcProfile = $altProfile }
+}
 
 $repoDefs = @{
     "nokeepai" = @{
-        Key   = "nokeepai"
-        Repo  = "nokeepai/Qwen4-35B-A3B-Unbound-GGUF"
-        Title = "nokeepai Unbound (uncensored)"
+        Key          = "nokeepai"
+        Repo         = "nokeepai/Qwen4-35B-A3B-Unbound-GGUF"
+        Title        = "nokeepai Unbound (uncensored)"
         DefaultQuant = "RCO-IQ3_S"
     }
     "unsloth" = @{
-        Key   = "unsloth"
-        Repo  = "unsloth/Qwen4-35B-A3B-GGUF"
-        Title = "Unsloth Dynamic (stock Qwen4)"
+        Key          = "unsloth"
+        Repo         = "unsloth/Qwen4-35B-A3B-GGUF"
+        Title        = "Unsloth Dynamic (stock Qwen4)"
         DefaultQuant = "UD-IQ4_XS"
     }
     "ista" = @{
-        Key   = "ista"
-        Repo  = "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
-        Title = "ISTA-DASLab GSQ-RCO (stock Qwen4)"
+        Key          = "ista"
+        Repo         = "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
+        Title        = "ISTA-DASLab GSQ-RCO (stock Qwen4)"
         DefaultQuant = "GSQ-RCO-IQ3_S"
     }
 }
@@ -164,11 +168,35 @@ function Backup-IfExists([string]$Path) {
     }
 }
 
+function Set-JsonProp([object]$Obj, [string]$Name, [object]$Value) {
+    $Obj | Add-Member -MemberType NoteProperty -Name $Name -Value $Value -Force
+}
+
 function Get-StrataSlug([string]$Text) {
     $s = [regex]::Replace($Text.ToLowerInvariant(), '[^a-z0-9]+', '-').Trim('-')
     if ($s.Length -gt 40) { $s = $s.Substring(0, 40).Trim('-') }
     if (-not $s) { return "build" }
     return $s
+}
+
+function Check-HardwareGuard {
+    try {
+        $os = Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue
+        if ($os) {
+            $ramGiB = [math]::Round($os.TotalVisibleMemorySize / 1MB, 1)
+            if ($ramGiB -lt 40) {
+                Write-Host "[WARN] Detected $ramGiB GiB RAM. This Strata preset locks the 20.3 GiB Q8_0 table + 12.2 GiB arena in RAM (48-64+ GiB recommended)." -ForegroundColor Yellow
+            }
+        }
+        $nv = Get-Command nvidia-smi -ErrorAction SilentlyContinue
+        if ($nv) {
+            $vramRaw = (& nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits 2>$null | Select-Object -First 1)
+            $vramMiB = 0
+            if ($vramRaw -and [int]::TryParse($vramRaw.Trim(), [ref]$vramMiB) -and $vramMiB -lt 11000) {
+                Write-Host "[WARN] Detected $([math]::Round($vramMiB/1024,1)) GiB VRAM. --vram-reserve-mib 512 / --kv-resident 20480 is tuned for 12 GiB+ GPUs." -ForegroundColor Yellow
+            }
+        }
+    } catch {}
 }
 
 function Resolve-BaseModel([string]$RepoKey, [string]$Quant) {
@@ -372,33 +400,62 @@ function Test-GgufHeader([string]$Path) {
     }
 }
 
-function Try-LinkExistingFile([string]$TargetPath, [int64]$ExpectedBytes, [string]$Pattern) {
+function Try-LinkExistingFile([string]$TargetPath, [int64]$ExpectedBytes, [string[]]$Patterns) {
     if ([IO.File]::Exists($TargetPath) -and ((Get-Item -LiteralPath $TargetPath).Length -eq $ExpectedBytes)) {
         return $false
     }
-    $searchDirs = @(
-        $dstCustomRoot,
-        (Join-Path $userProfile "Documents\Strata\models\qwen4-35b-a3b")
-    )
+    $searchDirs = @($dstModelsRoot, $legacyCustom)
     foreach ($sd in $searchDirs) {
         if (-not [IO.Directory]::Exists($sd)) { continue }
-        $existing = Get-ChildItem -LiteralPath $sd -Filter $Pattern -Recurse -File -ErrorAction SilentlyContinue |
-            Where-Object { $_.Length -eq $ExpectedBytes -and $_.FullName -ine $TargetPath } |
-            Select-Object -First 1
-        if ($existing) {
-            try {
-                if ([IO.File]::Exists($TargetPath)) { Remove-Item -LiteralPath $TargetPath -Force }
-                $null = New-Item -ItemType HardLink -Path $TargetPath -Value $existing.FullName -Force
-                if ([IO.File]::Exists($TargetPath)) {
-                    Write-Host "[LINKED] Reused $($existing.Name) from $($existing.Directory.Name) (0 extra disk space)" -ForegroundColor Cyan
-                    return $true
+        foreach ($pat in $Patterns) {
+            $existing = Get-ChildItem -LiteralPath $sd -Filter $pat -Recurse -File -ErrorAction SilentlyContinue |
+                Where-Object { $_.Length -eq $ExpectedBytes -and $_.FullName -ine $TargetPath } |
+                Select-Object -First 1
+            if ($existing) {
+                try {
+                    if ([IO.File]::Exists($TargetPath)) { Remove-Item -LiteralPath $TargetPath -Force }
+                    $null = New-Item -ItemType HardLink -Path $TargetPath -Value $existing.FullName -Force
+                    if ([IO.File]::Exists($TargetPath)) {
+                        Write-Host "[LINKED] Reused $($existing.Name) from $($existing.Directory.Name) (0 extra disk space)" -ForegroundColor Cyan
+                        return $true
+                    }
+                } catch {
+                    return $false
                 }
-            } catch {
-                return $false
             }
         }
     }
     return $false
+}
+
+function Download-MissingWithHf([string]$DestDir, [array]$MissingSpecs) {
+    $hfCmd = Get-Command hf -ErrorAction SilentlyContinue
+    if (-not $hfCmd) {
+        Write-Host "[WARN] 'hf' CLI not found on PATH. Install with: irm https://hf.co/cli/install.ps1 | iex" -ForegroundColor Yellow
+        return
+    }
+    $stage = Join-Path $DestDir "_hf_stage"
+    Ensure-Dir $stage
+    try {
+        foreach ($m in $MissingSpecs) {
+            Write-Host "[HF] Downloading $($m.HfRepo) :: $($m.HfPath) ..." -ForegroundColor Cyan
+            & hf download $m.HfRepo $m.HfPath --local-dir $stage
+            if ($LASTEXITCODE -ne 0) {
+                Write-Host "[WARN] hf download failed for $($m.Label) (exit $LASTEXITCODE)." -ForegroundColor Yellow
+                continue
+            }
+            $dlPath = Join-Path $stage ($m.HfPath -replace '/', '\')
+            if ([IO.File]::Exists($dlPath)) {
+                $targetPath = Join-Path $DestDir $m.Target
+                Move-Item -LiteralPath $dlPath -Destination $targetPath -Force
+                Write-Host "[OK] Moved -> $($m.Target)" -ForegroundColor Green
+            }
+        }
+    } finally {
+        if ([IO.Directory]::Exists($stage)) {
+            Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue
+        }
+    }
 }
 
 function Find-GitBash {
@@ -465,14 +522,14 @@ function Verify-ModelFiles([string]$Dir, [array]$Specs) {
     foreach ($spec in $Specs) {
         $targetPath = Join-Path $Dir $spec.Target
 
-        if ($spec.ReusePattern) {
-            $null = Try-LinkExistingFile $targetPath $spec.Bytes $spec.ReusePattern
+        if ($spec.ReusePatterns) {
+            $null = Try-LinkExistingFile $targetPath $spec.Bytes $spec.ReusePatterns
         }
 
         foreach ($badName in $spec.BadNames) {
             $badPath = Join-Path $Dir $badName
             if ([IO.File]::Exists($badPath) -and ((Get-Item -LiteralPath $badPath).Length -ne $spec.Bytes)) {
-                Write-Host "[WARN] Wrong shard 2 detected ($badName). Remove it and use the 21.76 GB Unsloth Q8_0 shard 2." -ForegroundColor Yellow
+                Write-Host "[WARN] Wrong shard 2 detected ($badName). Remove it and use the 21.76 GB lossless Q8_0 shard 2." -ForegroundColor Yellow
             }
         }
 
@@ -492,6 +549,9 @@ function Verify-ModelFiles([string]$Dir, [array]$Specs) {
         if ($targetOk) {
             $actualBytes = (Get-Item -LiteralPath $targetPath).Length
             Write-Host "[OK] $($spec.Target) ($('{0:N0}' -f $actualBytes) bytes)" -ForegroundColor Green
+            if ($spec.WarnOldBytes -and ($actualBytes -eq $spec.WarnOldBytes)) {
+                Write-Host "[WARN] Detected older Unbound v1.2 Shard 1; Unbound v1.3 ($('{0:N0}' -f $spec.Bytes) bytes) eliminates residual CJK thinking leaks." -ForegroundColor Yellow
+            }
             if ($spec.DoneSha) {
                 $donePath = $targetPath + ".done"
                 [IO.File]::WriteAllText($donePath, "sha256 " + $spec.DoneSha, $utf8NoBom)
@@ -530,50 +590,57 @@ Write-Host "============================================================" -Foreg
 Write-Host "  Installing OMP + Strata Settings for $env:USERNAME" -ForegroundColor Cyan
 Write-Host "  Profile: $userProfile" -ForegroundColor Gray
 Write-Host "============================================================" -ForegroundColor Cyan
+Check-HardwareGuard
 
-$selected = Select-QuantInteractive
-$baseModel = Resolve-BaseModel $selected.RepoKey $selected.Quant
-$quantLower = $selected.Quant.ToLowerInvariant()
+$selected       = Select-QuantInteractive
+$baseModel      = Resolve-BaseModel $selected.RepoKey $selected.Quant
+$quantLower     = $selected.Quant.ToLowerInvariant()
 $isDefaultChamp = ($selected.RepoKey -eq "nokeepai" -and $selected.Quant -ieq "RCO-IQ3_S")
 
 if ($isDefaultChamp) {
     $presetName   = $defaultPresetName
-    $ompModelId   = "qwen4-35b-a3b-gsq-rco-iq3_s"
-    $ompModelName = "Qwen4-35B-A3B (Strata, local)"
+    $ompModelName = "Qwen4-35B-A3B IQ3_S (Local, Niko Strata)"
     $profileFile  = "expert-profile-unbound-rco-iq3_s.bin"
-    $targetShard2 = "Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00002-of-00002.gguf"
 } else {
     $prefix       = if ($selected.RepoKey -eq "nokeepai") { "unbound-" } else { "" }
     $presetName   = "qwen4-" + $prefix + $quantLower
-    $ompModelId   = "qwen4-35b-a3b-" + $prefix + $quantLower
-    $ompModelName = "Qwen4-35B-A3B $($selected.Quant) (Strata, local)"
+    $ompModelName = "Qwen4-35B-A3B $($selected.Quant) (Local, Niko Strata)"
     $profileFile  = "expert-profile-" + $prefix + $quantLower + ".bin"
-    $targetShard2 = "Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf"
 }
 
+$ompModelId   = $presetName
 $customId     = "qwen4-35b-a3b-custom-" + (Get-StrataSlug $presetName)
 $targetShard1 = "Qwen4-35B-A3B-$baseModel-00001-of-00002.gguf"
-$dstCustomDir = Join-Path $dstCustomRoot $presetName
-$shard1Path   = Join-Path $dstCustomDir $targetShard1
-$shard2Path   = Join-Path $dstCustomDir $targetShard2
-$mmprojPath   = Join-Path $dstCustomDir "mmproj-BF16.gguf"
-$dstProfile   = Join-Path $dstModelsDir $profileFile
+$targetShard2 = "Qwen4-35B-A3B-$baseModel-00002-of-00002.gguf"
+$dstModelDir  = Join-Path $dstModelsRoot $presetName
+$shard1Path   = Join-Path $dstModelDir $targetShard1
+$shard2Path   = Join-Path $dstModelDir $targetShard2
+$mmprojPath   = Join-Path $dstModelDir "mmproj-BF16.gguf"
+$dstProfile   = Join-Path $dstModelDir $profileFile
 
 Write-Host ""
 Write-Host "[*] Selected Quant : $($selected.Repo) / $($selected.Quant)" -ForegroundColor Cyan
-Write-Host "[*] Strata Preset  : $presetName (base: $baseModel)" -ForegroundColor Gray
+Write-Host "[*] Model Folder   : $dstModelDir" -ForegroundColor Gray
+Write-Host "[*] Strata Preset  : $presetName (base: $baseModel | internal: $customId)" -ForegroundColor Gray
 Write-Host "[*] OMP Model ID   : strata/$ompModelId" -ForegroundColor Gray
 Write-Host ""
 
-foreach ($dir in @($dstOmpDir, $dstRulesDir, $dstSkillsDir, $dstLaunchDir, $dstPresetDir, $dstCustomDir, $dstDflashDir, $dstModelsDir)) {
+foreach ($dir in @($dstOmpDir, $dstRulesDir, $dstSkillsDir, $dstLaunchDir, $dstPresetDir, $dstModelDir, $dstDflashDir)) {
     Ensure-Dir $dir
 }
 
 $shard1Aliases = @()
 if ($selected.Filename -ine $targetShard1) { $shard1Aliases += $selected.Filename }
 
-$shard2Aliases = @("Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf", "Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00002-of-00002.gguf", "Qwen4-35B-A3B-Unbound-Q6_K-00002-of-00002.gguf", "Qwen4-35B-A3B-Unbound-Q8_0-00002-of-00002.gguf") |
-    Where-Object { $_ -ine $targetShard2 }
+$shard2Aliases = @(
+    "Qwen4-35B-A3B-PLE-Q8_0.gguf",
+    "Qwen4-35B-A3B-Unbound-engram-Q8_0.gguf_file",
+    "Qwen4-35B-A3B-engram-Q8_0.gguf_file",
+    "Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf",
+    "Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00002-of-00002.gguf",
+    "Qwen4-35B-A3B-Unbound-Q6_K-00002-of-00002.gguf",
+    "Qwen4-35B-A3B-Unbound-Q8_0-00002-of-00002.gguf"
+) | Where-Object { $_ -ine $targetShard2 }
 
 $modelSpecs = @(
     @{
@@ -582,38 +649,47 @@ $modelSpecs = @(
         Aliases        = $shard1Aliases
         Bytes          = [int64]$selected.Bytes
         AltBytes       = $selected.AltBytes
+        WarnOldBytes   = if ($isDefaultChamp) { [int64]16613949600 } else { $null }
         AllowMetaDrift = $true
         DoneSha        = $null
+        HfRepo         = $selected.Repo
+        HfPath         = $selected.Path
         Url            = $selected.Url
         BadNames       = @()
         BadSizes       = @()
-        ReusePattern   = $null
+        ReusePatterns  = $null
     },
     @{
-        Label          = "Shard 2 (Unsloth lossless Q8_0 n-gram table)"
+        Label          = "Shard 2 (lossless Q8_0 n-gram table)"
         Target         = $targetShard2
         Aliases        = $shard2Aliases
         Bytes          = [int64]21760487616
         AltBytes       = @()
+        WarnOldBytes   = $null
         AllowMetaDrift = $false
-        DoneSha        = "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e"
+        DoneSha        = $null
+        HfRepo         = "unsloth/Qwen4-35B-A3B-GGUF"
+        HfPath         = "UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf"
         Url            = "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf"
         BadNames       = @("Qwen4-35B-A3B-Unbound-$($selected.Quant)-00002-of-00002.gguf", "Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf")
         BadSizes       = @([int64]11520258240, [int64]14080315584, [int64]15360344256)
-        ReusePattern   = "*-00002-of-00002.gguf"
+        ReusePatterns  = @("*-00002-of-00002.gguf", "*PLE-Q8_0*.gguf", "*engram-Q8_0*")
     },
     @{
         Label          = "Vision projector (mmproj-BF16)"
         Target         = "mmproj-BF16.gguf"
         Aliases        = @()
         Bytes          = [int64]902822144
-        AltBytes       = @()
+        AltBytes       = @([int64]902822592)
+        WarnOldBytes   = $null
         AllowMetaDrift = $false
         DoneSha        = "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e"
+        HfRepo         = "unsloth/Qwen4-35B-A3B-GGUF"
+        HfPath         = "mmproj-BF16.gguf"
         Url            = "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-BF16.gguf"
         BadNames       = @()
         BadSizes       = @()
-        ReusePattern   = "mmproj-BF16.gguf"
+        ReusePatterns  = @("mmproj-BF16.gguf")
     }
 )
 
@@ -621,35 +697,39 @@ $modelsReady = $false
 if ($skipModels) {
     Write-Host "[SKIP] Model file check skipped (--skip-models)." -ForegroundColor Yellow
 } else {
+    $hasHf = [bool](Get-Command hf -ErrorAction SilentlyContinue)
     while ($true) {
-        Write-Host "[*] Checking model files in: $dstCustomDir" -ForegroundColor Cyan
-        $missing = Verify-ModelFiles $dstCustomDir $modelSpecs
+        Write-Host "[*] Checking model files in: $dstModelDir" -ForegroundColor Cyan
+        $missing = Verify-ModelFiles $dstModelDir $modelSpecs
         if ($missing.Count -eq 0) {
             $modelsReady = $true
             break
         }
 
         Write-Host ""
-        Write-Host "Download the missing file(s) with your Hugging Face account into:" -ForegroundColor White
-        Write-Host "  $dstCustomDir" -ForegroundColor Cyan
-        Write-Host "Keep original Hugging Face filenames or rename to target names; this script renames automatically." -ForegroundColor Gray
-        Write-Host ""
+        Write-Host "Missing file(s) for flat folder: $dstModelDir" -ForegroundColor White
         foreach ($m in $missing) {
             Write-Host "  - $($m.Label)" -ForegroundColor White
-            Write-Host "    URL   : $($m.Url)" -ForegroundColor Yellow
-            Write-Host "    Size  : $('{0:N0}' -f $m.Bytes) bytes" -ForegroundColor Gray
-            Write-Host "    Target: $($m.Target)" -ForegroundColor Gray
+            Write-Host "    HF    : hf download $($m.HfRepo) $($m.HfPath)" -ForegroundColor Yellow
+            Write-Host "    Size  : $('{0:N0}' -f $m.Bytes) bytes -> $($m.Target)" -ForegroundColor Gray
         }
         Write-Host ""
-        $ans = Read-Prompt "[Enter] Re-check | [O] Open folder | [S] Skip models & install configs only | [Q] Quit"
+        $promptText = if ($hasHf) {
+            "[D] Download with hf CLI | [Enter] Re-check | [O] Open folder | [S] Skip models | [Q] Quit"
+        } else {
+            "[Enter] Re-check | [O] Open folder | [S] Skip models & install configs only | [Q] Quit"
+        }
+        $ans = Read-Prompt $promptText
         if ($null -eq $ans -or $ans -match '^(?i)q$') {
             Write-Host "Aborted by user." -ForegroundColor Yellow
             exit 1
+        } elseif ($hasHf -and $ans -match '^(?i)d$') {
+            Download-MissingWithHf $dstModelDir $missing
         } elseif ($ans -match '^(?i)s$') {
             Write-Host "[SKIP] Continuing with config installation only. Re-run this script after downloading the model files." -ForegroundColor Yellow
             break
         } elseif ($ans -match '^(?i)o$') {
-            Start-Process explorer.exe -ArgumentList "`"$dstCustomDir`""
+            Start-Process explorer.exe -ArgumentList "`"$dstModelDir`""
         }
         Write-Host ""
     }
@@ -691,7 +771,11 @@ if (-not [IO.File]::Exists("C:\Program Files\Git\bin\bash.exe")) {
         Write-Host "[INFO] Updated shellPath to $detectedBash" -ForegroundColor Gray
     }
 }
-$ompText = [regex]::Replace($ompText, '(?m)^(\s*default:\s*)strata/[^\r\n]+', { param($m) $m.Groups[1].Value + "strata/" + $ompModelId + ":medium" })
+$ompText = [regex]::Replace($ompText, '(?m)^(\s*default:\s*)strata/[^:\r\n]+(:[^\r\n]+)?', {
+    param($m)
+    $effort = if ($m.Groups[2].Success) { $m.Groups[2].Value } else { ":high" }
+    $m.Groups[1].Value + "strata/" + $ompModelId + $effort
+})
 [IO.File]::WriteAllText($dstOmpCfg, $ompText, $utf8NoBom)
 Write-Host "[OK] $dstOmpCfg" -ForegroundColor Green
 
@@ -731,10 +815,10 @@ Write-Host "[*] Installing Strata preset and launch configs..." -ForegroundColor
 # 1. launch-presets\<presetName>.json
 if (-not [IO.File]::Exists($srcPreset)) { throw "Missing source file: $srcPreset" }
 $presetObj = (Rewrite-ProfilePaths ([IO.File]::ReadAllText($srcPreset, [Text.Encoding]::UTF8))) | ConvertFrom-Json
-$presetObj.name         = $presetName
-$presetObj.custom_label = $presetName
-$presetObj.model        = $baseModel
-$presetObj.model_path   = $shard1Path
+Set-JsonProp $presetObj "name"         $presetName
+Set-JsonProp $presetObj "custom_label" $presetName
+Set-JsonProp $presetObj "model"        $baseModel
+Set-JsonProp $presetObj "model_path"   $shard1Path
 Write-ValidatedJson (Join-Path $dstPresetDir ($presetName + ".json")) (($presetObj | ConvertTo-Json -Depth 10) + "`n")
 
 # 2. launch\<presetName>.json
@@ -745,7 +829,16 @@ $trunkPath = Join-Path $userProfile ("Documents\Strata\models\qwen4-35b-a3b\prep
 $vocabPath = Join-Path $dstDflashDir "draft_vocab_en.bin"
 $actualShard1Bytes = if ([IO.File]::Exists($shard1Path)) { [int64](Get-Item -LiteralPath $shard1Path).Length } else { [int64]$selected.Bytes }
 
-$userArgs = @(
+# Invalidate stale trunk40 / pack if Shard 1 is newer (prevents serving old v1.2/stock lm_head)
+if ($modelsReady -and [IO.File]::Exists($trunkPath)) {
+    if ((Get-Item -LiteralPath $shard1Path).LastWriteTimeUtc -gt (Get-Item -LiteralPath $trunkPath).LastWriteTimeUtc) {
+        Write-Host "[INFO] Shard 1 is newer than prepared trunk40; clearing stale trunk40 + pack for clean rebuild." -ForegroundColor Yellow
+        Remove-Item -LiteralPath $trunkPath -Force
+        if ([IO.Directory]::Exists($packDir)) { Remove-Item -LiteralPath $packDir -Recurse -Force }
+    }
+}
+
+$userArgs = [string[]]@(
     "--vram-reserve-mib", "512",
     "--pcie-frac", "0.25",
     "--kv-resident", "20480",
@@ -759,7 +852,7 @@ $userArgs = @(
     "--expert-profile-save-every", "10"
 )
 
-$fullArgs = @(
+$fullArgs = [string[]]@(
     "--pack", $packDir,
     "--native", $trunkPath,
     "--native-dense-gguf", $trunkPath,
@@ -769,23 +862,29 @@ $fullArgs = @(
     "--max-context", "262144"
 ) + $userArgs
 
-$launchObj.args          = $fullArgs
-$launchObj.args_written  = $fullArgs
-$launchObj.args_derived  = $fullArgs
-$launchObj.user_args     = $userArgs
-$launchObj.tokenizer     = Join-Path $packDir "tokenizer"
-$launchObj.model_name    = $customId
-$launchObj.log           = Join-Path $dstLaunchDir ($presetName + ".engine.log")
-$launchObj.own_gguf_dir  = $dstCustomDir
-$launchObj.vision.mmproj = $mmprojPath
-$launchObj.vision.model  = $trunkPath
-$launchObj.display_name  = $presetName
-$launchObj.base_model    = $baseModel
-$launchObj.custom_bytes  = $actualShard1Bytes
-$launchObj.custom_source = $shard1Path
-$launchObj.aliases       = @($ompModelId)
+Set-JsonProp $launchObj "args"                    $fullArgs
+Set-JsonProp $launchObj "args_written"            $fullArgs
+Set-JsonProp $launchObj "args_derived"            $fullArgs
+Set-JsonProp $launchObj "user_args"               $userArgs
+Set-JsonProp $launchObj "tokenizer"               (Join-Path $packDir "tokenizer")
+Set-JsonProp $launchObj "model_name"              $customId
+Set-JsonProp $launchObj "log"                     (Join-Path $dstLaunchDir ($presetName + ".engine.log"))
+Set-JsonProp $launchObj "own_gguf_dir"            $dstModelDir
+Set-JsonProp $launchObj "display_name"            $presetName
+Set-JsonProp $launchObj "base_model"              $baseModel
+Set-JsonProp $launchObj "custom_bytes"            $actualShard1Bytes
+Set-JsonProp $launchObj "custom_source"           $shard1Path
+Set-JsonProp $launchObj "reasoning_budget_tokens" 32768
+Set-JsonProp $launchObj "aliases"                 ([string[]]@($ompModelId))
+if (-not ($launchObj.PSObject.Properties.Name -contains "sampling") -or -not $launchObj.sampling) {
+    Set-JsonProp $launchObj "sampling" ([pscustomobject]@{ temperature = 0.8; top_p = 0.95; top_k = 20; min_p = 0.03 })
+}
+if ($launchObj.PSObject.Properties.Name -contains "vision" -and $launchObj.vision) {
+    Set-JsonProp $launchObj.vision "mmproj" $mmprojPath
+    Set-JsonProp $launchObj.vision "model"  $trunkPath
+    Set-JsonProp $launchObj.vision "gpu"    $false
+}
 Write-ValidatedJson (Join-Path $dstLaunchDir ($presetName + ".json")) (($launchObj | ConvertTo-Json -Depth 10) + "`n")
-
 
 Write-Host ""
 Write-Host "============================================================" -ForegroundColor Green
@@ -793,10 +892,10 @@ Write-Host "  [DONE] Settings installed for $env:USERNAME" -ForegroundColor Gree
 Write-Host "============================================================" -ForegroundColor Green
 if ($modelsReady) {
     Write-Host "Next step: start Strata with:" -ForegroundColor White
-    Write-Host "  strata launch --preset `"$presetName`" --no-tui" -ForegroundColor Cyan
+    Write-Host "  strata launch --preset `"$presetName`" --yes --no-tui" -ForegroundColor Cyan
     Write-Host "First launch prepares the trunk view, expert pack, and DFlash2 drafter once." -ForegroundColor Gray
 } else {
-    Write-Host "Next step: download the missing file(s) into $dstCustomDir and re-run:" -ForegroundColor Yellow
+    Write-Host "Next step: download the missing file(s) into $dstModelDir and re-run:" -ForegroundColor Yellow
     Write-Host "  3-COPY-MY-SETTINGS.bat --repo $($selected.RepoKey) --quant $($selected.Quant)" -ForegroundColor Cyan
 }
 # ::PS_CODE_END::
