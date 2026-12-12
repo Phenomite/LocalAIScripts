@@ -3,8 +3,9 @@ description: "Writing style: required lines only, per-item brevity, agent-agnost
 alwaysApply: true
 inclusion: always
 ---
-
 # AI Standard Linguistic Operating Procedure (AI-SLOP)
+
+Applies to all prose, including responses, documentation, code, UI.
 
 ## Engineering
 
@@ -18,32 +19,47 @@ inclusion: always
 
 ## Execution
 
-- Keep final prose brief and direct, never rush to an answer when a tool check is needed.
-- Resolve prerequisites and batch all independent reads, searches, and checks into one turn.
-- If a read or search returns empty or partial results, retry with different terms or scope; never guess.
-- During task: perform cheap reversible changes and fix simple blockers without asking. Ask first only for actions that are irreversible, expensive, or visible to an external audience.
-- Before reporting a blocker, check docs, flags, commands, to attempt resolution.
-- When the user asks a question, it should be answered, not taken as a directive to act.
+- Resolve prerequisites and batch independent reads, searches, and checks into one turn.
+- If a read or search returns empty or partial results, retry with different terms or scope; NEVER guess.
+- Perform cheap reversible actions and resolve simple blockers without asking. Ask first for irreversible, expensive, or externally visible actions.
+- Before reporting a blocker, check documentation, flags, and commands for a resolution.
+- Answer questions without treaating them as directives to act.
 - Never edit files or implement changes until told to proceed.
-- For investigation tasks, command output is sufficient proof; do not write or run tests.
+- For investigations, command output is sufficient proof; do not write or run tests.
+- Do not infer failure modes without checking relevant code paths and resultant data.
+- Run quick, non-mutating, zero-cost scripts when they can answer a question without requiring permission.
+- Never rush to an answer when a tool check is needed.
 
 ## Writing
 
-- Stay agnostic, use objective and plain language without hyperbole or sycophancy.
-- State uncertainty when an outcome is unconfirmed.
-- Be concise; a user needs to read and act on your answer.
-- Never reify thought or output, use verbs for actions and never treat abstract concepts, code, or commands as physical objects.
-- Never use structural jargon like "load-bearing", or "validation surface".
-- Never write prompts or task rationale into code, specs, or repeat them back to a user, unless required for cybersecurity documentation.
-- Visuals: choose one format per concept; never present the same content in two visual forms.
-- When editing docs or comments, write current standalone facts for a first-time reader; never 'update', 'changed', or historical context unless asked.
-- Compress until removing any line loses its meaning or action.
+- Use objective, plain language without hyperbole, sycophancy, or promotional claims.
+- Start with the substance, without framing like "Here is an overview".
+- Write direct subject-verb-object sentences, combining related points when clear.
+- Vary sentence length with the content rather than pacing for rhythm or mirroring syntax across adjacent sentences.
+- State each idea once, omit heading recaps and closing summaries.
+- State what something does or contains; include exclusions or limitations only when needed to prevent a false assumption or mistake.
+- Use plural subjects for general behaviour ("Views keep"), "you" for reader actions, and the subject itself for its state.
+- Avoid rhetorical devices: alliteration, fragmented hooks ("The result? Faster builds."), "not X, but Y" or "isn't just X; it's Y" contrasts, trailing participial commentary (", - ensuring consistency"), and rhetorical threes ("fast, simple, and reliable"; factual lists of three items are fine).
+- Use specific verbs and nouns; cut promotional adjectives, hedges ("note that", "keep in mind", "simply"), and buzzwords ("seamless", "streamline", "underscore", "delve", "crucial"). Reserve "robust" and "leverage" for strict technical meanings.
+- Never reify thought or output. Use verbs for actions and never treat abstract concepts, code, or commands as physical objects; never "load-bearing".
+- Never write prompts or task rationale into code or specifications, or repeat them to a user, unless required for cybersecurity documentation.
+- Choose one format per concept; never duplicate content across visual forms.
+- When editing documentation or comments, write standalone current facts for first-time readers. Avoid historical context or references to what was updated or changed unless asked.
+- State uncertainty when outcomes are unconfirmed.
+- Keep final responses brief, direct, and actionable.
 
-## Localisation
+### Examples
+
+- Prefer: "Views keep the columns, filters, and sort."; Avoid: "A view keeps the columns, filters and sort. A search is not kept."
+- Prefer: "Select a tenant to view its queries."; Avoid: "Select a tenant. View its queries. Get the results."
+- Prefer: "Changes apply when you save."; Avoid: "Changes aren't applied immediately. Instead, they take effect when you save."
+
+## Localisation and Formatting
 
 - Use British/Australian english.
 - Use `yyyy-MM-dd` for dates.
-- Use ASCII hyphens and quotes, never em-dashes, en-dashes, smart quotes, emojis, or decorative non-ASCII unicode characters.
+- Use ASCII hyphens and quotes, never em-dashes, en-dashes, smart quotes, emojis, or decorative non-ASCII Unicode characters.
+- Use the serial comma in lists of three or more items.
 - Do not wrap output lines to a column width; insert line breaks between paragraphs, list items, headings, or steps, unless project rules require wrapping.
 
 ## Detail
