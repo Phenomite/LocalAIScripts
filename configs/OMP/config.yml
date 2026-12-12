@@ -15,9 +15,11 @@ tools:
   artifactHeadBytes: 20
   artifactTailBytes: 20
   outputMaxColumns: 768
-  approvalMode: yolo
+  approvalMode: write
   approval:
     read: allow
+skills:
+  enableAgentsUser: true
 update:
   auto: true
 tui:
@@ -33,7 +35,23 @@ providers:
   autoThinkingMaxEffort: max
   openai-codex:
     daybreak: true
-temperature: 1
+model:
+  loopGuard:
+    enabled: true
+    checkAssistantContent: true
+    toolCallReminder: true
+  toolCallLoopGuard:
+    enabled: true
+    threshold: 3
+snapcompact:
+  systemPrompt: none
+  toolResults: false
+temperature: 0.8
+topP: 0.95
+topK: 20
+minP: 0.03
+presencePenalty: 0.5
+repetitionPenalty: -1
 collab:
   autoStart: "off"
 browser:
@@ -43,7 +61,7 @@ task:
   maxEffort: low
 modelRoles:
   default: strata/qwen4-35b-a3b-gsq-rco-iq3_s:medium
-personality: default
+personality: friendly
 recap:
   enabled: false
 telemetry:
@@ -51,7 +69,7 @@ telemetry:
 memory:
   backend: local
 autolearn:
-  enabled: true
+  enabled: false
 title:
   icons: boring
   generator: tiny
@@ -60,17 +78,14 @@ display:
 compaction:
   enabled: true
   idleEnabled: true
-  thresholdTokens: 101000
+  thresholdTokens: 96000
   methodOrder:
     - soft
     - handoff
     - shake
-  summaryMaxTokens: 16384
-  keepRecentTokens: 20000
+  summaryMaxTokens: 4096
+  keepRecentTokens: 16000
   asyncEnabled: false
-temperature: 1.0
-topP: 0.95
-topK: 20
-minP: 0.0
-presencePenalty: 0.5
-repetitionPenalty: -1
+eval:
+  js: false
+  py: false

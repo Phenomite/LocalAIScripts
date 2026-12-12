@@ -1,0 +1,25 @@
+providers:
+  strata:
+    baseUrl: http://127.0.0.1:8080/v1
+    api: openai-completions
+    auth: none
+    compat:
+      supportsDeveloperRole: false
+      supportsReasoningEffort: true
+      supportsReasoningParams: true
+      thinkingFormat: openai
+      reasoningDisableMode: none-effort
+      disableReasoningOnToolChoice: false
+    models:
+      - id: qwen4-35b-a3b-gsq-rco-iq3_s
+        name: Qwen4-35B-A3B (Strata, local)
+        reasoning: true
+        input: [text]
+        contextWindow: 262144
+        maxTokens: 32768
+        thinking:
+          mode: effort
+          efforts: [low, medium, high, xhigh, max]
+          requiresEffort: false
+          defaultLevel: medium
+        cost: {input: 0, output: 0, cacheRead: 0, cacheWrite: 0}

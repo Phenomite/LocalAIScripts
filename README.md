@@ -1,75 +1,35 @@
 # Phenom LocalLLM
 
-Needs RTX 3060 or better, >=16GB RAM, and PCIe 4+ NVMe SSD:
+Needs RTX 3080 Ti (12 GB VRAM) or better, 64+ GB RAM (96 GB recommended), and PCIe 4+ NVMe SSD:
 
-1. Install:
-    - `1-INSTALL-OMP.bat`;
+**1. Pre-flight (once):**
+    - Display drive from mobo, CPU iGPU (keep NVIDIA GPU headless).
+    - NVIDIA App: `CUDA Memory Fallback` -> `Prefer no fallback`, `Power Management Mode` -> `Prefer maximum performance`.
+    - BIOS: Re-BAR on, XMP on, Intel 200S Boost On (Arrowlake+).
+    - Windows: High Performance power plan, PCIe Link State Power Management off, **HAGS off**.
+**2. Install (run in order from this folder):**
+    - `1-INSTALL-OMP.bat`
     - `2-INSTALL-STRATA.bat` - pick `BOTH` for easiest next steps.
-2. Open Strata GUI.
-3. Pick Best Model (examples for 12 Gb VRAM + 64+gb RAM) (or swap for ablated `~/Documents/Strata/Models/`):
-    - DeepSeek 4.1 Flash 1017 -> `IQ2_XXS`
-    - Qwen3.8 Flash Next -> `IQ3_S`
-    - Qwen4-35B-A3B -> `IQ4_XS`
-4. (Optional) Use `StrataController.bat`
-    - `Start Model`
-    - `Sync OMP`
-    - `Start OMP`
-
-## My Rules
-
-Copy `rules\` into OMP, overwriting same-named files and leaving anything else there alone (run from this folder, no admin needed):
-
-```powershell
-$d = "$env:USERPROFILE\.omp\agent\rules"; New-Item -ItemType Directory -Force $d | Out-Null; Copy-Item .\rules\* $d -Force
-```
+    - `3-COPY-MY-SETTINGS.bat`
+        - Press Enter for default `RCO-IQ3_S` (or pick a lower/higher quant from `nokeepai`, `unsloth`, or `ISTA-DASLab`).
+        - Download the 3 prompted Hugging Face files into the folder it opens.
+        - Press Enter to verify files and apply OMP, rules, skills, and Strata settings.
+**3. Run:**
+    - `StrataController.bat`
+        - `Start Model`
+        - `Start OMP`
+    - Or CLI: `strata launch --preset "qwen4-unbound-rco-iq3_s" --no-tui`
 
 ## My best settings
 
-System: 3080Ti 12G, 270K Plus, 96GB Samsung DDR5, WD Black 8100 NVMe
+System: RTX 3080 Ti 12 GB (headless), Core Ultra 7 270K Plus, 96 GB 6000CL34 DDR5, SN8100 NVMe
 
-- **Qwen3.8FN IQ3_XXS** (Dflash2):
-  - `~75–83` tok/s 16k decode, `~1470–1505` tok/s 4K prefill, `~1820` tok/s 16K prefill
-- **Qwen4 IQ3_S** (Dflash2):
-  - `~220` tok/s 16k decode, `~4200` tok/s 4K prefill, `~5100` tok/s 16K prefill
-
-### Strata `Qwen4-UD-IQ4_XS` or lower with the fat Q8 N-gram (not 2nd shard)
-
-Dflash2 drafter launch json:
-
-```json
-"env": {
-    "STRATA_SPEC_COST": "1"
-},
-"reasoning_budget_tokens": 8192,
-"user_args": [
-    "--vram-reserve-mib",
-    "1088",
-    "--pcie-frac",
-    "0.15",
-    "--kv-resident",
-    "20480",
-    "--spec",
-    "6",
-    "--draft-conf",
-    "0.45",
-    "--short-read",
-    "128",
-    "--prefill",
-    "auto",
-    "--expert-profile",
-    "C:\\Users\\<USER>\\Documents\\Strata\\models\\qwen4-35b-a3b\\expert-profile-gsq-iq3_s.bin",
-    "--expert-profile-save",
-    "C:\\Users\\<USER>\\Documents\\Strata\\models\\qwen4-35b-a3b\\expert-profile-gsq-iq3_s.bin",
-    "--expert-profile-save-every",
-    "10"
-],
-"sampling": {
-    "temperature": 0.9,
-    "top_p": 0.95,
-    "top_k": 20,
-    "min_p": 0.03
-},
-```
+- **Niko Strata - Qwen4-35B-A3B Unbound v1.2 RCO-IQ3_S + Q8_0 n-gram + CPU Vision** (DFlash2 EN, applied by `3-COPY-MY-SETTINGS.bat`):
+  - `~235-250` (`16k`) tok/s decode, `4,260` (`4k`) / `5,253` (`16k`) tok/s prefill.
+- **Niko Strata - Qwen3.8FN IQ3_XXS** (Dflash2 EN):
+  - `~75-83` (`16k`) tok/s decode, `~1470-1505` (`4k`) / `~1820` (`16k`) tok/s prefill.
+- **Maya - DeepSeek 4.1 Flash 1017 IQ2_XXS + IQ4_NL n-gram + CPU Vision** (Dflash2 EN):
+  - `~25-35` (`16k`) tok/s decode, ?? didnt bench fully.
 
 ### Strata `Qwen3.8-Flash-Next`
 
