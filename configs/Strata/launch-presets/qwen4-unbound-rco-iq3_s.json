@@ -23,7 +23,7 @@
   "listen": null,
   "loop": null,
   "model": "GSQ-RCO-IQ3_S",
-  "model_path": "C:\\Users\\Bob\\Documents\\Strata\\custom\\qwen4-unbound-rco-iq3_s\\Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+  "model_path": "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-unbound-rco-iq3_s\\Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
   "mtp": "off",
   "name": "qwen4-unbound-rco-iq3_s",
   "no_key": false,

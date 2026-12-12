@@ -9,7 +9,7 @@ Needs RTX 3080 Ti (12 GB VRAM) or better, 64+ GB RAM (96 GB recommended), and PC
     - Windows: High Performance power plan, PCIe Link State Power Management off, **HAGS off**.
 2. Install (run in order from this folder):
     - `1-INSTALL-OMP.bat`
-    - `2-INSTALL-STRATA.bat` - pick `BOTH` for easiest next steps.
+    - Install Strata `irm https://github.com/Niko1221/Strata/releases/latest/download/install.ps1 | iex`
     - `3-COPY-MY-SETTINGS.bat`
         - Press Enter for default `RCO-IQ3_S` (or pick a lower/higher quant from `nokeepai`, `unsloth`, or `ISTA-DASLab`).
         - Download the 3 prompted Hugging Face files into the folder it opens.

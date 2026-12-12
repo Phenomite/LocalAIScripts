@@ -80,7 +80,6 @@ $srcOmpModels = Join-Path $repoRoot "configs\OMP\models.yml"
 $srcRulesDir  = Join-Path $repoRoot "rules"
 $srcSkillsDir = Join-Path $repoRoot "skills"
 $srcLaunch    = Join-Path $repoRoot ("configs\Strata\launch\" + $defaultPresetName + ".json")
-$srcChoices   = Join-Path $repoRoot ("configs\Strata\launch\" + $defaultPresetName + ".choices.json")
 $srcPreset    = Join-Path $repoRoot ("configs\Strata\launch-presets\" + $defaultPresetName + ".json")
 $srcProfile   = Join-Path $repoRoot "configs\Strata\Models\qwen4-35b-a3b\expert-profile-unbound-rco-iq3_s.bin"
 
@@ -787,15 +786,6 @@ $launchObj.custom_source = $shard1Path
 $launchObj.aliases       = @($ompModelId)
 Write-ValidatedJson (Join-Path $dstLaunchDir ($presetName + ".json")) (($launchObj | ConvertTo-Json -Depth 10) + "`n")
 
-# 3. launch\<presetName>.choices.json
-if ([IO.File]::Exists($srcChoices)) {
-    $choicesObj = (Rewrite-ProfilePaths ([IO.File]::ReadAllText($srcChoices, [Text.Encoding]::UTF8))) | ConvertFrom-Json
-    $choicesObj.custom_id    = $customId
-    $choicesObj.custom_label = $presetName
-    $choicesObj.model        = $baseModel
-    $choicesObj.model_path   = $shard1Path
-    Write-ValidatedJson (Join-Path $dstLaunchDir ($presetName + ".choices.json")) (($choicesObj | ConvertTo-Json -Depth 10) + "`n")
-}
 
 Write-Host ""
 Write-Host "============================================================" -ForegroundColor Green

@@ -1,14 +1,6 @@
 {
  "exe": "component:strata-q4-lite",
  "args": [
-  "--pack",
-  "C:\\Users\\Bob\\Documents\\Strata\\packs\\qwen4-35b-a3b-custom-qwen4-unbound-rco-iq3-s",
-  "--native",
-  "C:\\Users\\Bob\\Documents\\Strata\\models\\qwen4-35b-a3b\\prepared\\GSQ-RCO-IQ3_S\\trunk40-GSQ-RCO-IQ3_S.gguf",
-  "--native-dense-gguf",
-  "C:\\Users\\Bob\\Documents\\Strata\\models\\qwen4-35b-a3b\\prepared\\GSQ-RCO-IQ3_S\\trunk40-GSQ-RCO-IQ3_S.gguf",
-  "--ple-gguf",
-  "C:\\Users\\Bob\\Documents\\Strata\\custom\\qwen4-unbound-rco-iq3_s\\Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00002-of-00002.gguf",
   "--expert-cache",
   "auto",
   "--kv",
@@ -32,15 +24,14 @@
   "--mtp-draft-vocab",
   "C:\\Users\\Bob\\Documents\\Strata\\dflash2\\draft_vocab_en.bin",
   "--expert-profile",
-  "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-35b-a3b\\expert-profile-unbound-rco-iq3_s.bin",
+  "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-unbound-rco-iq3_s\\expert-profile-unbound-rco-iq3_s.bin",
   "--expert-profile-save",
-  "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-35b-a3b\\expert-profile-unbound-rco-iq3_s.bin",
+  "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-unbound-rco-iq3_s\\expert-profile-unbound-rco-iq3_s.bin",
   "--expert-profile-save-every",
   "10"
  ],
  "cwd": "C:\\Users\\Bob\\AppData\\Local\\Strata\\components\\control\\0.1.78",
- "tokenizer": "C:\\Users\\Bob\\Documents\\Strata\\packs\\qwen4-35b-a3b-custom-qwen4-unbound-rco-iq3-s\\tokenizer",
- "model_name": "qwen4-35b-a3b-custom-qwen4-unbound-rco-iq3-s",
+ "model_name": "qwen4-unbound-rco-iq3-s",
  "arch": "qwen4exp_q4_lite",
  "log": "C:\\Users\\Bob\\AppData\\Local\\Strata\\launch\\qwen4-unbound-rco-iq3_s.engine.log",
  "lib_dirs": [],
@@ -52,11 +43,10 @@
  "env": {
   "STRATA_SPEC_COST": "1"
  },
- "own_gguf_dir": "C:\\Users\\Bob\\Documents\\Strata\\custom\\qwen4-unbound-rco-iq3_s",
+ "own_gguf_dir": "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-unbound-rco-iq3_s",
  "vision": {
   "exe": "C:\\Users\\Bob\\AppData\\Local\\Strata\\components\\shapes\\q4_lite\\engine\\0.1.77-windows-x86_64-cuda-cuda13\\strata-vision.exe",
-  "mmproj": "C:\\Users\\Bob\\Documents\\Strata\\custom\\qwen4-unbound-rco-iq3_s\\mmproj-BF16.gguf",
-  "model": "C:\\Users\\Bob\\Documents\\Strata\\models\\qwen4-35b-a3b\\prepared\\GSQ-RCO-IQ3_S\\trunk40-GSQ-RCO-IQ3_S.gguf",
+  "mmproj": "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-unbound-rco-iq3_s\\mmproj-BF16.gguf",
   "gpu": false,
   "max_tokens": 300,
   "threads": 12
@@ -69,16 +59,8 @@
  "base_family": "qwen4-35b-a3b",
  "base_model": "GSQ-RCO-IQ3_S",
  "custom_bytes": 16127163584,
- "custom_source": "C:\\Users\\Bob\\Documents\\Strata\\custom\\qwen4-unbound-rco-iq3_s\\Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+ "custom_source": "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-unbound-rco-iq3_s\\Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
  "args_written": [
-  "--pack",
-  "C:\\Users\\Bob\\Documents\\Strata\\packs\\qwen4-35b-a3b-custom-qwen4-unbound-rco-iq3-s",
-  "--native",
-  "C:\\Users\\Bob\\Documents\\Strata\\models\\qwen4-35b-a3b\\prepared\\GSQ-RCO-IQ3_S\\trunk40-GSQ-RCO-IQ3_S.gguf",
-  "--native-dense-gguf",
-  "C:\\Users\\Bob\\Documents\\Strata\\models\\qwen4-35b-a3b\\prepared\\GSQ-RCO-IQ3_S\\trunk40-GSQ-RCO-IQ3_S.gguf",
-  "--ple-gguf",
-  "C:\\Users\\Bob\\Documents\\Strata\\custom\\qwen4-unbound-rco-iq3_s\\Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00002-of-00002.gguf",
   "--expert-cache",
   "auto",
   "--kv",
@@ -102,9 +84,9 @@
   "--mtp-draft-vocab",
   "C:\\Users\\Bob\\Documents\\Strata\\dflash2\\draft_vocab_en.bin",
   "--expert-profile",
-  "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-35b-a3b\\expert-profile-unbound-rco-iq3_s.bin",
+  "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-unbound-rco-iq3_s\\expert-profile-unbound-rco-iq3_s.bin",
   "--expert-profile-save",
-  "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-35b-a3b\\expert-profile-unbound-rco-iq3_s.bin",
+  "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-unbound-rco-iq3_s\\expert-profile-unbound-rco-iq3_s.bin",
   "--expert-profile-save-every",
   "10"
  ],
@@ -129,15 +111,15 @@
   "--mtp-draft-vocab",
   "C:\\Users\\Bob\\Documents\\Strata\\dflash2\\draft_vocab_en.bin",
   "--expert-profile",
-  "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-35b-a3b\\expert-profile-unbound-rco-iq3_s.bin",
+  "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-unbound-rco-iq3_s\\expert-profile-unbound-rco-iq3_s.bin",
   "--expert-profile-save",
-  "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-35b-a3b\\expert-profile-unbound-rco-iq3_s.bin",
+  "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-unbound-rco-iq3_s\\expert-profile-unbound-rco-iq3_s.bin",
   "--expert-profile-save-every",
   "10"
  ],
  "reasoning_budget_tokens": 32768,
  "aliases": [
-  "qwen4-35b-a3b-gsq-rco-iq3_s", "qwen4-unbound-rco-iq3_s"
+  "qwen4-unbound-rco-iq3_s"
  ],
  "sampling": {
   "temperature": 0.8,
@@ -151,14 +133,6 @@
   "ui_thinking_written": "on"
  },
  "args_derived": [
-  "--pack",
-  "C:\\Users\\Bob\\Documents\\Strata\\packs\\qwen4-35b-a3b-custom-qwen4-unbound-rco-iq3-s",
-  "--native",
-  "C:\\Users\\Bob\\Documents\\Strata\\models\\qwen4-35b-a3b\\prepared\\GSQ-RCO-IQ3_S\\trunk40-GSQ-RCO-IQ3_S.gguf",
-  "--native-dense-gguf",
-  "C:\\Users\\Bob\\Documents\\Strata\\models\\qwen4-35b-a3b\\prepared\\GSQ-RCO-IQ3_S\\trunk40-GSQ-RCO-IQ3_S.gguf",
-  "--ple-gguf",
-  "C:\\Users\\Bob\\Documents\\Strata\\custom\\qwen4-unbound-rco-iq3_s\\Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00002-of-00002.gguf",
   "--expert-cache",
   "auto",
   "--kv",
@@ -182,9 +156,9 @@
   "--mtp-draft-vocab",
   "C:\\Users\\Bob\\Documents\\Strata\\dflash2\\draft_vocab_en.bin",
   "--expert-profile",
-  "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-35b-a3b\\expert-profile-unbound-rco-iq3_s.bin",
+  "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-unbound-rco-iq3_s\\expert-profile-unbound-rco-iq3_s.bin",
   "--expert-profile-save",
-  "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-35b-a3b\\expert-profile-unbound-rco-iq3_s.bin",
+  "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-unbound-rco-iq3_s\\expert-profile-unbound-rco-iq3_s.bin",
   "--expert-profile-save-every",
   "10"
  ]
