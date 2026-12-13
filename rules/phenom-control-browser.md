@@ -4,7 +4,7 @@ alwaysApply: true
 ---
 # Control the Browser
 
-OMP sets UA that empties `navigator.userAgentData` while keeping `navigator.userAgent`. Clear it on every tab after `browser.open` and before the first navigation:
+OMP's UA empties `navigator.userAgentData` while keeping `navigator.userAgent`. Run this on every tab after `browser.open`, before first navigation:
 
 ```js
 await t.run(async ({ page }) => {
@@ -14,23 +14,24 @@ await t.run(async ({ page }) => {
 });
 ```
 
-If `navigator.userAgentData.getHighEntropyValues(["fullVersionList"])` returns empty, the UA override is still set.
+Empty `navigator.userAgentData.getHighEntropyValues(["fullVersionList"])` means the UA override is still set.
 
-## Using browser
+## Usage
 
-- The relay uses the user's logged-in browser. On tabs borrowed with `target:`, never navigate or clear cookies/storage without permission.
-- Release tabs with `browser.close({ all: true })` (borrowed tabs are released, not closed).
+- Relay uses the user's logged-in browser; on `target:`-borrowed tabs, NEVER navigate or clear cookies/storage without permission.
+- Release tabs with `browser.close({ all: true })` (borrowed tabs release, not close).
 - Keep request rates human.
 
-## Site Gotchas
+## Sites
 
-- eBay: `/sch/i.html?_nkw=<q>&LH_Sold=1&LH_Complete=1&_ipg=200`. Filter titles so unrelated items don't skew costs.
-- Facebook Marketplace: search `input[aria-label="Search Marketplace"]`, URL `/marketplace/<nodeId>/search/?query=<term>` (`?q=` returns the feed). Wait 3s and scroll once.
-- Reddit: use `old.reddit` `#header-bottom-right .user a` (`me.json` and the `www` header omit username).
+- eBay: `/sch/i.html?_nkw=<q>&LH_Sold=1&LH_Complete=1&_ipg=200`; filter titles to exclude unrelated items.
+- Facebook Marketplace: `input[aria-label="Search Marketplace"]` or `/marketplace/<nodeId>/search/?query=<term>` (NEVER `?q=`, returns feed); wait 3s, scroll once.
+- Reddit: read username from `old.reddit` `#header-bottom-right .user a` (`me.json` and `www` header omit it).
 
-## Browser Gotchas
+## Gotchas
 
-- `browser.open({ url, name })`; `tab.press("Enter", { selector })`; Use `aria/Name`, CSS, or XPath selectors (never `has-text()`).
-- `tab.evaluate` takes an expression or IIFE (no top-level `return`). JS eval cells print with `print()`.
-- `"Chrome detached omp from this tab"` (debugging bar cancelled): reuse an adopted tab or set `app: "auto"`.
-- `"Attempted to use detached Frame"` (idle tab closed): re-open it (`persist: true` survives turns).
+- API: `browser.open({ url, name })`; `tab.press("Enter", { selector })`.
+- Use `aria/Name`, CSS, or XPath selectors; NEVER use `has-text()`.
+- `tab.evaluate`: expression or IIFE (no top-level `return`). Print in JS eval cells with `print()`.
+- `"Chrome detached omp from this tab"` (debug bar cancelled): reuse adopted tab or set `app: "auto"`.
+- `"Attempted to use detached Frame"` (idle tab closed): reopen (`persist: true` survives turns).

@@ -4,7 +4,7 @@ condition: "(?i)\\b(I think the (flag|syntax|option|parameter) is|I'm not sure (
 scope: [thinking, text]
 interruptMode: prose-only
 ---
-# STOP SPECULATING. Don't hedge syntax, flags, or APIs
+# STOP SPECULATING: verify syntax, flags, and APIs
 
-1. For local code, run `grep`, `read`, or `--help` via `pwsh`.
-2. For external libraries, CLI tools, or docs, call `web_search` or read url immediately before writing code.
+1. Local code: run `grep`, `read`, or `--help` via `pwsh`.
+2. External libs, CLIs, or docs: call `web_search` or read the URL before writing code.

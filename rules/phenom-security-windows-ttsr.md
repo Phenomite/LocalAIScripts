@@ -9,8 +9,8 @@ globs:
   - "**/package.json"
   - "**/*.ts"
 ---
-# Time-Travelling Stream Rules (TTSR) for Win Security
+# Win Security (TTSR)
 
-- Always quote paths or env vars (`"$Path"`) and use `-LiteralPath` when paths may contain brackets.
-- Never use Invoke-Expression or iex on untrusted external input.
-- Never pipe irm, Invoke-RestMethod or Invoke-WebRequest into other commands without permission.
+- Always quote paths and env vars (`"$Path"`), and use `-LiteralPath` when paths may contain brackets.
+- NEVER use Invoke-Expression or iex on untrusted external input.
+- NEVER pipe irm, Invoke-RestMethod, or Invoke-WebRequest into other commands without permission.
