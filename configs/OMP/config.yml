@@ -55,7 +55,7 @@ snapcompact:
 temperature: 0.8
 topP: 0.95
 topK: 20
-minP: 0.03
+minP: 0.02
 presencePenalty: -1
 repetitionPenalty: -1
 collab:
