@@ -1,6 +1,6 @@
 # Phenom LocalLLM
 
-Needs RTX 3080 Ti (12 GB VRAM) or better, 64+ GB RAM (96 GB recommended), and PCIe 4+ NVMe SSD:
+Needs RTX 3080 (8 GB VRAM) or better, 32+ GB RAM (96 GB recommended), and PCIe 4+ NVMe SSD:
 
 1. Pre-flight (once):
     - Install CUDA 13+ <https://developer.nvidia.com/cuda-downloads>
@@ -23,7 +23,8 @@ Needs RTX 3080 Ti (12 GB VRAM) or better, 64+ GB RAM (96 GB recommended), and PC
 
 ## My best settings
 
-System: RTX 3080 Ti 12 GB (headless), Core Ultra 7 270K Plus, 96 GB 6000CL34 DDR5, SN8100 NVMe
+System: RTX 3080 Ti EVGA Ultra 12 GB (headless), Core Ultra 7 270K Plus, 96 GB 6000CL34 DDR5, SN8100 NVMe
+Tune: Afterburner 850mV core/pwr curve 2000mhz max, +250mhz memory, 100% power limit.
 
 - **Niko Strata - Qwen4-35B-A3B Unbound v1.3 RCO-IQ3_S + Q8_0 N-gram + CPU Vision** (DFlash2 EN, applied by `3-COPY-MY-SETTINGS.bat`):
   - Decode: `223-278` (`242` mean) tok/s (min-max of short+4k+16k)
