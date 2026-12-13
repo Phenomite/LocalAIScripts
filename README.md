@@ -28,7 +28,7 @@ System: RTX 3080 Ti 12 GB (headless), Core Ultra 7 270K Plus, 96 GB 6000CL34 DDR
 - **Niko Strata - Qwen4-35B-A3B Unbound v1.3 RCO-IQ3_S + Q8_0 N-gram + CPU Vision** (DFlash2 EN, applied by `3-COPY-MY-SETTINGS.bat`):
   - Decode: `220-278` tok/s (min-max of short+4k+16k)
   - 4k prefill: `4177-4450` tok/s (min-max)
-  - 16k prefill: `5333-5426` tok/s (min-max).
+  - 16k prefill: `5333-5426` tok/s (min-max)
 - **Niko Strata - Qwen3.8FN IQ3_XXS** (Dflash2 EN):
   - `~75-83` tok/s decode, `~1470-1505` (`4k`) / `~1820` (`16k`) tok/s prefill.
 - **Maya - DeepSeek 4.1 Flash 1017 IQ2_XXS + IQ4_NL n-gram + CPU Vision** (Dflash2 EN):
