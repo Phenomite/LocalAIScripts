@@ -3,13 +3,14 @@
 Needs RTX 3080 Ti (12 GB VRAM) or better, 64+ GB RAM (96 GB recommended), and PCIe 4+ NVMe SSD:
 
 1. Pre-flight (once):
+    - Install CUDA 13+ <https://developer.nvidia.com/cuda-downloads>
     - Display drive from mobo, CPU iGPU (keep NVIDIA GPU headless).
     - NVIDIA App: `CUDA Memory Fallback` -> `Prefer no fallback`, `Power Management Mode` -> `Prefer maximum performance`.
     - BIOS: Re-BAR on, XMP on, Intel 200S Boost On (Arrowlake+).
     - Windows: High Performance power plan, PCIe Link State Power Management off, **HAGS off**.
 2. Install (run in order from this folder):
+    - Install Strata: `irm https://github.com/Niko1221/Strata/releases/latest/download/install.ps1 | iex`
     - `0-INSTALL-OMP.bat`
-    - Install Strata `irm https://github.com/Niko1221/Strata/releases/latest/download/install.ps1 | iex`
     - `1-COPY-MY-SETTINGS.bat`
         - Press Enter for default `RCO-IQ3_S` (or pick a lower/higher quant from `nokeepai`, `unsloth`, or `ISTA-DASLab`).
         - Download the 3 prompted Hugging Face files into the folder it opens.
@@ -18,18 +19,20 @@ Needs RTX 3080 Ti (12 GB VRAM) or better, 64+ GB RAM (96 GB recommended), and PC
     - `StrataController.bat`
         - `Start Model`
         - `Start OMP`
-    - Or CLI: `strata launch --preset "qwen4-unbound-rco-iq3_s" --no-tui`
+    - Or CLI: `strata launch --preset qwen4-unbound-rco-iq3_s --no-tui`
 
 ## My best settings
 
 System: RTX 3080 Ti 12 GB (headless), Core Ultra 7 270K Plus, 96 GB 6000CL34 DDR5, SN8100 NVMe
 
-- **Niko Strata - Qwen4-35B-A3B Unbound v1.2 RCO-IQ3_S + Q8_0 n-gram + CPU Vision** (DFlash2 EN, applied by `3-COPY-MY-SETTINGS.bat`):
-  - `~235-250` (`16k`) tok/s decode, `4,260` (`4k`) / `5,253` (`16k`) tok/s prefill.
+- **Niko Strata - Qwen4-35B-A3B Unbound v1.3 RCO-IQ3_S + Q8_0 N-gram + CPU Vision** (DFlash2 EN, applied by `3-COPY-MY-SETTINGS.bat`):
+  - Decode: `220-278` tok/s (min-max of short+4k+16k)
+  - 4k prefill: `4177-4450` tok/s (min-max)
+  - 16k prefill: `5333-5426` tok/s (min-max).
 - **Niko Strata - Qwen3.8FN IQ3_XXS** (Dflash2 EN):
-  - `~75-83` (`16k`) tok/s decode, `~1470-1505` (`4k`) / `~1820` (`16k`) tok/s prefill.
+  - `~75-83` tok/s decode, `~1470-1505` (`4k`) / `~1820` (`16k`) tok/s prefill.
 - **Maya - DeepSeek 4.1 Flash 1017 IQ2_XXS + IQ4_NL n-gram + CPU Vision** (Dflash2 EN):
-  - `~25-35` (`16k`) tok/s decode, ?? didnt bench fully.
+  - `~25-35` tok/s decode, ?? didnt bench fully.
 
 ### Strata `Qwen3.8-Flash-Next`
 

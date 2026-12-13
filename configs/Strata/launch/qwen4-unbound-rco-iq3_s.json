@@ -38,7 +38,7 @@
   "--expert-profile-save-every",
   "10"
  ],
- "cwd": "C:\\Users\\Bob\\AppData\\Local\\Strata\\components\\control\\0.1.78",
+ "cwd": "C:\\Users\\Bob\\AppData\\Local\\Strata\\components\\control\\0.1.79",
  "tokenizer": "C:\\Users\\Bob\\Documents\\Strata\\packs\\qwen4-35b-a3b-custom-qwen4-unbound-rco-iq3-s\\tokenizer",
  "model_name": "qwen4-35b-a3b-custom-qwen4-unbound-rco-iq3-s",
  "arch": "qwen4exp_q4_lite",
@@ -54,7 +54,7 @@
  },
  "own_gguf_dir": "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-unbound-rco-iq3_s",
  "vision": {
-  "exe": "C:\\Users\\Bob\\AppData\\Local\\Strata\\components\\shapes\\q4_lite\\engine\\0.1.77-windows-x86_64-cuda-cuda13\\strata-vision.exe",
+  "exe": "C:\\Users\\Bob\\AppData\\Local\\Strata\\components\\shapes\\q4_lite\\engine\\0.1.79-windows-x86_64-cuda-cuda13\\strata-vision.exe",
   "mmproj": "C:\\Users\\Bob\\Documents\\Strata\\Models\\qwen4-unbound-rco-iq3_s\\mmproj-BF16.gguf",
   "model": "C:\\Users\\Bob\\Documents\\Strata\\models\\qwen4-35b-a3b\\prepared\\GSQ-RCO-IQ3_S\\trunk40-GSQ-RCO-IQ3_S.gguf",
   "gpu": false,
