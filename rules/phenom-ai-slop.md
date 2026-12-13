@@ -1,7 +1,6 @@
 ---
 description: "Writing style: required lines only, per-item brevity, agent-agnostic, imperative"
 alwaysApply: true
-inclusion: always
 ---
 # AI-SLOP
 

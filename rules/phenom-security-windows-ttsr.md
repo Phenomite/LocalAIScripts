@@ -1,13 +1,13 @@
 ---
-description: Windows pwsh, pnpm, and uv conventions for scripts and package management
-alwaysApply: false
-globs:
-  - "**/*.ps1"
-  - "**/*.bat"
-  - "**/*.py"
-  - "**/pyproject.toml"
-  - "**/package.json"
-  - "**/*.ts"
+description: "Windows PowerShell security: quote paths, use -LiteralPath for brackets, ban iex/Invoke-Expression and piped irm/Invoke-RestMethod/Invoke-WebRequest"
+condition:
+  - "(?i)\\b(Invoke-Expression|iex)\\b"
+  - "(?i)\\b(irm|Invoke-RestMethod|Invoke-WebRequest)\\b[^\\n]*\\|"
+  - "(?i)-Path\\s+[^\\s\"']*\\["
+  - "(?i)\\b(Get-Content|Set-Content|Remove-Item|Copy-Item|Move-Item|Get-Item|Test-Path|Get-ChildItem|Set-Location)\\s+\\$"
+scope: tool
+interruptMode: tool-only
+repeatMode: always
 ---
 # Win Security (TTSR)
 
