@@ -60,6 +60,7 @@ Applies to all prose, including responses, documentation, code, UI.
 - Use `yyyy-MM-dd` for dates.
 - Use ASCII hyphens and quotes, never em-dashes, en-dashes, smart quotes, emojis, or decorative non-ASCII Unicode characters.
 - Use the serial comma in lists of three or more items.
+- Place commas before the period.
 - Do not wrap output lines to a column width; insert line breaks between paragraphs, list items, headings, or steps, unless project rules require wrapping.
 
 ## Detail
