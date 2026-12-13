@@ -7,7 +7,7 @@ Needs RTX 3080 Ti (12 GB VRAM) or better, 64+ GB RAM (96 GB recommended), and PC
     - Drive display from mobo not the GPU (keep GPU headless).
     - NVIDIA Control Panel 3D Settings: `CUDA Memory Fallback` -> `Prefer no fallback`, `Power Management Mode` -> `Prefer maximum performance`.
     - BIOS: Re-BAR on, XMP on, Intel 200S Boost On (Arrowlake+).
-    - Windows: `Balanced` power plan (actually) + PCIe Link State Power Management off, `Hardware-accelerated GPU scheduling` off.
+    - Windows: `Balanced` power scheme in control panel (actually), with `Best performance` in W11 settings; PCIe Link State Power Management off; `Hardware-accelerated GPU scheduling` off.
 2. Install (run in order from this folder):
     - Install Strata: `irm https://github.com/Niko1221/Strata/releases/latest/download/install.ps1 | iex`
     - `0-INSTALL-OMP.bat`
@@ -26,9 +26,9 @@ Needs RTX 3080 Ti (12 GB VRAM) or better, 64+ GB RAM (96 GB recommended), and PC
 System: RTX 3080 Ti 12 GB (headless), Core Ultra 7 270K Plus, 96 GB 6000CL34 DDR5, SN8100 NVMe
 
 - **Niko Strata - Qwen4-35B-A3B Unbound v1.3 RCO-IQ3_S + Q8_0 N-gram + CPU Vision** (DFlash2 EN, applied by `3-COPY-MY-SETTINGS.bat`):
-  - Decode: `220-278` tok/s (min-max of short+4k+16k)
-  - 4k prefill: `4177-4450` tok/s (min-max)
-  - 16k prefill: `5333-5426` tok/s (min-max)
+  - Decode: `223-278` (`242` mean) tok/s (min-max of short+4k+16k)
+  - 4k prefill: `4242-4450` tok/s (min-max)
+  - 16k prefill: `5415-5484` tok/s (min-max)
 - **Niko Strata - Qwen3.8FN IQ3_XXS** (Dflash2 EN):
   - `~75-83` tok/s decode, `~1470-1505` (`4k`) / `~1820` (`16k`) tok/s prefill.
 - **Maya - DeepSeek 4.1 Flash 1017 IQ2_XXS + IQ4_NL n-gram + CPU Vision** (Dflash2 EN):
