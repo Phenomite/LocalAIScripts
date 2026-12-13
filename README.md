@@ -4,10 +4,10 @@ Needs RTX 3080 Ti (12 GB VRAM) or better, 64+ GB RAM (96 GB recommended), and PC
 
 1. Pre-flight (once):
     - Install CUDA 13+ <https://developer.nvidia.com/cuda-downloads>
-    - Display drive from mobo, CPU iGPU (keep NVIDIA GPU headless).
-    - NVIDIA App: `CUDA Memory Fallback` -> `Prefer no fallback`, `Power Management Mode` -> `Prefer maximum performance`.
+    - Drive display from mobo not the GPU (keep GPU headless).
+    - NVIDIA Control Panel 3D Settings: `CUDA Memory Fallback` -> `Prefer no fallback`, `Power Management Mode` -> `Prefer maximum performance`.
     - BIOS: Re-BAR on, XMP on, Intel 200S Boost On (Arrowlake+).
-    - Windows: High Performance power plan, PCIe Link State Power Management off, **HAGS off**.
+    - Windows: `Balanced` power plan (actually) + PCIe Link State Power Management off, `Hardware-accelerated GPU scheduling` off.
 2. Install (run in order from this folder):
     - Install Strata: `irm https://github.com/Niko1221/Strata/releases/latest/download/install.ps1 | iex`
     - `0-INSTALL-OMP.bat`

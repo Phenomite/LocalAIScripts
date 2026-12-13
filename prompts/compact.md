@@ -1,6 +1,6 @@
 # Compact
 
-> Google doesnt have a compact function, use this to do it manually
+> Google AI Studio doesnt have a compact function, use this to do it manually.
 
 ```text
 
