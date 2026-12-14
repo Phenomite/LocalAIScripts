@@ -1,5 +1,5 @@
 ---
-description: "Browser tool: clear broken OMP UA per tab, drive the user's browser safely, and Site gotchas"
+description: "Browser tool: clear broken OMP UA per tab, drive the user's browser safely, and site gotchas"
 alwaysApply: true
 ---
 # Control the Browser
