@@ -14,7 +14,7 @@ Applies to all prose: responses, docs, code, and UI.
 - Fix and double check; drop symptom catalogue.
 - NEVER disable, bypass, or exclude lint/format checks; fix the cause.
 - Abbreviate repeated terms after first use; leave contractions as-is.
-- After code edits, run the narrowest validating check once and report; skip extra audits, broad suites, or repo-wide checks unless asked.
+- Skip extra audits, broad suites, or repo-wide checks unless asked.
 
 ## Execution
 
