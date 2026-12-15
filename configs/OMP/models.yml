@@ -18,8 +18,8 @@ providers:
         contextWindow: 262144
         maxTokens: 49152
         thinking:
-          mode: effort
-          efforts: [low, medium, high, xhigh]
+          mode: anthropic-budget-effort
+          efforts: [low, medium, high, xhigh, max]
           requiresEffort: false
-          defaultLevel: high
+          defaultLevel: xhigh
         cost: {input: 0, output: 0, cacheRead: 0, cacheWrite: 0}
