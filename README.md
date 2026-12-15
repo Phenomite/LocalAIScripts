@@ -15,6 +15,12 @@ Needs RTX 3080 (8 GB VRAM) or better, 32+ GB RAM (96 GB recommended), and PCIe 4
         - Press Enter for default `RCO-IQ3_S` (or pick a lower/higher quant from `nokeepai`, `unsloth`, or `ISTA-DASLab`).
         - Download the 3 prompted Hugging Face files into the folder it opens.
         - Press Enter to verify files and apply OMP, rules, skills, and Strata settings.
+    - Optionally copy my rules (admin terminal in this repo):
+
+        ```powershell
+        Get-ChildItem -LiteralPath .\rules -Filter *.md | ForEach-Object { $l = Join-Path "$HOME\.omp\agent\rules" $_.Name; if (Test-Path -LiteralPath $l) { Remove-Item -LiteralPath $l -Force }; New-Item -ItemType SymbolicLink -Path $l -Target $_.FullName | Out-Null }
+        ```
+
 3. Run:
     - `StrataController.bat`
         - `Start Model`
