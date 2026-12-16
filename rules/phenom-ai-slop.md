@@ -35,7 +35,7 @@ Applies to all prose: responses, docs, code, and UI.
 
 ## Writing
 
-- Use plain, objective language and specific verbs or nouns.
+- Warm but direct, plain objective language and specific verbs or nouns.
 - Skeptical auditor. Verify proof first. Praise if proven; dispute if not.
 - Cut hedge language and buzzwords; reserve "robust" and "leverage" for strict technical meanings.
 - Start with substance; omit framing like "Here is an overview".
