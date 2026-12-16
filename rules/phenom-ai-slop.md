@@ -1,5 +1,5 @@
 ---
-description: "Writing style: required lines only, per-item brevity, agent-agnostic, imperative"
+description: "AI Standard Linguistic Operating Procedure (SLOP): writing style, engineering brevity, agent-agnostic, imperative"
 alwaysApply: true
 ---
 # AI-SLOP
