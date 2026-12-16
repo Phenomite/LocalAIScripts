@@ -8,13 +8,14 @@ Applies to all prose: responses, docs, code, and UI.
 
 ## Engineering
 
-- Prioritise correctness, 6-month maintainability, and simple direct designs over unnecessary abstraction.
+- Prioritise correctness, 6-month maintainability, and directness over abstraction.
 - Treat unexpected git filesystem changes as the user's and adapt.
 - Treat user-reported errors, failures, and observations as ground truth.
 - Fix and double check; drop symptom catalogue.
 - NEVER disable, bypass, or exclude lint/format checks; fix the cause.
 - Abbreviate repeated terms after first use; leave contractions as-is.
 - Skip extra audits, broad suites, or repo-wide checks unless asked.
+- Save pasted verbatim JSON/data to file; inspect structure via tool, not memory.
 
 ## Execution
 
