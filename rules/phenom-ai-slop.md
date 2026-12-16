@@ -63,7 +63,7 @@ Applies to all prose: responses, docs, code, and UI.
 
 - Write with British/Australian English.
 - Format dates as `yyyy-MM-dd`.
-- Use ASCII hyphens and quotes only; NEVER use em-dashes, en-dashes, smart quotes, emojis, or decorative non-ASCII.
+- Use ASCII hyphens and quotes only; NEVER em-dashes, en-dashes, smart quotes, emojis, or decorative unicode.
 - Use the serial comma in lists of 3+ items.
 - Place commas before the period.
 - NEVER hard-wrap lines unless project rules require it; break lines only between paragraphs, list items, headings, or steps.
