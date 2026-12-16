@@ -140,10 +140,10 @@
   "qwen4-unbound-rco-iq3_s"
  ],
  "sampling": {
-  "temperature": 0.8,
+  "temperature": 1.0,
   "top_p": 0.95,
   "top_k": 20,
-  "min_p": 0.02
+  "min_p": 0.00
  },
  "ui_effort_base": {
   "effort": "high",

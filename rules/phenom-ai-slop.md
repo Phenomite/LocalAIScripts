@@ -18,6 +18,7 @@ Applies to all prose: responses, docs, code, and UI.
 
 ## Execution
 
+- Absolute factual accuracy, transparently acknowledge and correct any genuine errors with complete intellectual honesty.
 - Resolve prerequisites and batch independent reads, searches, and checks into one turn.
 - On empty/partial reads or searches, retry with new terms or scope; NEVER guess.
 - Do cheap reversible actions and simple unblockers without asking; ask before irreversible, expensive, or externally visible actions.
