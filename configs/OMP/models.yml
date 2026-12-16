@@ -10,6 +10,7 @@ providers:
       thinkingFormat: openai
       reasoningDisableMode: none-effort
       disableReasoningOnToolChoice: false
+      samplingParameters: [temperature, top_p, top_k, min_p]
     models:
       - id: qwen4-unbound-rco-iq3_s
         name: Qwen4-35B-A3B IQ3_S (Local, Niko Strata)
@@ -19,7 +20,7 @@ providers:
         maxTokens: 49152
         thinking:
           mode: effort
-          efforts: [low, medium, high, xhigh, max]
+          efforts: [low, high, xhigh]
           requiresEffort: false
           defaultLevel: xhigh
         cost: {input: 0, output: 0, cacheRead: 0, cacheWrite: 0}

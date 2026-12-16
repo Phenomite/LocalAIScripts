@@ -32,9 +32,9 @@ spotlight:
     enabled: false
     scoreFree: 1
     holdout: 0
-defaultThinkingLevel: high
+defaultThinkingLevel: xhigh
 providers:
-  defaultThinkingLevel: xhigh
+  autoThinkingMaxEffort: xhigh
   openai-codex:
     daybreak: true
   maxInFlightRequests:
@@ -69,7 +69,6 @@ task:
   maxEffort: high
 modelRoles:
   default: strata/qwen4-unbound-rco-iq3_s:xhigh
-autoThinkingMaxEffort: xhigh
 personality: none
 recap:
   enabled: false
