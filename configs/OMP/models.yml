@@ -1,7 +1,7 @@
 providers:
   strata:
     baseUrl: http://127.0.0.1:8080/v1
-    api: anthropic-messages
+    api: openai-completions
     auth: none
     compat:
       supportsDeveloperRole: false
@@ -18,7 +18,7 @@ providers:
         contextWindow: 262144
         maxTokens: 49152
         thinking:
-          mode: anthropic-budget-effort
+          mode: effort
           efforts: [low, medium, high, xhigh, max]
           requiresEffort: false
           defaultLevel: xhigh

@@ -34,7 +34,7 @@ spotlight:
     holdout: 0
 defaultThinkingLevel: high
 providers:
-  autoThinkingMaxEffort: xhigh
+  defaultThinkingLevel: xhigh
   openai-codex:
     daybreak: true
   maxInFlightRequests:
@@ -52,10 +52,10 @@ model:
 snapcompact:
   systemPrompt: none
   toolResults: false
-temperature: 0.8
+temperature: -1
 topP: 0.95
 topK: 20
-minP: 0.02
+minP: -1
 presencePenalty: -1
 repetitionPenalty: -1
 collab:
@@ -63,11 +63,14 @@ collab:
 browser:
   relay: true
   headless: false
+  enabled: true
+  relayBrowser: brave
 task:
-  maxEffort: low
+  maxEffort: high
 modelRoles:
-  default: strata/qwen4-unbound-rco-iq3_s:high
-personality: friendly
+  default: strata/qwen4-unbound-rco-iq3_s:xhigh
+autoThinkingMaxEffort: xhigh
+personality: none
 recap:
   enabled: false
 telemetry:
@@ -99,3 +102,5 @@ eval:
   py: false
 dev:
   autoqa: false
+retry:
+  fallbackChains: { "gateway/*": [ "strata/qwen4-unbound-rco-iq3_s" ] }
