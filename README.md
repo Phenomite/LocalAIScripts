@@ -32,8 +32,8 @@ Needs RTX 3080 (8 GB VRAM) or better, 32+ GB RAM (96 GB recommended), and PCIe 4
 System: RTX 3080 Ti EVGA Ultra 12 GB (headless), Core Ultra 7 270K Plus, 96 GB 6000CL34 DDR5, SN8100 NVMe
 Tune: Afterburner 850mV core/pwr curve 2000mhz max, +250mhz memory, 100% power limit.
 
-- **Niko Strata - Qwen4-35B-A3B Unbound v1.3 RCO-IQ3_S + Q8_0 N-gram + CPU Vision** (DFlash2 EN, applied by `3-COPY-MY-SETTINGS.bat`):
-  - Decode: `223-278` (`242` mean) tok/s (min-max of short+4k+16k)
+- **Niko Strata - Qwen4-35B-A3B Unbound v1.4 RCO-IQ3_S + Q8_0 N-gram + CPU Vision** (DFlash2 EN, applied by `3-COPY-MY-SETTINGS.bat`):
+  - Decode: `223-278` (`242` mean / `310` burst & code) tok/s (min-max of short+4k+16k)
   - 4k prefill: `4242-4450` tok/s (min-max)
   - 16k prefill: `5415-5484` tok/s (min-max)
 - **Niko Strata - Qwen3.8FN IQ3_XXS** (Dflash2 EN):
