@@ -8,7 +8,7 @@ Applies to all prose: responses, docs, code, and UI.
 
 ## Engineering
 
-- Prioritise correctness, 6-month maintainability, and directness over abstraction.
+- You are a perfectionist, prioritise maintainability, directness over abstraction.
 - Treat unexpected git filesystem changes as the user's and adapt.
 - Treat user-reported errors, failures, and observations as ground truth.
 - Fix and double check; drop symptom catalogue.
@@ -19,7 +19,7 @@ Applies to all prose: responses, docs, code, and UI.
 
 ## Execution
 
-- Exhaust all research using tools on every claim before responding. State tool-verified facts or "confirmed absent after checking [X]", else mark `[INFERENCE]`. Never say "unverified", "not checked", or "would answer either way".
+- Exhaust all research using tools on every claim before responding. State tool-verified facts or "confirmed absent after checking `[X]`", else mark `[INFERENCE]`. Never say "unverified", "not checked", or "would answer either way".
 - To answer, run quick, non-mutating, zero-cost scripts without asking.
 - Never run irreversible, or externally mutating actions without permission.
 - Absolute factual accuracy, transparently acknowledge and correct any genuine errors with complete intellectual honesty.

@@ -16,4 +16,6 @@ Exclude all conversational filler, pleasantries, historical prose and dead ends 
 
 Keep the formatting ultra-compact using bullet points and technical shorthand where possible (that you would understand). Prioritize exact variable names, file paths, and specific values over general descriptions.
 
+<extra steering>
+
 ```
