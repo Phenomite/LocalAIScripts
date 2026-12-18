@@ -1,19 +1,24 @@
 # Phenom LocalLLM
 
-Needs RTX 3080 (8 GB VRAM) or better, 32+ GB RAM (96 GB recommended), and PCIe 4+ NVMe SSD:
+Needs RTX 3080 (8 GB VRAM), AMD RX 9k+ or better, 32+ GB RAM (96 GB recommended), and PCIe 4+ NVMe SSD:
 
 1. Pre-flight (once):
-    - Install CUDA 13+ <https://developer.nvidia.com/cuda-downloads>
-    - Drive display from mobo not the GPU (keep GPU headless).
+    - Install latest CUDA 13+ <https://developer.nvidia.com/cuda-downloads>.
+    - Dont have any cables plugged into GPU (keep GPU headless, use the motherboard Thunderbolt or DP/HDMI).
     - NVIDIA Control Panel 3D Settings: `CUDA Memory Fallback` -> `Prefer no fallback`, `Power Management Mode` -> `Prefer maximum performance`.
-    - BIOS: Re-BAR on, XMP on, Intel 200S Boost On (Arrowlake+).
-    - Windows: `Balanced` power scheme in control panel (actually), with `Best performance` in W11 settings; PCIe Link State Power Management off; `Hardware-accelerated GPU scheduling` off.
+    - BIOS: Re-BAR on, XMP on, Intel 200S Boost On (ArrowLake+).
+    - Windows:
+        - `Balanced` power scheme in old control panel (yes actually).
+        - Edit that and ensure PCIe Link State Power Management is Off.
+        - In Win 11 Settings > System > Power > Power Mode `Best Performance`.
+        - Win 11 Settings > System > Display > Graphics > Advanced > toggle `Hardware-accelerated GPU scheduling` Off.
+        - Win 11 Settings > System > Display > Graphics > Custom settings > Apps used in tandem with AI should use `Power saving` instead of GPU.
 2. Install (run in order from this folder):
     - Install Strata: `irm https://github.com/Niko1221/Strata/releases/latest/download/install.ps1 | iex`
     - `0-INSTALL-OMP.bat`
     - `1-COPY-MY-SETTINGS.bat`
         - Press Enter for default `RCO-IQ3_S` (or pick a lower/higher quant from `nokeepai`, `unsloth`, or `ISTA-DASLab`).
-        - Download the 3 prompted Hugging Face files into the folder it opens.
+        - Download the prompted Hugging Face files into the folder it opens.
         - Press Enter to verify files and apply OMP, rules, skills, and Strata settings.
     - Optionally copy my rules (admin terminal in this repo):
 
@@ -25,7 +30,10 @@ Needs RTX 3080 (8 GB VRAM) or better, 32+ GB RAM (96 GB recommended), and PCIe 4
     - `StrataController.bat`
         - `Start Model`
         - `Start OMP`
-    - Or CLI: `strata launch --preset qwen4-unbound-rco-iq3_s --no-tui`
+    - Or CLI:
+        - Start with `strata launch --preset qwen4-unbound-rco-iq3_s --no-tui`
+        - Stop with `strata launch --stop`
+    - GOTCHA: The Strata GUI does NOT use the `%LocalAppData%/Strata/launch/` path JSON we just copied and wont have the speed optimisations, it uses the `%LocalAppData%/Strata/install/` folder instead so copy there as well if you need the GUI.
 
 ## My best settings
 
@@ -38,8 +46,8 @@ Tune: Afterburner 850mV core/pwr curve 2000mhz max, +250mhz memory, 100% power l
   - 16k prefill: `5415-5484` tok/s (min-max)
 - **Niko Strata - Qwen3.8FN IQ3_XXS** (Dflash2 EN):
   - `~75-83` tok/s decode, `~1470-1505` (`4k`) / `~1820` (`16k`) tok/s prefill.
-- **Maya - DeepSeek 4.1 Flash 1017 IQ2_XXS + IQ4_NL n-gram + CPU Vision** (Dflash2 EN):
-  - `~25-35` tok/s decode, ?? didnt bench fully.
+- **Maya - DeepSeek 4.1 Flash 1214 IQ2_XXS + Q6 n-gram + CPU Vision** (DSpark XS2):
+  - `~27-35` tok/s decode, ?? didnt bench fully.
 
 ### Strata `Qwen3.8-Flash-Next`
 
