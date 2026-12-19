@@ -1,0 +1,84 @@
+{
+  "exe": "C:\\Users\\Bob\\Documents\\GitHub\\project-maya\\build\\maya-nemochonk.exe",
+  "backend": "cuda",
+  "gpu": [
+    0
+  ],
+  "args": [
+    "--serve",
+    "--backend",
+    "cuda",
+    "--model",
+    "C:\\Users\\Bob\\Documents\\Maya\\NemoChonk-Nano-95B-A7B-Preview\\Maya-M\\NemoChonk-Nano-95B-A7B-Preview-Maya-M-IQ3_S-00001-of-00002.gguf",
+    "--max-context",
+    "131072",
+    "--mmproj",
+    "C:\\Users\\Bob\\Documents\\Maya\\NemoChonk-Nano-95B-A7B-Preview\\vision\\mmproj-NemoChonk-Nano-95B-A7B-Preview-BF16.gguf",
+    "--ablate",
+    "C:\\Users\\Bob\\Documents\\Maya\\refusal-directions\\NemoChonk-Nano-95B-A7B-Preview-refusal-direction.gguf",
+    "--ablate-default",
+    "off",
+    "--drafting",
+    "mtp+lookup",
+    "--kv",
+    "auto",
+    "--cpu-threads",
+    "23",
+    "--reserve-gb",
+    "0.25"
+  ],
+  "cwd": "C:\\Users\\Bob\\Documents\\GitHub\\project-maya",
+  "tokenizer": "C:\\Users\\Bob\\Documents\\Maya\\NemoChonk-Nano-95B-A7B-Preview\\maya-nemochonk\\tokenizer",
+  "chat_template": "C:\\Users\\Bob\\Documents\\Maya\\NemoChonk-Nano-95B-A7B-Preview\\maya-nemochonk\\tokenizer\\chat_template.jinja",
+  "model_name": "nemochonk-nano-95b",
+  "port": 8081,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "min_p": 0.005
+  },
+  "reasoning_effort": "high",
+  "lib_dirs": [
+    "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.5\\bin",
+    "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.5\\bin\\x64"
+  ],
+  "log": "C:\\Users\\Bob\\Documents\\GitHub\\project-maya\\maya-nemochonk-maya-m.log",
+  "installer": {
+    "family": "nemochonk",
+    "quant": "NemoChonk-Nano-95B-A7B-Preview-Maya-M",
+    "nemochonk_quant": "maya-m",
+    "mtp": "builtin",
+    "drafting": "off",
+    "models_dir": "C:\\Users\\Bob\\Documents\\Maya",
+    "model_dir": "C:\\Users\\Bob\\Documents\\Maya\\NemoChonk-Nano-95B-A7B-Preview",
+    "written": "2026-12-19 16:18",
+    "ablate": "loaded",
+    "as_set_up": {
+      "context": 131072,
+      "gpus": [
+        0
+      ],
+      "env": {},
+      "ablate": false,
+      "images": true,
+      "parallel": 1,
+      "kv": "auto",
+      "draft": "none",
+      "reserve_gb": null,
+      "prefill_chunk": null,
+      "cpu_threads": null
+    }
+  },
+  "ablate": {
+    "file": "C:\\Users\\Bob\\Documents\\Maya\\refusal-directions\\NemoChonk-Nano-95B-A7B-Preview-refusal-direction.gguf",
+    "model": "NemoChonk-Nano-95B-A7B-Preview",
+    "fitted_on": "Maya-L",
+    "default": false
+  },
+  "env": {
+    "MAYA_NO_OPEN": "1",
+    "MAYA_NC_CPU_LANE_CPUS": "0,1,10,11,12,13,22,23,2,6,14,18,3,7,15,19,4,8,16,20,5,9,17,21",
+    "MAYA_NC_BATCH_MAX": "2048",
+    "MAYA_NC_GDP_WY": "tc"
+  }
+}

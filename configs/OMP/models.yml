@@ -27,3 +27,49 @@ providers:
           requiresEffort: false
           defaultLevel: xhigh
         cost: {input: 0, output: 0, cacheRead: 0, cacheWrite: 0}
+  maya:
+    baseUrl: http://127.0.0.1:8081/v1
+    api: openai-completions
+    auth: none
+    compat:
+      supportsDeveloperRole: false
+      supportsReasoningEffort: true
+      supportsReasoningParams: true
+      thinkingFormat: openai
+      reasoningDisableMode: none-effort
+      disableReasoningOnToolChoice: false
+      reasoningEffortMap:
+        low: low
+        medium: medium
+        high: high
+        xhigh: max
+        max: max
+      samplingParameters: [temperature, top_p]
+    models:
+      - id: deepseek-v4.1-flash-1214
+        name: DeepSeek-V4.1-Flash-1214 Maya-XS (Local, Project Maya)
+        reasoning: true
+        input: [text, image]
+        contextWindow: 131072
+        maxTokens: 49152
+        thinking:
+          mode: effort
+          efforts: [low, medium, high, xhigh]
+          requiresEffort: false
+          defaultLevel: high
+        cost: {input: 0, output: 0, cacheRead: 0, cacheWrite: 0}
+      - id: nemochonk-nano-95b
+        name: Mistral 5 Nano 95B-A7B Maya-M (Local, Project Maya)
+        reasoning: true
+        input: [text, image]
+        contextWindow: 131072
+        maxTokens: 49152
+        thinking:
+          mode: effort
+          efforts: [low, high, max]
+          requiresEffort: true
+          defaultLevel: high
+        compat:
+          reasoningContentField: reasoning_content
+          requiresReasoningContentForToolCalls: true
+        cost: {input: 0, output: 0, cacheRead: 0, cacheWrite: 0}

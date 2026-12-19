@@ -19,23 +19,23 @@ $defaultPreset = "nano-m"
 
 $presetCatalog = [ordered]@{
     deepseek = @{
-        Config  = "maya-deepseek-1214-maya-xs.json"
-        Label   = "DeepSeek-V4.1-Flash-1214 (Maya-XS)"
+        Config = "maya-deepseek-1214-maya-xs.json"
+        Label = "DeepSeek-V4.1-Flash-1214 (Maya-XS)"
         Aliases = @("ds4", "ds41", "deepseek-1214", "maya-xs")
     }
     "nano-m" = @{
-        Config  = "maya-nemochonk-maya-m.json"
-        Label   = "Mistral 5 Nano 95B-A7B (Maya-M IQ3_S)"
+        Config = "maya-nemochonk-maya-m.json"
+        Label = "Mistral 5 Nano 95B-A7B (Maya-M IQ3_S)"
         Aliases = @("nano", "nemochonk", "mistral5-nano", "maya-m")
     }
     "nano-l" = @{
-        Config  = "maya-nemochonk-maya-l.json"
-        Label   = "Mistral 5 Nano 95B-A7B (Maya-L MXFP4)"
+        Config = "maya-nemochonk-maya-l.json"
+        Label = "Mistral 5 Nano 95B-A7B (Maya-L MXFP4)"
         Aliases = @("maya-l")
     }
     "nano-s" = @{
-        Config  = "maya-nemochonk-maya-s.json"
-        Label   = "Mistral 5 Nano 95B-A7B (Maya-S IQ2_M)"
+        Config = "maya-nemochonk-maya-s.json"
+        Label = "Mistral 5 Nano 95B-A7B (Maya-S IQ2_M)"
         Aliases = @("maya-s")
     }
 }
@@ -82,12 +82,12 @@ function Read-MayaState {
 function Write-MayaState {
     param([int]$ProcId, [hashtable]$Info)
     $obj = [ordered]@{
-        pid    = $ProcId
+        pid = $ProcId
         preset = $Info.Name
-        label  = $Info.Label
+        label = $Info.Label
         config = $Info.ConfigPath
-        log    = $Info.LogPath
-        port   = $port
+        log = $Info.LogPath
+        port = $port
     }
     $obj | ConvertTo-Json -Depth 4 | Set-Content -Path $stateFile
     Set-Content -Path $pidFile -Value $ProcId -Encoding ascii
@@ -148,10 +148,10 @@ function Resolve-MayaPreset {
     }
 
     return @{
-        Name       = $canonical
-        Label      = $label
+        Name = $canonical
+        Label = $label
         ConfigPath = $cfgPath
-        LogPath    = $logPath
+        LogPath = $logPath
     }
 }
 
@@ -169,6 +169,9 @@ function Get-MayaEngineProcesses {
 
 function Test-MayaReady {
     try {
+        $health = Invoke-RestMethod -Uri "http://127.0.0.1:$port/health" -TimeoutSec 2
+        if ($health.status -ne "ok") { return $null }
+        if ($health.model) { return [string]$health.model }
         $resp = Invoke-RestMethod -Uri "http://127.0.0.1:$port/v1/models" -TimeoutSec 2
         if ($resp.data -and $resp.data.Count -gt 0) {
             return ($resp.data | ForEach-Object { $_.id }) -join ", "
@@ -181,6 +184,20 @@ function Test-MayaReady {
 
 function Stop-MayaServer {
     $stopped = $false
+    $cleanUnload = $false
+
+    if (@(Get-PortOwners -TargetPort $port).Count -gt 0) {
+        try {
+            Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:$port/models/unload" -Body '{}' -ContentType "application/json" -TimeoutSec 45 -ErrorAction Stop | Out-Null
+            $deadline = [DateTime]::UtcNow.AddSeconds(15)
+            while ([DateTime]::UtcNow -lt $deadline -and @(Get-MayaEngineProcesses).Count -gt 0) {
+                Start-Sleep -Milliseconds 250
+            }
+            if (@(Get-MayaEngineProcesses).Count -eq 0) {
+                $cleanUnload = $true
+            }
+        } catch { }
+    }
 
     if (Test-Path $pidFile) {
         $savedPid = (Get-Content $pidFile -Raw -ErrorAction SilentlyContinue).Trim()
@@ -205,9 +222,10 @@ function Stop-MayaServer {
 
     Remove-Item $stateFile -Force -ErrorAction SilentlyContinue
 
-    if ($stopped) {
+    if ($stopped -or $cleanUnload) {
         Start-Sleep -Milliseconds 400
-        Write-Host "Stopped Maya on :$port and released VRAM/RAM." -ForegroundColor Green
+        $note = if ($cleanUnload) { " (clean engine unload)" } else { "" }
+        Write-Host "Stopped Maya on :$port$note and released VRAM/RAM." -ForegroundColor Green
     } else {
         Write-Host "Maya is not running on :$port." -ForegroundColor Yellow
     }
@@ -269,8 +287,12 @@ switch ($Action) {
         Stop-StrataIfNeeded
         Remove-Item $outLog, $errLog -Force -ErrorAction SilentlyContinue
         $env:MAYA_NO_OPEN = "1"
-        $env:MAYA_DS4_REPLY_REUSE = "1"
         $env:MAYA_LOOP_GUARD_MEMO = "1"
+        if ($info.Name -eq "deepseek") {
+            $env:MAYA_DS4_REPLY_REUSE = "1"
+        } else {
+            Remove-Item Env:MAYA_DS4_REPLY_REUSE -ErrorAction SilentlyContinue
+        }
 
         $argStr = "`"$mayaPy`" --config `"$($info.ConfigPath)`" --port $port"
         $proc = Start-Process -FilePath $pyExe `
@@ -332,7 +354,7 @@ switch ($Action) {
         $engName = if ($engs.Count -gt 0) { ($engs.Name | Select-Object -Unique) -join ", " } else { "none" }
         $ramGb = if ($engs.Count -gt 0) { [math]::Round(($engs | Measure-Object WorkingSet64 -Sum).Sum / 1GB, 2) } else { 0 }
         [PSCustomObject]@{
-            Preset = if ($state -and $state.preset) { $state.preset } else { "none" }
+            Preset = if ($owners.Count -gt 0 -and $state -and $state.preset) { $state.preset } else { "none" }
             Endpoint = "http://127.0.0.1:$port/v1"
             Status = $apiState
             Engine = $engName
@@ -381,7 +403,8 @@ switch ($Action) {
     }
     "presets" {
         $state = Read-MayaState
-        $active = if ($state -and $state.preset) { $state.preset } else { "" }
+        $liveOwners = @(Get-PortOwners -TargetPort $port)
+        $active = if ($liveOwners.Count -gt 0 -and $state -and $state.preset) { $state.preset } else { "" }
         $seenConfigs = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
         $list = [System.Collections.Generic.List[object]]::new()
 
@@ -419,12 +442,12 @@ Usage: maya <action> [--preset <name>] [--swap] [--no-wait]
 
 Actions:
   launch [--preset <name>] [--swap] [--no-wait]   Start preset on :8081 (default: $defaultPreset)
-  stop - Stop active Maya preset and release VRAM/RAM
-  status - Show active preset, :8081 status, engine RAM, GPU
-  logs [--preset <name>] - Show last 40 lines of active (or named) preset log
-  presets - List available Maya presets and configs
-  bench [--preset <name>] - Run Project Maya built-in benchmark for preset
-  report [--preset <name>] - Generate maya-report.txt for preset
+  stop                                            Cleanly unload engine (saving .nc_eprof) and stop :8081
+  status                                          Show active preset, :8081 status, engine RAM, GPU
+  logs [--preset <name>]                          Show last 40 lines of active (or named) preset log
+  presets                                         List available Maya presets and configs
+  bench [--preset <name>]                         Run Project Maya built-in benchmark for preset
+  report [--preset <name>]                        Generate maya-report.txt for preset
 
 Examples:
   maya launch --preset nano-m --swap
