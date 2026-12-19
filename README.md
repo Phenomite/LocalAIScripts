@@ -34,6 +34,8 @@ Needs RTX 3080 (8 GB VRAM), AMD RX 9k+ or better, 32+ GB RAM (96 GB recommended)
         - Start with `strata launch --preset qwen4-unbound-rco-iq3_s --no-tui`
         - Stop with `strata launch --stop`
     - GOTCHA: The Strata GUI does NOT use the `%LocalAppData%/Strata/launch/` path JSON we just copied and wont have the speed optimisations, it uses the `%LocalAppData%/Strata/install/` folder instead so copy there as well if you need the GUI.
+4. Run BONUS (Maya):
+    - Copy the bin folder to your `C:\Users\<user>\.local\bin`
 
 ## My best settings
 

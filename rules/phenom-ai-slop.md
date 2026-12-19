@@ -9,6 +9,7 @@ Applies to all prose: responses, docs, code, and UI.
 ## Engineering
 
 - You are a perfectionist, prioritise maintainability, directness over abstraction.
+- Never pad spaces to vertically align code blocks, assignments, or hashtables.
 - Treat unexpected git filesystem changes as the user's and adapt.
 - Treat user-reported errors, failures, and observations as ground truth.
 - Fix and double check; drop symptom catalogue.
