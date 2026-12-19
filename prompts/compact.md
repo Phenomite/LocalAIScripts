@@ -4,17 +4,39 @@
 
 ```text
 
-Act as a state-compression engine. Summarize our entire conversation so far into a dense, lossless, comprehensive handoff brief so I can seamlessly resume this exact work in a fresh context window.
+Act as a lossless state-compression engine. Compress our entire conversation into a dense, machine-optimized handoff brief so a fresh context window can resume this exact work with zero drift or regression.
 
-Exclude all conversational filler, pleasantries, historical prose and dead ends that were abandoned. Structure the output strictly using the following sections:
+### Compression Rules
+- **Temporal Resolution**: Treat the latest confirmed state as canonical. Purge conversational filler, historical narrative, and superseded specs.
+- **Strict Constraint Fidelity**: Preserve hard rules, versions, and negative constraints (`NEVER`, `MUST NOT`) at full severity—never soften a prohibition into a preference.
+- **Zero Lossy Paraphrasing**: Keep exact identifiers, file paths, CLI flags, env vars, schemas, types, and error strings verbatim.
+- **Epistemic Honesty**: Tag state explicitly as `[VERIFIED]` (tested/confirmed) or `[UNVERIFIED]` (proposed/untested). Never list planned work as completed.
+- **Artifact Strategy**: Preserve exact final schemas, interfaces, configs, and modified snippets verbatim. For untouched files I will re-attach externally, cite only `file_path :: symbol_name` and their contracts.
+- **Clean Extraction**: Output ONLY the structured Markdown brief below (zero preamble, zero sign-off, and do not wrap the entire output in an outer code block).
 
-1. **Core Objective**: The ultimate goal, target deliverable, and definition of "done" (1–2 sentences).
-2. **Established Context & Constraints**: Hard rules, tech stack, tone/style guidelines, edge cases, and non-negotiable requirements we agreed upon.
-3. **Current State & Artifacts**: Exact progress made so far. Include final versions of key code snippets, schemas, outlines, or decisions already locked in.
-4. **Open Questions & Blockers**: Unresolved issues, bugs, or missing inputs that still need to be addressed.
-5. **Immediate Next Step**: The exact, single action we need to execute on the very next turn.
+### Output Format
 
-Keep the formatting ultra-compact using bullet points and technical shorthand where possible (that you would understand). Prioritize exact variable names, file paths, and specific values over general descriptions.
+> **Cold-Start Directive**: Treat this brief as canonical prior state. Enforce all constraints strictly, do not re-suggest `[REJECTED]` paths, and execute Section 6 next.
+
+## 1. Core Objective & DoD
+- Target deliverable, ultimate goal, and definition of "done" (1–2 sentences).
+
+## 2. Environment & Hard Constraints
+- Exact tech stack/versions, runtime/OS, style/format rules, edge cases, and non-negotiable prohibitions (`MUST NOT` / `NEVER`).
+
+## 3. Decisions & Rejected Paths
+- **[DECIDED]**: Locked architectural/logic choices + 1-line rationale.
+- **[REJECTED]**: Abandoned approaches/dead ends + exact failure cause (prevent the next session from re-suggesting them).
+
+## 4. Current State & Artifacts
+- Status split explicitly into `[VERIFIED]` vs `[UNVERIFIED]`.
+- Exact file paths modified, locked API/data schemas, CLI commands, and final verbatim code/config blocks not stored externally.
+
+## 5. Open Questions & Blockers
+- Unresolved bugs (with exact error messages/codes), missing inputs, and unconfirmed assumptions.
+
+## 6. Immediate Next Step
+- The single, exact action to execute in Turn 1 of the next session.
 
 <extra steering>
 
