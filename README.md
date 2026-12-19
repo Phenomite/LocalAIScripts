@@ -1,5 +1,7 @@
 # Phenom LocalLLM
 
+Less Slop and more an AI-fused repo, for best human-led AI excellence, QoL, and speed.
+
 Needs RTX 3080 (8 GB VRAM), AMD RX 9k+ or better, 32+ GB RAM (96 GB recommended), and PCIe 4+ NVMe SSD:
 
 1. Pre-flight (once):
@@ -34,8 +36,12 @@ Needs RTX 3080 (8 GB VRAM), AMD RX 9k+ or better, 32+ GB RAM (96 GB recommended)
         - Start with `strata launch --preset qwen4-unbound-rco-iq3_s --no-tui`
         - Stop with `strata launch --stop`
     - GOTCHA: The Strata GUI does NOT use the `%LocalAppData%/Strata/launch/` path JSON we just copied and wont have the speed optimisations, it uses the `%LocalAppData%/Strata/install/` folder instead so copy there as well if you need the GUI.
-4. Run BONUS (Maya):
-    - Copy the bin folder to your `C:\Users\<user>\.local\bin`
+4. BONUS (Maya Nemochonk Nano):
+    - Clone [Project-Maya](https://github.com/mw00/project-maya) to `Documents\GitHub\project-maya` (important location for using my scripts below);
+    - Open `Documents\GitHub\project-maya` right-click Open Terminal > `.\START-MAYA.bat --setup`;
+    - Follow the steps to use Nemochonk.
+    - Copy this repo's bin folder to your `C:\Users\<user>\.local\bin`;
+        - This gives you the ability to type `maya start` directly anywhere.
 
 ## My best settings
 
