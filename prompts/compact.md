@@ -4,39 +4,41 @@
 
 ```text
 
-Act as a lossless state-compression engine. Compress our entire conversation into a dense, machine-optimized handoff brief so a fresh context window can resume this exact work with zero drift or regression.
+Compress this chat into a compact Markdown hand-off brief for a fresh Google AI Studio session.
 
-### Compression Rules
-- **Temporal Resolution**: Treat the latest confirmed state as canonical. Purge conversational filler, historical narrative, and superseded specs.
-- **Strict Constraint Fidelity**: Preserve hard rules, versions, and negative constraints (`NEVER`, `MUST NOT`) at full severity—never soften a prohibition into a preference.
-- **Zero Lossy Paraphrasing**: Keep exact identifiers, file paths, CLI flags, env vars, schemas, types, and error strings verbatim.
-- **Epistemic Honesty**: Tag state explicitly as `[VERIFIED]` (tested/confirmed) or `[UNVERIFIED]` (proposed/untested). Never list planned work as completed.
-- **Artifact Strategy**: Preserve exact final schemas, interfaces, configs, and modified snippets verbatim. For untouched files I will re-attach externally, cite only `file_path :: symbol_name` and their contracts.
-- **Clean Extraction**: Output ONLY the structured Markdown brief below (zero preamble, zero sign-off, and do not wrap the entire output in an outer code block).
+### Rules
+- **Grounding**: Keep latest `[CONFIRMED]` (observed or user-approved) baseline and active `[PROPOSED]` (drafted or untested) deltas; user corrections win. Never claim chat edits are on disk or tested unless confirmed. Use only chat or attached facts; write `UNSPECIFIED` instead of guessing.
+- **Fidelity**: Keep `NEVER`/`MUST NOT` rules strict and paths, symbols, versions, flags, env vars, endpoints, schemas, types, and errors verbatim.
+- **Artefacts**: Include verbatim blocks only for chat-only state; never truncate with `...` (if oversized, give contract + diff and flag in Section 6 for export). Cite persisted files only as `file_path :: symbol_name` + contract.
+- **Output**: Purge filler and history; use telegraphic bullets, zero duplication, and `None` if empty. Emit only the brief under Output (no preamble, sign-off, or outer fence), keep the blockquote verbatim, and replace `<...>`.
 
-### Output Format
+### Output
 
-> **Cold-Start Directive**: Treat this brief as canonical prior state. Enforce all constraints strictly, do not re-suggest `[REJECTED]` paths, and execute Section 6 next.
+> **Cold-Start Directive**: Treat this brief as canonical state. Enforce Section 2, avoid `[REJECTED]` paths, and treat `[PROPOSED]` items as unverified. Stop and ask if any Section 6 prerequisite or Section 5 blocker is missing; otherwise execute Section 6 unless Turn 1 overrides it.
 
-## 1. Core Objective & DoD
-- Target deliverable, ultimate goal, and definition of "done" (1–2 sentences).
+## 1. Objective & Done Criteria
+<Deliverable, scope, and acceptance criteria in 1-2 concise sentences.>
 
-## 2. Environment & Hard Constraints
-- Exact tech stack/versions, runtime/OS, style/format rules, edge cases, and non-negotiable prohibitions (`MUST NOT` / `NEVER`).
+## 2. Environment & Constraints
+- **Stack**: <Runtime, versions, OS, and tooling.>
+- **Hard Rules**: <Exact `MUST NOT`/`NEVER` rules, invariants, edge cases, and style.>
 
 ## 3. Decisions & Rejected Paths
-- **[DECIDED]**: Locked architectural/logic choices + 1-line rationale.
-- **[REJECTED]**: Abandoned approaches/dead ends + exact failure cause (prevent the next session from re-suggesting them).
+- [DECIDED] <Choice: brief rationale.>
+- [REJECTED] <Dead end: exact failure cause.>
 
-## 4. Current State & Artifacts
-- Status split explicitly into `[VERIFIED]` vs `[UNVERIFIED]`.
-- Exact file paths modified, locked API/data schemas, CLI commands, and final verbatim code/config blocks not stored externally.
+## 4. State & Artefacts
+- **State**: <`[CONFIRMED]` and `[PROPOSED]` items.>
+- **External Files**: <`file_path :: symbol_name` + contract.>
+- **Chat-Only**: <Verbatim schemas, configs, commands, and unapplied diffs.>
 
-## 5. Open Questions & Blockers
-- Unresolved bugs (with exact error messages/codes), missing inputs, and unconfirmed assumptions.
+## 5. Open Issues & Blockers
+- **Blockers**: <Missing decisions or `"error"` (repro/cause): impact.>
+- **Non-Blocking**: <Unresolved bugs with exact errors/repros, unknowns.>
 
-## 6. Immediate Next Step
-- The single, exact action to execute in Turn 1 of the next session.
+## 6. Turn-1 Resume
+- **Prerequisites**: <Files, manual exports, and AI Studio settings (System Instructions, tools, or schema).>
+- **Next Action**: <Single Turn-1 step, inputs/outputs, and verification.>
 
 <extra steering>
 
