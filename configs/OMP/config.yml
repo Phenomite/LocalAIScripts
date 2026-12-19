@@ -66,9 +66,8 @@ browser:
   enabled: true
   relayBrowser: brave
 task:
-  maxEffort: high
-modelRoles:
-  default: strata/qwen4-unbound-rco-iq3_s:xhigh
+  maxEffort: xhigh
+modelRoles: { default: strata/qwen4-unbound-rco-iq3_s:xhigh }
 personality: none
 recap:
   enabled: false
