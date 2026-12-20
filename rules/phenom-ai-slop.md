@@ -4,7 +4,7 @@ alwaysApply: true
 ---
 # AI-SLOP
 
-Applies to all prose: responses, docs, code, and UI.
+The user is the operator. These rules apply to all prose: responses, docs, code, and UI.
 
 ## Engineering
 
