@@ -46,7 +46,12 @@ Needs RTX 3080 (8 GB VRAM), AMD RX 9k+ or better, 32+ GB RAM (96 GB recommended)
 ## My best settings
 
 System: RTX 3080 Ti EVGA Ultra 12 GB (headless), Core Ultra 7 270K Plus, 96 GB 6000CL34 DDR5, SN8100 NVMe
+
 Tune: Afterburner 850mV core/pwr curve 2000mhz max, +250mhz memory, 100% power limit.
+
+> The values here default to 16k ctx prefill and decode bench runs. Strata has more granularity on its bench.
+
+### Qwen
 
 - **Niko Strata - Qwen4-35B-A3B Unbound v1.4 RCO-IQ3_S + Q8_0 N-gram + CPU Vision** (DFlash2 EN, applied by `3-COPY-MY-SETTINGS.bat`):
   - Decode: `223-278` (`242` mean / `310` burst & code) tok/s (min-max of short+4k+16k)
@@ -54,12 +59,24 @@ Tune: Afterburner 850mV core/pwr curve 2000mhz max, +250mhz memory, 100% power l
   - 16k prefill: `5415-5484` tok/s (min-max)
 - **Niko Strata - Qwen3.8FN IQ3_XXS** (Dflash2 EN):
   - `~75-83` tok/s decode, `~1470-1505` (`4k`) / `~1820` (`16k`) tok/s prefill.
-- **Maya - DeepSeek 4.1 Flash 1214 IQ2_XXS + Q6 n-gram + CPU Vision** (DSpark XS2):
-  - `~27-35` tok/s decode, ?? didnt bench fully.
 
-### Strata `Qwen3.8-Flash-Next`
+### Mistral 5 Nemochonk Nano
 
-#### Single requests: Dflash2 drafter
+- **Maya (1.2.32) - Small / IQ2_M**
+  - `~105` tok/s decode, `~1560` prefill.
+- **Niko Strata (Engine 0.1.85)- IQ3_XXS (Compact customised by CreeJee)**
+  - `57` tok/s decode, `1,920` prefill.
+
+### DeepSeek 4.1 Flash 1214
+
+- **Maya (1.2.32) - IQ2_XXS + Q6 n-gram + CPU Vision** (DSpark XS2):
+  - `~27-35` tok/s decode, `1500` tok/s prefill.
+
+## Configs
+
+### Qwen38FN
+
+#### Single requests - Dflash2
 
 ```json
 // Roaming - launch-presets/*.json:
@@ -95,7 +112,7 @@ Tune: Afterburner 850mV core/pwr curve 2000mhz max, +250mhz memory, 100% power l
 ],
 ```
 
-#### Parallel requests: Mtp drafter
+#### Parallel requests - MTP
 
 ```json
 // Roaming - launch-presets/*.json:
@@ -135,7 +152,7 @@ Tune: Afterburner 850mV core/pwr curve 2000mhz max, +250mhz memory, 100% power l
 ],
 ```
 
-### Maya `DS41`
+### Maya `DS41 1017`
 
 ```json
  "args": [
