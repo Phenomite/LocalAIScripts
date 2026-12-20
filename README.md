@@ -76,6 +76,8 @@ Tune: Afterburner 850mV core/pwr curve 2000mhz max, +250mhz memory, 100% power l
 
 ### Qwen38FN
 
+<details>
+
 #### Single requests - Dflash2
 
 ```json
@@ -152,7 +154,11 @@ Tune: Afterburner 850mV core/pwr curve 2000mhz max, +250mhz memory, 100% power l
 ],
 ```
 
+</details>
+
 ### Maya `DS41 1017`
+
+<details>
 
 ```json
  "args": [
@@ -204,3 +210,5 @@ Tune: Afterburner 850mV core/pwr curve 2000mhz max, +250mhz memory, 100% power l
   "top_p": 0.95
  },
 ```
+
+</details>
