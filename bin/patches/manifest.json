@@ -1,0 +1,4377 @@
+{
+  "recipe": "CreeJee Concise-NemoChonk-Nano-95B-A7B-Derisked (beta*=1.00, 100% Concise v2 + 100% Blackfrost arm2 Balanced Derisked + Frozen-GDP)",
+  "target_model": "NemoChonk-Nano-95B-A7B-Preview-Maya-S-IQ2_M.gguf",
+  "target_sha256_unpatched": "72fc45471a23d6ff9d7304a3f76f75dcf0daf467035b008d39fb2adc474fdd86",
+  "n_tensors": 312,
+  "total_bytes": 3658481664,
+  "tensors": {
+    "layers.0.attention.wk.weight": {
+      "maya_name": "layers.0.attention.wk.weight",
+      "blk_name": "blk.0.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "a4a25af721b642d72d57e61cd0f059e38a3672bb6704bd0dad20c001aa543ce1"
+    },
+    "layers.0.attention.wo.weight": {
+      "maya_name": "layers.0.attention.wo.weight",
+      "blk_name": "blk.0.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "534b8c364a9e92837ab1dc15008543fc9bb8343daa1948f1c5987bff1bd7c203"
+    },
+    "layers.0.attention.wo_gate.weight": {
+      "maya_name": "layers.0.attention.wo_gate.weight",
+      "blk_name": "blk.0.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "80cd0bffb97f41622b0f22d5f394d24b0e3c7de2eb939402fb976b2cb522605f"
+    },
+    "layers.0.attention.wq.weight": {
+      "maya_name": "layers.0.attention.wq.weight",
+      "blk_name": "blk.0.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "b2ad9e71d0e2c946b7bd75456fd3fe217f452c49de1b9aa77205fc1ff44f1d9c"
+    },
+    "layers.0.attention.wv.weight": {
+      "maya_name": "layers.0.attention.wv.weight",
+      "blk_name": "blk.0.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "d673329d941c68301a8e986603f1085af95dfae481629977f7a252de0e32236b"
+    },
+    "layers.1.ffn.ffn.w1.weight": {
+      "maya_name": "layers.1.ffn.ffn.w1.weight",
+      "blk_name": "blk.0.ffn_up.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        12288
+      ],
+      "nbytes": 40108032,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "769a7aa6e826eb72484201069920c94de5bcf052c69b69a4aa7fc658d63494f9"
+    },
+    "layers.1.ffn.ffn.w2.weight": {
+      "maya_name": "layers.1.ffn.ffn.w2.weight",
+      "blk_name": "blk.0.ffn_down.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        12288,
+        3072
+      ],
+      "nbytes": 40108032,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "048407d77fd5b1a58348d8f3ce5942741ecda3e704d5e2ee3b792d415e9d380c"
+    },
+    "layers.11.attention.wk.weight": {
+      "maya_name": "layers.11.attention.wk.weight",
+      "blk_name": "blk.6.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "2ab88903c6c8d37e3650688dc4b5cb2e1f631ab72f18ac7e5782fa88fd00072a"
+    },
+    "layers.11.attention.wo.weight": {
+      "maya_name": "layers.11.attention.wo.weight",
+      "blk_name": "blk.6.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "06d93a5433cd58e9cd47408f7472a9ba54735bb562855ead9d5e1348fe462f7d"
+    },
+    "layers.11.attention.wo_gate.weight": {
+      "maya_name": "layers.11.attention.wo_gate.weight",
+      "blk_name": "blk.6.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "f79b4b173ecb1303b4b23297627415ac9a051d12d01b2518119170e2079152c5"
+    },
+    "layers.11.attention.wq.weight": {
+      "maya_name": "layers.11.attention.wq.weight",
+      "blk_name": "blk.6.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "84102dd6a555f4a6e1c4b3bc5665321566828e78fffa686cf91908d1326b94ae"
+    },
+    "layers.11.attention.wv.weight": {
+      "maya_name": "layers.11.attention.wv.weight",
+      "blk_name": "blk.6.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "c389bdb4a0d3ce632f135a38cf6aa6ff517a5357e72eb0f37974305c86091f24"
+    },
+    "layers.12.attention.wk.weight": {
+      "maya_name": "layers.12.attention.wk.weight",
+      "blk_name": "blk.7.attn_k.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        256
+      ],
+      "nbytes": 1572864,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00001-of-00002.gguf",
+      "sha256": "6850ee1364140f4145d8fa3783816c1b5d5a0be30af055d1ae962872c4a63981"
+    },
+    "layers.12.attention.wo.weight": {
+      "maya_name": "layers.12.attention.wo.weight",
+      "blk_name": "blk.7.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "efbf1eff62e91c426a5318f53f47d73a0d49405e9351ddfa2c3fbede7526cb22"
+    },
+    "layers.12.attention.wq.weight": {
+      "maya_name": "layers.12.attention.wq.weight",
+      "blk_name": "blk.7.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "10cfd4e3a4fefe7de277665daa90be78a578f09eee784e4336cb2abc2de011c8"
+    },
+    "layers.12.attention.wv.weight": {
+      "maya_name": "layers.12.attention.wv.weight",
+      "blk_name": "blk.7.attn_v.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        256
+      ],
+      "nbytes": 1572864,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00001-of-00002.gguf",
+      "sha256": "0c7781c21693c879197860fc2ce2fb9c7fb57858904808cb5cae02e29b513e03"
+    },
+    "layers.12.routed_expert_down_proj.weight": {
+      "maya_name": "layers.12.routed_expert_down_proj.weight",
+      "blk_name": "blk.7.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00001-of-00002.gguf",
+      "sha256": "72565d0b23de40efd9e1850ef73b1012a8b6e65fbc26c6a25034eed5a6b3913a"
+    },
+    "layers.12.routed_expert_up_proj.weight": {
+      "maya_name": "layers.12.routed_expert_up_proj.weight",
+      "blk_name": "blk.7.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00001-of-00002.gguf",
+      "sha256": "e71c5dc2ed50ef8f9776e41b0ba3a0688be28d12ff2be7a8d032de9e3d7a3261"
+    },
+    "layers.12.shared_experts.w1.weight": {
+      "maya_name": "layers.12.shared_experts.w1.weight",
+      "blk_name": "blk.7.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "088667237e274cc84e785ccee7569599297d5e9255d6393340b31991dece33a8"
+    },
+    "layers.12.shared_experts.w2.weight": {
+      "maya_name": "layers.12.shared_experts.w2.weight",
+      "blk_name": "blk.7.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "bb5e1bead4e843bf69519f5ae4052ba83cb68430c536889ed34a9d845bb0c92e"
+    },
+    "layers.14.attention.wk.weight": {
+      "maya_name": "layers.14.attention.wk.weight",
+      "blk_name": "blk.8.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "22619153cd13fc36a737e5383b7e0b082fedbb6fae99682ac21a99c845b56ab6"
+    },
+    "layers.14.attention.wo.weight": {
+      "maya_name": "layers.14.attention.wo.weight",
+      "blk_name": "blk.8.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "bbaeb75872545114f0e9e0a521b791ef5e5b172fbfb053cddd61cfde1fbdbf2d"
+    },
+    "layers.14.attention.wo_gate.weight": {
+      "maya_name": "layers.14.attention.wo_gate.weight",
+      "blk_name": "blk.8.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "a31dda6f82200d29f1fbb2f3b347ffbf0bafd5c92bed5669c2f7470965be06b7"
+    },
+    "layers.14.attention.wq.weight": {
+      "maya_name": "layers.14.attention.wq.weight",
+      "blk_name": "blk.8.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "8734caa041ce10bde1dc57e9b4f492b84d14abde984529a3605ae0cdc74d7d6b"
+    },
+    "layers.14.attention.wv.weight": {
+      "maya_name": "layers.14.attention.wv.weight",
+      "blk_name": "blk.8.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "08deac0fff16bf15b4419778f97d91ff144fa4260da1d80fc35de04527d716ba"
+    },
+    "layers.14.routed_expert_down_proj.weight": {
+      "maya_name": "layers.14.routed_expert_down_proj.weight",
+      "blk_name": "blk.8.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00001-of-00002.gguf",
+      "sha256": "e83c9417668d8ef006105edf46145004e7172e825576f06cd5524dc19c0ee536"
+    },
+    "layers.14.routed_expert_up_proj.weight": {
+      "maya_name": "layers.14.routed_expert_up_proj.weight",
+      "blk_name": "blk.8.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00001-of-00002.gguf",
+      "sha256": "47e64c0683c038a817e175d915b4d2626c22d1e60cc670bc39d432f7efe23fd8"
+    },
+    "layers.14.shared_experts.w1.weight": {
+      "maya_name": "layers.14.shared_experts.w1.weight",
+      "blk_name": "blk.8.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "fa0b29e91f6e4d720aa55ccfd8155ca9ee294c079f21e05519ba8ae6ca143a2f"
+    },
+    "layers.14.shared_experts.w2.weight": {
+      "maya_name": "layers.14.shared_experts.w2.weight",
+      "blk_name": "blk.8.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "71c277eb8328876a00eb951f87b79bdba784954509f8fc1fca03be61113a040f"
+    },
+    "layers.16.attention.wk.weight": {
+      "maya_name": "layers.16.attention.wk.weight",
+      "blk_name": "blk.9.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "17ec0e1f78393ebfcef6cb9385b160cd6beba5442b8536b67dc3b719f944d041"
+    },
+    "layers.16.attention.wo.weight": {
+      "maya_name": "layers.16.attention.wo.weight",
+      "blk_name": "blk.9.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "abc3e35624feb860f316451e41edf61a26612156952528b0ea192222fefc2a06"
+    },
+    "layers.16.attention.wo_gate.weight": {
+      "maya_name": "layers.16.attention.wo_gate.weight",
+      "blk_name": "blk.9.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "2c357437f79a3624fa75f21730d94c3a59da114302d08918276f007c699dad70"
+    },
+    "layers.16.attention.wq.weight": {
+      "maya_name": "layers.16.attention.wq.weight",
+      "blk_name": "blk.9.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "35b2d36c6b3f19c04881e60709874b64803de8472836e30495838cb5913b9cbb"
+    },
+    "layers.16.attention.wv.weight": {
+      "maya_name": "layers.16.attention.wv.weight",
+      "blk_name": "blk.9.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "2e7b645f3dc177638332dae5cbc260b3a46951be209982af5d3f9f20930b48e1"
+    },
+    "layers.16.routed_expert_down_proj.weight": {
+      "maya_name": "layers.16.routed_expert_down_proj.weight",
+      "blk_name": "blk.9.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00001-of-00002.gguf",
+      "sha256": "1b007e88fe3bf6041a20f72ae2267733601f35b5c91c6498245270544ec41e54"
+    },
+    "layers.16.routed_expert_up_proj.weight": {
+      "maya_name": "layers.16.routed_expert_up_proj.weight",
+      "blk_name": "blk.9.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00001-of-00002.gguf",
+      "sha256": "8bdd4a232db02d7b81e9ae8b9c88386d3c0b19a9f8eb355e67dae9037eb567a3"
+    },
+    "layers.16.shared_experts.w1.weight": {
+      "maya_name": "layers.16.shared_experts.w1.weight",
+      "blk_name": "blk.9.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "f4d9bad22873130ea0ba39c601e2b3456081f72959a42062b9339bb9a981812c"
+    },
+    "layers.16.shared_experts.w2.weight": {
+      "maya_name": "layers.16.shared_experts.w2.weight",
+      "blk_name": "blk.9.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "8515a444c4c8ce8104e928aa629276c1c5a8be53a5f86acdbc057cfb6a522c73"
+    },
+    "layers.18.attention.wk.weight": {
+      "maya_name": "layers.18.attention.wk.weight",
+      "blk_name": "blk.10.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "864022143ded4277478b83c1a214b460f3b93f5016cd62268fe2c1597e3f3971"
+    },
+    "layers.18.attention.wo.weight": {
+      "maya_name": "layers.18.attention.wo.weight",
+      "blk_name": "blk.10.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "ee10c3ab7ee46c7b4a702fc83de3cff7ffc42a57f4994e83cd9e3a6e99d9645e"
+    },
+    "layers.18.attention.wo_gate.weight": {
+      "maya_name": "layers.18.attention.wo_gate.weight",
+      "blk_name": "blk.10.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "244b2dfa623e695c1382c07892dc6f83e9a4f4750675098affb7c04d584a5adf"
+    },
+    "layers.18.attention.wq.weight": {
+      "maya_name": "layers.18.attention.wq.weight",
+      "blk_name": "blk.10.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "9e7907b85ff3012a3f2655c02d7a55b9aa176af1624c8f590c1df7b88e6e4629"
+    },
+    "layers.18.attention.wv.weight": {
+      "maya_name": "layers.18.attention.wv.weight",
+      "blk_name": "blk.10.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "c1b9288d879afe7f9b657877244f2303c27ca7b53743b78d8c8f432a111a7f2f"
+    },
+    "layers.18.routed_expert_down_proj.weight": {
+      "maya_name": "layers.18.routed_expert_down_proj.weight",
+      "blk_name": "blk.10.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00001-of-00002.gguf",
+      "sha256": "1c0305e4b282ec63828b15c5268b272cc09006e6f44058736bd0bd11885c1eff"
+    },
+    "layers.18.routed_expert_up_proj.weight": {
+      "maya_name": "layers.18.routed_expert_up_proj.weight",
+      "blk_name": "blk.10.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00001-of-00002.gguf",
+      "sha256": "d7f5972b1955d7105ce10fb473ba55bf09b5a41525bc690a99dfafa5c6a57d84"
+    },
+    "layers.18.shared_experts.w1.weight": {
+      "maya_name": "layers.18.shared_experts.w1.weight",
+      "blk_name": "blk.10.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "a8a16f11c2bd25af2bf379092a5e592f5bb189f97b16da1a437562e3df90f584"
+    },
+    "layers.18.shared_experts.w2.weight": {
+      "maya_name": "layers.18.shared_experts.w2.weight",
+      "blk_name": "blk.10.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "ee7395e57e3be451323a77f7e1a50cf0124665a09f94e8f34c700505018dfb87"
+    },
+    "layers.2.attention.wk.weight": {
+      "maya_name": "layers.2.attention.wk.weight",
+      "blk_name": "blk.1.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "b943f1a7104bd3df5b992ef675299932e4accd2f9964636a77a5b3c76333e04d"
+    },
+    "layers.2.attention.wo.weight": {
+      "maya_name": "layers.2.attention.wo.weight",
+      "blk_name": "blk.1.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "aa06700b32bdeb27f25a544c5d6203aa5dfe9d31a1a85844856f1889c2067343"
+    },
+    "layers.2.attention.wo_gate.weight": {
+      "maya_name": "layers.2.attention.wo_gate.weight",
+      "blk_name": "blk.1.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "9af1b16f89550e59f6a34bfdb79883cc890016463b50db45b315b28b48ee18db"
+    },
+    "layers.2.attention.wq.weight": {
+      "maya_name": "layers.2.attention.wq.weight",
+      "blk_name": "blk.1.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "6dfcedc225b14143842c3f4bd8e71a5f6b0c993ce1fd6091c8eb570bcf5cce0b"
+    },
+    "layers.2.attention.wv.weight": {
+      "maya_name": "layers.2.attention.wv.weight",
+      "blk_name": "blk.1.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "e20be65f3963f425a95feb8a95cd900af805180e14d3da45c362efffd32c6425"
+    },
+    "layers.20.attention.wk.weight": {
+      "maya_name": "layers.20.attention.wk.weight",
+      "blk_name": "blk.11.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "0acc2a62efc376346d36a6ef349ab37e3d4570b2b455a9f68817eaeac3f5264c"
+    },
+    "layers.20.attention.wo.weight": {
+      "maya_name": "layers.20.attention.wo.weight",
+      "blk_name": "blk.11.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "6aad25926c68985f87a660b3c8333cc3969af97b53c4ac95d197e548d511dd92"
+    },
+    "layers.20.attention.wo_gate.weight": {
+      "maya_name": "layers.20.attention.wo_gate.weight",
+      "blk_name": "blk.11.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "5738a9d2610e910d8cea0c7972ece39b2cc2c534200a55487a915d7615b1648e"
+    },
+    "layers.20.attention.wq.weight": {
+      "maya_name": "layers.20.attention.wq.weight",
+      "blk_name": "blk.11.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "7fe6f924342f822286f177d8f7f84faa50ed5d285920d53d49f5bcceba12c6ec"
+    },
+    "layers.20.attention.wv.weight": {
+      "maya_name": "layers.20.attention.wv.weight",
+      "blk_name": "blk.11.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "3bb3036888b0b561bd2c4e7f1747c2e6ae97407492aa5ba1ae25dbc32d6694ba"
+    },
+    "layers.21.attention.wk.weight": {
+      "maya_name": "layers.21.attention.wk.weight",
+      "blk_name": "blk.12.attn_k.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        256
+      ],
+      "nbytes": 1572864,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00001-of-00002.gguf",
+      "sha256": "1e6d86869735822b6ecde0501330442f89024e7afb10a81061af8b6511723e59"
+    },
+    "layers.21.attention.wo.weight": {
+      "maya_name": "layers.21.attention.wo.weight",
+      "blk_name": "blk.12.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "3d789cf26dd9fca9a024ef10fed9ec5987aeedb99231602ecdf3309a98889c45"
+    },
+    "layers.21.attention.wq.weight": {
+      "maya_name": "layers.21.attention.wq.weight",
+      "blk_name": "blk.12.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "c870b469ba0bd2d16ff5f143088cbdf32e8d318d6bf4d9ba66e9d0951fad5d9b"
+    },
+    "layers.21.attention.wv.weight": {
+      "maya_name": "layers.21.attention.wv.weight",
+      "blk_name": "blk.12.attn_v.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        256
+      ],
+      "nbytes": 1572864,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00001-of-00002.gguf",
+      "sha256": "89440389a0a249b997b38d3ccf6a0f2ae5b92d046e5569e3e6322bb88ba14c83"
+    },
+    "layers.21.routed_expert_down_proj.weight": {
+      "maya_name": "layers.21.routed_expert_down_proj.weight",
+      "blk_name": "blk.12.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00001-of-00002.gguf",
+      "sha256": "51b2a635f7d8accb5024f05eaf42bf1f4b2d88cd83e43ccf4930504cb31de7f5"
+    },
+    "layers.21.routed_expert_up_proj.weight": {
+      "maya_name": "layers.21.routed_expert_up_proj.weight",
+      "blk_name": "blk.12.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00001-of-00002.gguf",
+      "sha256": "3cd051ec22a9d852c9252334b46cd0ee7f535e89f24770ecfb6f0d1fc8be74a8"
+    },
+    "layers.21.shared_experts.w1.weight": {
+      "maya_name": "layers.21.shared_experts.w1.weight",
+      "blk_name": "blk.12.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "06aec9bc036235ddcd754f46cc1e552c58b5ce1a52625a8bf63150950533ccc6"
+    },
+    "layers.21.shared_experts.w2.weight": {
+      "maya_name": "layers.21.shared_experts.w2.weight",
+      "blk_name": "blk.12.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "49e157029452806f0826011be060bff61afa34ecf864c7460a8b9ae19de70ff3"
+    },
+    "layers.23.attention.wk.weight": {
+      "maya_name": "layers.23.attention.wk.weight",
+      "blk_name": "blk.13.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "05e3a150c027ca423879e93fa4b184ca07d7f8b614bbb1f93c55a5d9300b8f28"
+    },
+    "layers.23.attention.wo.weight": {
+      "maya_name": "layers.23.attention.wo.weight",
+      "blk_name": "blk.13.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "c70500322409727d45fce9e08db84f03e46c9e50884194d06fb5d1c84821f806"
+    },
+    "layers.23.attention.wo_gate.weight": {
+      "maya_name": "layers.23.attention.wo_gate.weight",
+      "blk_name": "blk.13.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "58d1e8ece24ee1362b5b13432b8272286471bb25abce17280dee236e9dbf7698"
+    },
+    "layers.23.attention.wq.weight": {
+      "maya_name": "layers.23.attention.wq.weight",
+      "blk_name": "blk.13.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "331ab9c2bdd9eeac5db9a67bd95ec529a5909d8accf26505ebe992b804fd1139"
+    },
+    "layers.23.attention.wv.weight": {
+      "maya_name": "layers.23.attention.wv.weight",
+      "blk_name": "blk.13.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "85da9f8bfa3295dd47307e66487051111732c500336f6536c530aa65ff662043"
+    },
+    "layers.23.routed_expert_down_proj.weight": {
+      "maya_name": "layers.23.routed_expert_down_proj.weight",
+      "blk_name": "blk.13.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00001-of-00002.gguf",
+      "sha256": "923f4f2cd7a72b015dbb193d154763a19434db231c82ecaa0aea771971f980f2"
+    },
+    "layers.23.routed_expert_up_proj.weight": {
+      "maya_name": "layers.23.routed_expert_up_proj.weight",
+      "blk_name": "blk.13.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00001-of-00002.gguf",
+      "sha256": "559cbdd926ed46f189ee5c1b77711acb50862a3869dc6ba51d3aa349785cffe1"
+    },
+    "layers.23.shared_experts.w1.weight": {
+      "maya_name": "layers.23.shared_experts.w1.weight",
+      "blk_name": "blk.13.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "9b614fd8ee04558c46cf11ecb1c82ceefe648b4f257d28684f9de179f695df58"
+    },
+    "layers.23.shared_experts.w2.weight": {
+      "maya_name": "layers.23.shared_experts.w2.weight",
+      "blk_name": "blk.13.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "71fc80ef51d299fa88815f6e77566f28598f8faa91c614440e1856335c90ee77"
+    },
+    "layers.25.attention.wk.weight": {
+      "maya_name": "layers.25.attention.wk.weight",
+      "blk_name": "blk.14.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "758d7fbfe86672f61718adc3dc7020a000865afc375422edb8c0c1fb138a0a50"
+    },
+    "layers.25.attention.wo.weight": {
+      "maya_name": "layers.25.attention.wo.weight",
+      "blk_name": "blk.14.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "274fae6781f577d4ffc5c41d1d67c21d2ebeced88a2b69e792985e68d924b8f4"
+    },
+    "layers.25.attention.wo_gate.weight": {
+      "maya_name": "layers.25.attention.wo_gate.weight",
+      "blk_name": "blk.14.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "d153f0c2f3aa8d1c66753ced97b1bb70298427f568be674d4a8a6181d5c5e225"
+    },
+    "layers.25.attention.wq.weight": {
+      "maya_name": "layers.25.attention.wq.weight",
+      "blk_name": "blk.14.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "0303d7fbf248fb7bb32efcf48e5f601a6402bff654b39fd0d4fe5c514259f129"
+    },
+    "layers.25.attention.wv.weight": {
+      "maya_name": "layers.25.attention.wv.weight",
+      "blk_name": "blk.14.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "50624b9fcc2d0d9fda7386f598ac08e1ae91ee538013d3eb8b2c4e8843cd250b"
+    },
+    "layers.25.routed_expert_down_proj.weight": {
+      "maya_name": "layers.25.routed_expert_down_proj.weight",
+      "blk_name": "blk.14.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00001-of-00002.gguf",
+      "sha256": "9f4da1d0c21bae0e1372041748e2e1d032f95e3105a420cbe6e21471524ce3d1"
+    },
+    "layers.25.routed_expert_up_proj.weight": {
+      "maya_name": "layers.25.routed_expert_up_proj.weight",
+      "blk_name": "blk.14.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00001-of-00002.gguf",
+      "sha256": "da117d16a249660a56529d80862e5dc34eb4a56448f50cf563d0c2f34630738e"
+    },
+    "layers.25.shared_experts.w1.weight": {
+      "maya_name": "layers.25.shared_experts.w1.weight",
+      "blk_name": "blk.14.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "41a846534bf60fa1cf1424bacdf73e3953fd0f8afe340d835b724fe7d2fd25e6"
+    },
+    "layers.25.shared_experts.w2.weight": {
+      "maya_name": "layers.25.shared_experts.w2.weight",
+      "blk_name": "blk.14.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "af92f4791f68c2621e5dbf267f93f06540bc1af6c63e0545990386164aeba4b1"
+    },
+    "layers.27.attention.wk.weight": {
+      "maya_name": "layers.27.attention.wk.weight",
+      "blk_name": "blk.15.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "8d0c2cd462eb14b061579a4a62b7597b1fb6d6e2736b4a840e1c2fd1f00feada"
+    },
+    "layers.27.attention.wo.weight": {
+      "maya_name": "layers.27.attention.wo.weight",
+      "blk_name": "blk.15.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "997adfcf9e379e40d4dd0e7f935365df869debe4d32819b4571f78be89f8dfde"
+    },
+    "layers.27.attention.wo_gate.weight": {
+      "maya_name": "layers.27.attention.wo_gate.weight",
+      "blk_name": "blk.15.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "b5771901df9b688b28a454552884a405a3b50eed78d50337dd40021398d5a35f"
+    },
+    "layers.27.attention.wq.weight": {
+      "maya_name": "layers.27.attention.wq.weight",
+      "blk_name": "blk.15.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "a66fb07198932af1489afd649ceeb93f194682e51d89766c266f475cdbe3ee0d"
+    },
+    "layers.27.attention.wv.weight": {
+      "maya_name": "layers.27.attention.wv.weight",
+      "blk_name": "blk.15.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "b3467774d5b533cf4a72d93eaed6c233548a291c30c26a4b45b74f1acf30c03e"
+    },
+    "layers.27.routed_expert_down_proj.weight": {
+      "maya_name": "layers.27.routed_expert_down_proj.weight",
+      "blk_name": "blk.15.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00001-of-00002.gguf",
+      "sha256": "e3ef978e376f26777c85618098d3213f9abf4c1ef2eef831649c9fe4cc3d5d70"
+    },
+    "layers.27.routed_expert_up_proj.weight": {
+      "maya_name": "layers.27.routed_expert_up_proj.weight",
+      "blk_name": "blk.15.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00001-of-00002.gguf",
+      "sha256": "ff3622bc5e9c8a5fc53e922e4b5c0668701836630aa435aee1c93fbb08b86b05"
+    },
+    "layers.27.shared_experts.w1.weight": {
+      "maya_name": "layers.27.shared_experts.w1.weight",
+      "blk_name": "blk.15.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "b952e572efc2caf27b86e3da536836837091a3d294ac974d6c041a3096fa98aa"
+    },
+    "layers.27.shared_experts.w2.weight": {
+      "maya_name": "layers.27.shared_experts.w2.weight",
+      "blk_name": "blk.15.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "dac64173451ec152882e21d418bcb15cbc922f775893861ed73596f71f9e3256"
+    },
+    "layers.29.attention.wk.weight": {
+      "maya_name": "layers.29.attention.wk.weight",
+      "blk_name": "blk.16.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "9a581325e43f09349cb0a75b643597918fa8802bebc8cbcae1abdb24877e1318"
+    },
+    "layers.29.attention.wo.weight": {
+      "maya_name": "layers.29.attention.wo.weight",
+      "blk_name": "blk.16.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "01db2bb49de32abfa6327f4fe425b64b277bda03be0751d17de31c346f3dbe8e"
+    },
+    "layers.29.attention.wo_gate.weight": {
+      "maya_name": "layers.29.attention.wo_gate.weight",
+      "blk_name": "blk.16.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "3bd6d31053ce78006961f0685363e1d514940790442a1435362a83093c1ee3e9"
+    },
+    "layers.29.attention.wq.weight": {
+      "maya_name": "layers.29.attention.wq.weight",
+      "blk_name": "blk.16.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "55ff268e2b48fd31eae25e89ad78f0bad8f562776cb7a57fd7d9e58dd7f02060"
+    },
+    "layers.29.attention.wv.weight": {
+      "maya_name": "layers.29.attention.wv.weight",
+      "blk_name": "blk.16.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "5bc521f285387d91074121dc66e98b68de54d33739895562ae1297d8d7acf627"
+    },
+    "layers.3.ffn.ffn.w1.weight": {
+      "maya_name": "layers.3.ffn.ffn.w1.weight",
+      "blk_name": "blk.1.ffn_up.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        12288
+      ],
+      "nbytes": 40108032,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "9cbd66775a84ea91bbd9f7bdf73a7bb3f6b8edf0533ef764128ed0f0396ec154"
+    },
+    "layers.3.ffn.ffn.w2.weight": {
+      "maya_name": "layers.3.ffn.ffn.w2.weight",
+      "blk_name": "blk.1.ffn_down.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        12288,
+        3072
+      ],
+      "nbytes": 40108032,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "1275a92fb715c82a650a4d17c84c39ae3882a472576a837c7cc26f93c7400c0b"
+    },
+    "layers.30.attention.wk.weight": {
+      "maya_name": "layers.30.attention.wk.weight",
+      "blk_name": "blk.17.attn_k.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        256
+      ],
+      "nbytes": 1572864,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "c7645443d9f8c86bca17d128422ffce87bd1bd4df6db7fcda27888310e0b01b7"
+    },
+    "layers.30.attention.wo.weight": {
+      "maya_name": "layers.30.attention.wo.weight",
+      "blk_name": "blk.17.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "2357769f44376e614c2bed7cdb88c5ccf70760cb492f3edba9f75163f2ad8621"
+    },
+    "layers.30.attention.wq.weight": {
+      "maya_name": "layers.30.attention.wq.weight",
+      "blk_name": "blk.17.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "fa6097be98e3af476fc922d9f9301416c26cc081b50cbe5a8d9e99394651d85a"
+    },
+    "layers.30.attention.wv.weight": {
+      "maya_name": "layers.30.attention.wv.weight",
+      "blk_name": "blk.17.attn_v.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        256
+      ],
+      "nbytes": 1572864,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "b353d4534f3982ef8d7ffe1d5f62fab4f6699e8d26d11ebd604059b59e8e3bd0"
+    },
+    "layers.30.routed_expert_down_proj.weight": {
+      "maya_name": "layers.30.routed_expert_down_proj.weight",
+      "blk_name": "blk.17.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "aa78aa933656b44f104d115d907afe2d52e5d5de264a0b7d45fa3024bc3026db"
+    },
+    "layers.30.routed_expert_up_proj.weight": {
+      "maya_name": "layers.30.routed_expert_up_proj.weight",
+      "blk_name": "blk.17.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "9481a7165e1cd6d25fe4e2bf0f919febc3c103537099c8571e7435c174ff12b1"
+    },
+    "layers.30.shared_experts.w1.weight": {
+      "maya_name": "layers.30.shared_experts.w1.weight",
+      "blk_name": "blk.17.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "3624084a12bc7e8563a65fb399dd12414d0c2bdeca6fa8751bef1cebafbcbe65"
+    },
+    "layers.30.shared_experts.w2.weight": {
+      "maya_name": "layers.30.shared_experts.w2.weight",
+      "blk_name": "blk.17.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "648c0cb09326e3138b35a6cc1345023ee6ecb2affab15fd09c7f431f5dd3ebe8"
+    },
+    "layers.32.attention.wk.weight": {
+      "maya_name": "layers.32.attention.wk.weight",
+      "blk_name": "blk.18.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "12a2f6cbd6f8de141d8da4394073df71773eb068f5f7f5a8e663a970e0c5685d"
+    },
+    "layers.32.attention.wo.weight": {
+      "maya_name": "layers.32.attention.wo.weight",
+      "blk_name": "blk.18.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "3bf4f9fb2588194ac3ed4fda64f1b63cf237f30e50f2a0f86266f920c14ffb7d"
+    },
+    "layers.32.attention.wo_gate.weight": {
+      "maya_name": "layers.32.attention.wo_gate.weight",
+      "blk_name": "blk.18.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "b50c53bf9acaf80fb0b7192638d3b94e3b4282136e5632af6b2ade6c469139f8"
+    },
+    "layers.32.attention.wq.weight": {
+      "maya_name": "layers.32.attention.wq.weight",
+      "blk_name": "blk.18.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "7578a1c443e7408a837f0de67e79a2bd59ec885fd0dd17b7f1f0de93a2ec7a21"
+    },
+    "layers.32.attention.wv.weight": {
+      "maya_name": "layers.32.attention.wv.weight",
+      "blk_name": "blk.18.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "5b078b1e3077ba47fa22a5655374cdaf9e5a5a62dc81617d3986b2d412b855b2"
+    },
+    "layers.32.routed_expert_down_proj.weight": {
+      "maya_name": "layers.32.routed_expert_down_proj.weight",
+      "blk_name": "blk.18.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "acc29d6e39fa5dbe3d8b658701b2bdfe1dccc69716fa6a9b4c3603566207e779"
+    },
+    "layers.32.routed_expert_up_proj.weight": {
+      "maya_name": "layers.32.routed_expert_up_proj.weight",
+      "blk_name": "blk.18.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "5dfcb1af997bf0b516bf9613dbb6d56efafe2365284c8b0c0eaba6ff78afb642"
+    },
+    "layers.32.shared_experts.w1.weight": {
+      "maya_name": "layers.32.shared_experts.w1.weight",
+      "blk_name": "blk.18.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "e150de412d79ef187a03643370d20d9802fe13f2eb192dd39fc1dc135d098d5b"
+    },
+    "layers.32.shared_experts.w2.weight": {
+      "maya_name": "layers.32.shared_experts.w2.weight",
+      "blk_name": "blk.18.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "152c29c962390d5178cde528dcde75f63ab308ba9b1d5393c90f9354f85ee542"
+    },
+    "layers.34.attention.wk.weight": {
+      "maya_name": "layers.34.attention.wk.weight",
+      "blk_name": "blk.19.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "f7a5fdba036f7603f41e836e76b38737943704591cc867d4872c0f8409b0e32d"
+    },
+    "layers.34.attention.wo.weight": {
+      "maya_name": "layers.34.attention.wo.weight",
+      "blk_name": "blk.19.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "c257541a2554027da1c9fc0302e44d4f182162ac7ef5dba64c5d64a30b1215c7"
+    },
+    "layers.34.attention.wo_gate.weight": {
+      "maya_name": "layers.34.attention.wo_gate.weight",
+      "blk_name": "blk.19.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "90d7837f9f340c41917e893b35108e3aabfd4f4ea39a6f4ee8645fe94d34b20a"
+    },
+    "layers.34.attention.wq.weight": {
+      "maya_name": "layers.34.attention.wq.weight",
+      "blk_name": "blk.19.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "b542eeda5dd7be3162a9f2d683a4b275ca3a9565669cc974b8ced09fe7e268a1"
+    },
+    "layers.34.attention.wv.weight": {
+      "maya_name": "layers.34.attention.wv.weight",
+      "blk_name": "blk.19.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "cb3288af4f6acba43ed5cf45572d8b9a455a6dc28381bb8bd62074f4b9397980"
+    },
+    "layers.34.routed_expert_down_proj.weight": {
+      "maya_name": "layers.34.routed_expert_down_proj.weight",
+      "blk_name": "blk.19.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "681d7767a89668e10589942eeab55e5733e7960d7597fdd0092d5987a98dbc95"
+    },
+    "layers.34.routed_expert_up_proj.weight": {
+      "maya_name": "layers.34.routed_expert_up_proj.weight",
+      "blk_name": "blk.19.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "05f5ecd29998839450829d965fad40ec7e4f26336837238477f9fb37fad5f779"
+    },
+    "layers.34.shared_experts.w1.weight": {
+      "maya_name": "layers.34.shared_experts.w1.weight",
+      "blk_name": "blk.19.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "7b167e2ac6cf8f0ea1ef7f646755517131a2956ab38248c301dc648603791fab"
+    },
+    "layers.34.shared_experts.w2.weight": {
+      "maya_name": "layers.34.shared_experts.w2.weight",
+      "blk_name": "blk.19.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "95108231e2376c30ad2a4dacbbfda37b2cfa11d3a6f8d7741fe30aa631a9d9a0"
+    },
+    "layers.36.attention.wk.weight": {
+      "maya_name": "layers.36.attention.wk.weight",
+      "blk_name": "blk.20.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "eec84675639af21bc7a60e2d9d5976cc844ebf15cfefeeed68e3519ed3c0ab77"
+    },
+    "layers.36.attention.wo.weight": {
+      "maya_name": "layers.36.attention.wo.weight",
+      "blk_name": "blk.20.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "6a786317d8878f92a3ecd448fb2af4c1cec5a5262d48bf3e98b1c5bf330a50dd"
+    },
+    "layers.36.attention.wo_gate.weight": {
+      "maya_name": "layers.36.attention.wo_gate.weight",
+      "blk_name": "blk.20.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "72f1b3a3a024c1795edb53e8569c0a48c0387fec32c21a8723a2f5089a1a1d10"
+    },
+    "layers.36.attention.wq.weight": {
+      "maya_name": "layers.36.attention.wq.weight",
+      "blk_name": "blk.20.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "c51151e9fe0fbab05844ab0046a357be1ca2ef7f0c9e3b8b95f6109e9546fd18"
+    },
+    "layers.36.attention.wv.weight": {
+      "maya_name": "layers.36.attention.wv.weight",
+      "blk_name": "blk.20.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "6645f6382afc3d678daf424da468c3465bd5477a6a013d1e457372dacfea2501"
+    },
+    "layers.36.routed_expert_down_proj.weight": {
+      "maya_name": "layers.36.routed_expert_down_proj.weight",
+      "blk_name": "blk.20.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "6fa0267460872ca2ba7170b2719bbe36f806a49e87282ce99bf09b63e13b3a2e"
+    },
+    "layers.36.routed_expert_up_proj.weight": {
+      "maya_name": "layers.36.routed_expert_up_proj.weight",
+      "blk_name": "blk.20.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "8e68e5f87106c70c8ae8af49d56e9d7646eb8ce287987b18f30ebbfe0c87e465"
+    },
+    "layers.36.shared_experts.w1.weight": {
+      "maya_name": "layers.36.shared_experts.w1.weight",
+      "blk_name": "blk.20.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "d8d87083918ee577387097181121396d02a072426d4313aac245f12a76f43d23"
+    },
+    "layers.36.shared_experts.w2.weight": {
+      "maya_name": "layers.36.shared_experts.w2.weight",
+      "blk_name": "blk.20.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "dbcff7e3bb74bd23a38004eede1d21ed4f871afba765c8c2ddffdd9fec92341a"
+    },
+    "layers.38.attention.wk.weight": {
+      "maya_name": "layers.38.attention.wk.weight",
+      "blk_name": "blk.21.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "1472117aba3d8fd41d2c38e890949fec6467ccda76cd2a0e1df431ef86b1a05d"
+    },
+    "layers.38.attention.wo.weight": {
+      "maya_name": "layers.38.attention.wo.weight",
+      "blk_name": "blk.21.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "91decb1391b0f44f7858f8e69d260dc588efddcf1eb9a5be1be0faaa2a7a85ee"
+    },
+    "layers.38.attention.wo_gate.weight": {
+      "maya_name": "layers.38.attention.wo_gate.weight",
+      "blk_name": "blk.21.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "9041529d1ae2e3c4a31d3fdd294627205ebf66c9f0082d6170744335c4dc8ab4"
+    },
+    "layers.38.attention.wq.weight": {
+      "maya_name": "layers.38.attention.wq.weight",
+      "blk_name": "blk.21.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "fede9a2e811546be0ed6675f75fec9c67762e6333f2435733309f5deffffdcb7"
+    },
+    "layers.38.attention.wv.weight": {
+      "maya_name": "layers.38.attention.wv.weight",
+      "blk_name": "blk.21.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "cc5457ecb7bcb9bbd3b99487ec06340264a58bf339c07642da32f529e4ec889a"
+    },
+    "layers.39.attention.wk.weight": {
+      "maya_name": "layers.39.attention.wk.weight",
+      "blk_name": "blk.22.attn_k.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        256
+      ],
+      "nbytes": 1572864,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "92a44bcf31d77adacff15a4fe8ed7fd1effbec7c9f63415a9e4be7b452b9df0e"
+    },
+    "layers.39.attention.wo.weight": {
+      "maya_name": "layers.39.attention.wo.weight",
+      "blk_name": "blk.22.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "32a30c13875107d21fa9b2e60bc8d0bdd50cb760d219db6390d3426646affc10"
+    },
+    "layers.39.attention.wq.weight": {
+      "maya_name": "layers.39.attention.wq.weight",
+      "blk_name": "blk.22.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "8b7e1d8ecb97302cd4c444cea84dd3652d04a48d301119a21e349e4753b3e9d0"
+    },
+    "layers.39.attention.wv.weight": {
+      "maya_name": "layers.39.attention.wv.weight",
+      "blk_name": "blk.22.attn_v.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        256
+      ],
+      "nbytes": 1572864,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "da93835ff5a78b629ab83477bbdacde4739aff5eaacc1b4fa9c4d6082761807a"
+    },
+    "layers.39.routed_expert_down_proj.weight": {
+      "maya_name": "layers.39.routed_expert_down_proj.weight",
+      "blk_name": "blk.22.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "7de9f243659745a6e32aa3d6d81c920e7daa86e0ed504c4c445055d932e2b5b1"
+    },
+    "layers.39.routed_expert_up_proj.weight": {
+      "maya_name": "layers.39.routed_expert_up_proj.weight",
+      "blk_name": "blk.22.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "852315fca98c68b1994f9b36f929e8373c7cb8d4cab41aaaa1bc42a5275238ac"
+    },
+    "layers.39.shared_experts.w1.weight": {
+      "maya_name": "layers.39.shared_experts.w1.weight",
+      "blk_name": "blk.22.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "f63b7244b9ceef6297da9d38e7f9dd49c710c4097a39d44a009e18273dc18e37"
+    },
+    "layers.39.shared_experts.w2.weight": {
+      "maya_name": "layers.39.shared_experts.w2.weight",
+      "blk_name": "blk.22.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "4893516c1b56cba312acaa9bd5b86f5745fcb3eb42415b8cd87087eccf18c89b"
+    },
+    "layers.4.attention.wk.weight": {
+      "maya_name": "layers.4.attention.wk.weight",
+      "blk_name": "blk.2.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "52e9c9fff63bb19c8bcdd2bacde3f02eeb30d5368bf922415b41a1a13c0b2434"
+    },
+    "layers.4.attention.wo.weight": {
+      "maya_name": "layers.4.attention.wo.weight",
+      "blk_name": "blk.2.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "9b318ca4dd25b03f8f029170a6b44cf623ac743b1609ff3dfd9507ca50562b85"
+    },
+    "layers.4.attention.wo_gate.weight": {
+      "maya_name": "layers.4.attention.wo_gate.weight",
+      "blk_name": "blk.2.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "3ec38432a41ce89d3d5905cab2c00a8d7b72f01fa84add90b74a3d4247c05839"
+    },
+    "layers.4.attention.wq.weight": {
+      "maya_name": "layers.4.attention.wq.weight",
+      "blk_name": "blk.2.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "8c73ea6ddcd4ede18f9880d45897d06391f3288ce95786bfe1d19b21feed4fbe"
+    },
+    "layers.4.attention.wv.weight": {
+      "maya_name": "layers.4.attention.wv.weight",
+      "blk_name": "blk.2.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "7ba2fb47a3bd6c1aceb56309ffb07ee426d1d7d5ca68de7c4422fd0f76170952"
+    },
+    "layers.41.attention.wk.weight": {
+      "maya_name": "layers.41.attention.wk.weight",
+      "blk_name": "blk.23.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "5b5ef00c08bba24b3ac45868099a06330ff1cb2091bf670c4df20ff1ba8b2d14"
+    },
+    "layers.41.attention.wo.weight": {
+      "maya_name": "layers.41.attention.wo.weight",
+      "blk_name": "blk.23.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "01a150e099e51599d7aec2a0f907be9df50765a8ce0bd3a9b208b0ddc01b53f2"
+    },
+    "layers.41.attention.wo_gate.weight": {
+      "maya_name": "layers.41.attention.wo_gate.weight",
+      "blk_name": "blk.23.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "088a9caeb25946a8ab1747da61fe4361272d5415ff2ac73ffbfb84a66d34c8f6"
+    },
+    "layers.41.attention.wq.weight": {
+      "maya_name": "layers.41.attention.wq.weight",
+      "blk_name": "blk.23.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "a917d4376bf5e0a6b5b06121e859b47561505549bb9b2390d65cd42b8773f8b3"
+    },
+    "layers.41.attention.wv.weight": {
+      "maya_name": "layers.41.attention.wv.weight",
+      "blk_name": "blk.23.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "33ba475fac87117c4209c2fd6f4f839c9cc29d75051506088b42074014565f5d"
+    },
+    "layers.41.routed_expert_down_proj.weight": {
+      "maya_name": "layers.41.routed_expert_down_proj.weight",
+      "blk_name": "blk.23.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "18dfed5432c336968417191ab96af39ba8fb31c99ca222c5536261a4f65940a6"
+    },
+    "layers.41.routed_expert_up_proj.weight": {
+      "maya_name": "layers.41.routed_expert_up_proj.weight",
+      "blk_name": "blk.23.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "95f50551162c1297891e4f9ec18dc19772bcb175613aad996dd97f8d4823d40b"
+    },
+    "layers.41.shared_experts.w1.weight": {
+      "maya_name": "layers.41.shared_experts.w1.weight",
+      "blk_name": "blk.23.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "18a3586ca9dbdcf92f715fbb5a417451658e0f0a678b1dc8be138fca236f43f4"
+    },
+    "layers.41.shared_experts.w2.weight": {
+      "maya_name": "layers.41.shared_experts.w2.weight",
+      "blk_name": "blk.23.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "02a9cad4c67e74a48e22ad018de57f3c57482ea842b8fe0dacec2fe5983e0ad5"
+    },
+    "layers.43.attention.wk.weight": {
+      "maya_name": "layers.43.attention.wk.weight",
+      "blk_name": "blk.24.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "5df611f6b20133eabd7d19fd51f5b61b7cfe595c1e5daf715528e68f4b8a4bdc"
+    },
+    "layers.43.attention.wo.weight": {
+      "maya_name": "layers.43.attention.wo.weight",
+      "blk_name": "blk.24.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "1fa8004f18cc02c3b9f5722a8ad2799e2154ed5a2354caaea2521d52667c3fd3"
+    },
+    "layers.43.attention.wo_gate.weight": {
+      "maya_name": "layers.43.attention.wo_gate.weight",
+      "blk_name": "blk.24.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "3a93173ffdd0bae88ddf3554aff5d1547eb1a422cf6cdbf601f64feee67fa6f0"
+    },
+    "layers.43.attention.wq.weight": {
+      "maya_name": "layers.43.attention.wq.weight",
+      "blk_name": "blk.24.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "96018e5399377661521e8c0dd3d4cce130af67ba3454005682af40acc17f5847"
+    },
+    "layers.43.attention.wv.weight": {
+      "maya_name": "layers.43.attention.wv.weight",
+      "blk_name": "blk.24.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "a31ef9bf334a83cf64e38707b004e20544164c9e9bf1f778f95a44bd2f140a57"
+    },
+    "layers.43.routed_expert_down_proj.weight": {
+      "maya_name": "layers.43.routed_expert_down_proj.weight",
+      "blk_name": "blk.24.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "41168c1760a9b97cc3815135f5371ccf1622f2d233b4df50b797c27fc360ec00"
+    },
+    "layers.43.routed_expert_up_proj.weight": {
+      "maya_name": "layers.43.routed_expert_up_proj.weight",
+      "blk_name": "blk.24.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "bf1b33d41083145c5445e15fd0e6f6ee2ca48d1e628945041384960981553b01"
+    },
+    "layers.43.shared_experts.w1.weight": {
+      "maya_name": "layers.43.shared_experts.w1.weight",
+      "blk_name": "blk.24.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "46ad8ef2cb891543d549e4d7620514ecfb6f73955a7f99c8c3904580434f723b"
+    },
+    "layers.43.shared_experts.w2.weight": {
+      "maya_name": "layers.43.shared_experts.w2.weight",
+      "blk_name": "blk.24.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "cf8d7e4ebd2448daebaa3e5595627f5dbb435a7ed387e232f7fe85a2761676dd"
+    },
+    "layers.45.attention.wk.weight": {
+      "maya_name": "layers.45.attention.wk.weight",
+      "blk_name": "blk.25.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "2f6a3b82fd6508c31819de3d231e931745b5b3d7c7442096fb56b4af4f5f906e"
+    },
+    "layers.45.attention.wo.weight": {
+      "maya_name": "layers.45.attention.wo.weight",
+      "blk_name": "blk.25.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "15b0697c9b330356306491555e8223f3c0012382b69cc741b069ee512c15f36b"
+    },
+    "layers.45.attention.wo_gate.weight": {
+      "maya_name": "layers.45.attention.wo_gate.weight",
+      "blk_name": "blk.25.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "b0bf055125a9718c1f3d703505bd6e5b697acca6aecb9ca38d66d47052d3a738"
+    },
+    "layers.45.attention.wq.weight": {
+      "maya_name": "layers.45.attention.wq.weight",
+      "blk_name": "blk.25.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "ce4b85b35e1e1a8ae4a12f4d5f20b45208430c4b862245b26010e6eacb5ca9ed"
+    },
+    "layers.45.attention.wv.weight": {
+      "maya_name": "layers.45.attention.wv.weight",
+      "blk_name": "blk.25.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "ab7e5e2985f93b21cc62c799a50a5232f422bf401445db52467c2072d0fd4373"
+    },
+    "layers.45.routed_expert_down_proj.weight": {
+      "maya_name": "layers.45.routed_expert_down_proj.weight",
+      "blk_name": "blk.25.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "07a695246d3393ead4c835d0f026423c1186031ca5bf39c02b9d8a7d6f7a4e40"
+    },
+    "layers.45.routed_expert_up_proj.weight": {
+      "maya_name": "layers.45.routed_expert_up_proj.weight",
+      "blk_name": "blk.25.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "b6bc5efad677f2003d3d4e0ccfcd6d7bab2e44fdd1909c4e98efcd2c2e3673bc"
+    },
+    "layers.45.shared_experts.w1.weight": {
+      "maya_name": "layers.45.shared_experts.w1.weight",
+      "blk_name": "blk.25.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "ca70222871fab6a8c5936ffa6cfb53b7e3abeac424deb3bcaa77c29cf55ce74a"
+    },
+    "layers.45.shared_experts.w2.weight": {
+      "maya_name": "layers.45.shared_experts.w2.weight",
+      "blk_name": "blk.25.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "dd6e2873410e537107669b8e0b12c0d54d1072d476e3aaf826ab552a79085057"
+    },
+    "layers.47.attention.wk.weight": {
+      "maya_name": "layers.47.attention.wk.weight",
+      "blk_name": "blk.26.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "5b0622d999b2e42e3d88af2b910e9da0c1486a47e5538c303e838b566abd6331"
+    },
+    "layers.47.attention.wo.weight": {
+      "maya_name": "layers.47.attention.wo.weight",
+      "blk_name": "blk.26.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "02ec06f91b7b6bf512b975028dea48fc304b0e01ef3d5bac171a503512c7accb"
+    },
+    "layers.47.attention.wo_gate.weight": {
+      "maya_name": "layers.47.attention.wo_gate.weight",
+      "blk_name": "blk.26.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "b9fdac0fb2fde10e4a13ea728ef6247cf18a13b420f38a0322997e90f715f084"
+    },
+    "layers.47.attention.wq.weight": {
+      "maya_name": "layers.47.attention.wq.weight",
+      "blk_name": "blk.26.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "9567a955b1e5d484bd90237dff2e2a88944bd7bce53590dc18ba0a4e4f1b8d31"
+    },
+    "layers.47.attention.wv.weight": {
+      "maya_name": "layers.47.attention.wv.weight",
+      "blk_name": "blk.26.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "8c27ac5a00cf6eb300ae9e8e8d84d2a0237ee250e0dffe9ebb39a4520cb90a5f"
+    },
+    "layers.48.attention.wk.weight": {
+      "maya_name": "layers.48.attention.wk.weight",
+      "blk_name": "blk.27.attn_k.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        256
+      ],
+      "nbytes": 1572864,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "7da4ac5bfa563633740abd283b2c47cbe041b39020bf1f246a0cc27bc84435f7"
+    },
+    "layers.48.attention.wo.weight": {
+      "maya_name": "layers.48.attention.wo.weight",
+      "blk_name": "blk.27.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "42c026f4852ee6135cc297dfd551ca91dcf4bc09f5475ea96a68272a1646381c"
+    },
+    "layers.48.attention.wq.weight": {
+      "maya_name": "layers.48.attention.wq.weight",
+      "blk_name": "blk.27.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "1219ca458d564babd83fd7512596d6048584deddf9146e9ebe1ae3a51084bf75"
+    },
+    "layers.48.attention.wv.weight": {
+      "maya_name": "layers.48.attention.wv.weight",
+      "blk_name": "blk.27.attn_v.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        256
+      ],
+      "nbytes": 1572864,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "4f911c64d33ffa5d4634276f84cd69a4694af16c6317dbf60644cd0f3e7ae039"
+    },
+    "layers.48.routed_expert_down_proj.weight": {
+      "maya_name": "layers.48.routed_expert_down_proj.weight",
+      "blk_name": "blk.27.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "a447c42d458ab15db2e3297b801f88193d5d123e4babd150471564890dbef5c9"
+    },
+    "layers.48.routed_expert_up_proj.weight": {
+      "maya_name": "layers.48.routed_expert_up_proj.weight",
+      "blk_name": "blk.27.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "1181485faed0148efeef6394dcda844e30c601076edeac50aff71b4c3da36ede"
+    },
+    "layers.48.shared_experts.w1.weight": {
+      "maya_name": "layers.48.shared_experts.w1.weight",
+      "blk_name": "blk.27.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "c25610a2b0f408b8970076fb4442a7b59a8404e57fbacc98bcc5c2f07bb7ff9d"
+    },
+    "layers.48.shared_experts.w2.weight": {
+      "maya_name": "layers.48.shared_experts.w2.weight",
+      "blk_name": "blk.27.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "071bbe280c3aebe16383f666cca5b197e1ddf3d79f1c86c946245016abe18363"
+    },
+    "layers.5.attention.wk.weight": {
+      "maya_name": "layers.5.attention.wk.weight",
+      "blk_name": "blk.3.attn_k.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        256
+      ],
+      "nbytes": 1572864,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "362edbde95cdf1e905a98c4ee0224e6c182cf7a6c0f75526931417769a319124"
+    },
+    "layers.5.attention.wo.weight": {
+      "maya_name": "layers.5.attention.wo.weight",
+      "blk_name": "blk.3.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "34300388195aef1e5501e3fa165d8494385af4efa1ed6aeccdfe9618494b7d9c"
+    },
+    "layers.5.attention.wq.weight": {
+      "maya_name": "layers.5.attention.wq.weight",
+      "blk_name": "blk.3.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "0698f17e49cbc88d3c7edb380a8eb17304d44ff0bda961b72c8916b240535d20"
+    },
+    "layers.5.attention.wv.weight": {
+      "maya_name": "layers.5.attention.wv.weight",
+      "blk_name": "blk.3.attn_v.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        256
+      ],
+      "nbytes": 1572864,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "37f8ad899e62837164cbd210bbf75f59af60d7d7992d2b9481d7ac184dd857a7"
+    },
+    "layers.5.routed_expert_down_proj.weight": {
+      "maya_name": "layers.5.routed_expert_down_proj.weight",
+      "blk_name": "blk.3.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "e9de7653579c3f3c647ed670d3807410ad4f94cc1fd1513d5e9b7057b71f2582"
+    },
+    "layers.5.routed_expert_up_proj.weight": {
+      "maya_name": "layers.5.routed_expert_up_proj.weight",
+      "blk_name": "blk.3.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "ceeacf882f769207ae7123266da6efa3e61ddfa3c025f2611c9100077219d134"
+    },
+    "layers.5.shared_experts.w1.weight": {
+      "maya_name": "layers.5.shared_experts.w1.weight",
+      "blk_name": "blk.3.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "05a337767c153322f268285b173d3b22de4ad047efd301f8c2b92847be562f3d"
+    },
+    "layers.5.shared_experts.w2.weight": {
+      "maya_name": "layers.5.shared_experts.w2.weight",
+      "blk_name": "blk.3.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "7d6f9370435d9a3ebe4088c67b17063c7345bde6ce0ffff5b0bbc67df9e148ed"
+    },
+    "layers.50.attention.wk.weight": {
+      "maya_name": "layers.50.attention.wk.weight",
+      "blk_name": "blk.28.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "77f9181c841017fd32ffa09e018ab6038152cde1d221e8456cae75c0b73ca4ef"
+    },
+    "layers.50.attention.wo.weight": {
+      "maya_name": "layers.50.attention.wo.weight",
+      "blk_name": "blk.28.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "3dbe89050b2edbf44876ded4e72d3e8cf02508538c8ddd923594be8b4b1191e8"
+    },
+    "layers.50.attention.wo_gate.weight": {
+      "maya_name": "layers.50.attention.wo_gate.weight",
+      "blk_name": "blk.28.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "52f90df2af0b88ff1451443829b92fdf0c0fee99827a42702798521bf5b1588b"
+    },
+    "layers.50.attention.wq.weight": {
+      "maya_name": "layers.50.attention.wq.weight",
+      "blk_name": "blk.28.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "6357f3f4efce60140e023435c67b01024c210bcaa1670cec4cbad314f9c7675d"
+    },
+    "layers.50.attention.wv.weight": {
+      "maya_name": "layers.50.attention.wv.weight",
+      "blk_name": "blk.28.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "fd2d2826565c78b94d11789ab3f0484bd7f9dbef8ba1266040f36b01ee107bde"
+    },
+    "layers.50.routed_expert_down_proj.weight": {
+      "maya_name": "layers.50.routed_expert_down_proj.weight",
+      "blk_name": "blk.28.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "69d75aa383fa71a4862eb202acee0ddbfc7f81b416def421f7ced530029f9716"
+    },
+    "layers.50.routed_expert_up_proj.weight": {
+      "maya_name": "layers.50.routed_expert_up_proj.weight",
+      "blk_name": "blk.28.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "65612aa7dc5a6ce90d16b11e9ff6e35e4d1eb83d1d58a3d0326d488a8903e4b6"
+    },
+    "layers.50.shared_experts.w1.weight": {
+      "maya_name": "layers.50.shared_experts.w1.weight",
+      "blk_name": "blk.28.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "b0a1206cbd09ac45bcd18bf51c7a3f4eb59dd6d397d3d752797bfd5959cf4d88"
+    },
+    "layers.50.shared_experts.w2.weight": {
+      "maya_name": "layers.50.shared_experts.w2.weight",
+      "blk_name": "blk.28.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "7ec370ce9907574efe1ed12179b4a320359eca68e59978e4080a90b117c69cf1"
+    },
+    "layers.52.attention.wk.weight": {
+      "maya_name": "layers.52.attention.wk.weight",
+      "blk_name": "blk.29.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "06fe73f1cfb531d8a4f0ff7f251c16f380a211a61f6be3387b31562e2e204abf"
+    },
+    "layers.52.attention.wo.weight": {
+      "maya_name": "layers.52.attention.wo.weight",
+      "blk_name": "blk.29.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "fb06ca208aa5e9369cf4b6c84731d3bf917d2ed86d6d10304b5a5e523b183053"
+    },
+    "layers.52.attention.wo_gate.weight": {
+      "maya_name": "layers.52.attention.wo_gate.weight",
+      "blk_name": "blk.29.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "0b32b1feea60f91c9639ffa36ead45689755b21a3283f59054f5f3667fcbe845"
+    },
+    "layers.52.attention.wq.weight": {
+      "maya_name": "layers.52.attention.wq.weight",
+      "blk_name": "blk.29.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "fa061dc9a89247d78e2bec7ec153a9110343eb38e1a4218a9734908f33db9912"
+    },
+    "layers.52.attention.wv.weight": {
+      "maya_name": "layers.52.attention.wv.weight",
+      "blk_name": "blk.29.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "392585eb543a369d34e67abb28a1afa32d8f5281941718e718a20d4cd9c72953"
+    },
+    "layers.52.routed_expert_down_proj.weight": {
+      "maya_name": "layers.52.routed_expert_down_proj.weight",
+      "blk_name": "blk.29.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "60a9efed7c4fe15114a44141142e852337f10a46523756f770a45a847166b8b8"
+    },
+    "layers.52.routed_expert_up_proj.weight": {
+      "maya_name": "layers.52.routed_expert_up_proj.weight",
+      "blk_name": "blk.29.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "6e5f8367d8dccc98c7423c6fe7be62da35ac40ac402103764365431e0d0bf380"
+    },
+    "layers.52.shared_experts.w1.weight": {
+      "maya_name": "layers.52.shared_experts.w1.weight",
+      "blk_name": "blk.29.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "5f8e07ab3b7e0fc2cd5d93edd1a16c98930b359df3c737b350e96346b86d89ef"
+    },
+    "layers.52.shared_experts.w2.weight": {
+      "maya_name": "layers.52.shared_experts.w2.weight",
+      "blk_name": "blk.29.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "8540196b3500c3a9c2ca6a74a4bd713ba16047fba2fa25cae150a2009686ea09"
+    },
+    "layers.54.attention.wk.weight": {
+      "maya_name": "layers.54.attention.wk.weight",
+      "blk_name": "blk.30.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "de94712f15aa964bbd5711db306b12c00d1104219bb5a12e79c2878ba8c059fc"
+    },
+    "layers.54.attention.wo.weight": {
+      "maya_name": "layers.54.attention.wo.weight",
+      "blk_name": "blk.30.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "f9d9a486c5d317449c91e898c988feafeb1499cb1e5058042020076116c4fb93"
+    },
+    "layers.54.attention.wo_gate.weight": {
+      "maya_name": "layers.54.attention.wo_gate.weight",
+      "blk_name": "blk.30.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "013f8b869cc094fc9aaa3cafd034f49c2dd783db3c5106f800566e8674a70a83"
+    },
+    "layers.54.attention.wq.weight": {
+      "maya_name": "layers.54.attention.wq.weight",
+      "blk_name": "blk.30.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "56276c7711e1577020c706d2cfc70192cd4042f27cab977a4f84193a70c3f733"
+    },
+    "layers.54.attention.wv.weight": {
+      "maya_name": "layers.54.attention.wv.weight",
+      "blk_name": "blk.30.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "e6a9303303bb3c9ab329f8bf02e9b8d670bf410b9c02f7e33a394a062412284c"
+    },
+    "layers.54.routed_expert_down_proj.weight": {
+      "maya_name": "layers.54.routed_expert_down_proj.weight",
+      "blk_name": "blk.30.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "7e794eb33dc30232571afec0d14c6912babdc06408f75f369aa21f7d74ac4b28"
+    },
+    "layers.54.routed_expert_up_proj.weight": {
+      "maya_name": "layers.54.routed_expert_up_proj.weight",
+      "blk_name": "blk.30.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "c85db55dd285717f15d762504726b54cfcef1ef03df8e12a0fe6baf46ebe4a21"
+    },
+    "layers.54.shared_experts.w1.weight": {
+      "maya_name": "layers.54.shared_experts.w1.weight",
+      "blk_name": "blk.30.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "35b936a5657d86b575c13b385ca8554f13b2473bdc9f2e627a5ad547659b683e"
+    },
+    "layers.54.shared_experts.w2.weight": {
+      "maya_name": "layers.54.shared_experts.w2.weight",
+      "blk_name": "blk.30.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "f81253d875c783ac8f4cc9bb26f6cfac0092279365ad908866b1db5d5601c44c"
+    },
+    "layers.56.attention.wk.weight": {
+      "maya_name": "layers.56.attention.wk.weight",
+      "blk_name": "blk.31.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "f31bf0b3f2baeb6fdf27d272d2382cffbf4f78cda794a55b378e86f0b00707af"
+    },
+    "layers.56.attention.wo.weight": {
+      "maya_name": "layers.56.attention.wo.weight",
+      "blk_name": "blk.31.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "99ebac944a54861cef05525c24c29f0d05ae77e194b1206f12329da8a2228661"
+    },
+    "layers.56.attention.wo_gate.weight": {
+      "maya_name": "layers.56.attention.wo_gate.weight",
+      "blk_name": "blk.31.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "de44b156435971c2be4d5e7977bfea3c3d6b5955d1ad3952337d9d5ac25dfcd6"
+    },
+    "layers.56.attention.wq.weight": {
+      "maya_name": "layers.56.attention.wq.weight",
+      "blk_name": "blk.31.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "7ebb3abaa8cd9aa5873fe8a7d6dea63a1f01ea52a27f0ff535e7accd963e7f2c"
+    },
+    "layers.56.attention.wv.weight": {
+      "maya_name": "layers.56.attention.wv.weight",
+      "blk_name": "blk.31.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "6735444fbc6812646082e841db29593cde540fb1d70eab29bebbbb5d90e94fd1"
+    },
+    "layers.57.attention.wk.weight": {
+      "maya_name": "layers.57.attention.wk.weight",
+      "blk_name": "blk.32.attn_k.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        256
+      ],
+      "nbytes": 1572864,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "5b61076b4381628cdf293606b5b3f5c0e5fdc45503a5ac525123ec904c87bc23"
+    },
+    "layers.57.attention.wo.weight": {
+      "maya_name": "layers.57.attention.wo.weight",
+      "blk_name": "blk.32.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "cca11e644d57be0bd342f38163b29b161e86addf330c5ee07230430ea7db7474"
+    },
+    "layers.57.attention.wq.weight": {
+      "maya_name": "layers.57.attention.wq.weight",
+      "blk_name": "blk.32.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "1251bcda8349b9e98d137c058b2368fa2bbc39e73230893a8ab5e6931a0e9227"
+    },
+    "layers.57.attention.wv.weight": {
+      "maya_name": "layers.57.attention.wv.weight",
+      "blk_name": "blk.32.attn_v.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        256
+      ],
+      "nbytes": 1572864,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "50eaa6ed5ae4f3184e3e056526cf4c67f382c541ce4d524ab26fadee0308a6d7"
+    },
+    "layers.57.routed_expert_down_proj.weight": {
+      "maya_name": "layers.57.routed_expert_down_proj.weight",
+      "blk_name": "blk.32.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "75831862966b388fe37b6fb87016c1e661d928741ea6d5b348c66719138a392c"
+    },
+    "layers.57.routed_expert_up_proj.weight": {
+      "maya_name": "layers.57.routed_expert_up_proj.weight",
+      "blk_name": "blk.32.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "f7fe4c9848c8e1621d9de532b7050bbabd64c8bd1843884307309599fa5610fe"
+    },
+    "layers.57.shared_experts.w1.weight": {
+      "maya_name": "layers.57.shared_experts.w1.weight",
+      "blk_name": "blk.32.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "d9ad9439f1b686a6e3a021637f6052e13ffb2c0dbffe332be6e7ffe152d9f37e"
+    },
+    "layers.57.shared_experts.w2.weight": {
+      "maya_name": "layers.57.shared_experts.w2.weight",
+      "blk_name": "blk.32.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "2c6c51e518220d0dfb95fdf0d1e24537fdb85be53201a45a114ae3f0198ce704"
+    },
+    "layers.59.attention.wk.weight": {
+      "maya_name": "layers.59.attention.wk.weight",
+      "blk_name": "blk.33.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "7c35ec6f91c32d19fe444502f6de2359afe9212ec498ce94f2f4ea76953cba75"
+    },
+    "layers.59.attention.wo.weight": {
+      "maya_name": "layers.59.attention.wo.weight",
+      "blk_name": "blk.33.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "07d1d65d9986b9a5961a186b444b50372b6f5c955f383f2ca6c87c62d2d3bc0d"
+    },
+    "layers.59.attention.wo_gate.weight": {
+      "maya_name": "layers.59.attention.wo_gate.weight",
+      "blk_name": "blk.33.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "815ce3108a8f24dcf90e4e5d99873e678c4856ce80b00cb53d3c73a6d1b97bf3"
+    },
+    "layers.59.attention.wq.weight": {
+      "maya_name": "layers.59.attention.wq.weight",
+      "blk_name": "blk.33.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "476c63e5baa7083d2c035d0d72016d71f5b434bb44b1f1b60dbeda14427fa944"
+    },
+    "layers.59.attention.wv.weight": {
+      "maya_name": "layers.59.attention.wv.weight",
+      "blk_name": "blk.33.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "5e40646ce9c1afbe3724508627fc613b8f854a99a2d703bd7dd56cfa7ac4611e"
+    },
+    "layers.59.routed_expert_down_proj.weight": {
+      "maya_name": "layers.59.routed_expert_down_proj.weight",
+      "blk_name": "blk.33.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "8ca5f73da292ef4845fd7126c33745bb51bb7fb8d513766e8d7e3888f6ac5ada"
+    },
+    "layers.59.routed_expert_up_proj.weight": {
+      "maya_name": "layers.59.routed_expert_up_proj.weight",
+      "blk_name": "blk.33.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "f9b89307538e3e4acb0ffa3bb88d6ac961d61b387871c3859dd2305ff8477f27"
+    },
+    "layers.59.shared_experts.w1.weight": {
+      "maya_name": "layers.59.shared_experts.w1.weight",
+      "blk_name": "blk.33.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "a9fbeeed836c2f7a158fd1b6e0a00cbb3d60825bf70bf66a3886cf7888f942a4"
+    },
+    "layers.59.shared_experts.w2.weight": {
+      "maya_name": "layers.59.shared_experts.w2.weight",
+      "blk_name": "blk.33.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "bbfa042aedafc2823b14cf699ef658a1994eda6088501e3eff3c9499347fd6bf"
+    },
+    "layers.61.attention.wk.weight": {
+      "maya_name": "layers.61.attention.wk.weight",
+      "blk_name": "blk.34.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "7af4a417888536747130ced2a14d2919c40bcd6d2cf2bb0851045084e53fe378"
+    },
+    "layers.61.attention.wo.weight": {
+      "maya_name": "layers.61.attention.wo.weight",
+      "blk_name": "blk.34.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "c6c0ac4701e70d50fe8fcfc2efaad2e9d198a3a77f395e0c10ad0f9493295573"
+    },
+    "layers.61.attention.wo_gate.weight": {
+      "maya_name": "layers.61.attention.wo_gate.weight",
+      "blk_name": "blk.34.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "62b8eb38b9493b518369e8c2b21ff581931970c8506b0697853fd3da18f0d9e9"
+    },
+    "layers.61.attention.wq.weight": {
+      "maya_name": "layers.61.attention.wq.weight",
+      "blk_name": "blk.34.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "92e20d8b37405a0ee50409407dfe2e06c02d2e31b706f30b2712e0a4f98d9cde"
+    },
+    "layers.61.attention.wv.weight": {
+      "maya_name": "layers.61.attention.wv.weight",
+      "blk_name": "blk.34.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "3b0e5350521b9cc5615428688c73ffb927defb8b30e656f920b151711984d0c5"
+    },
+    "layers.61.routed_expert_down_proj.weight": {
+      "maya_name": "layers.61.routed_expert_down_proj.weight",
+      "blk_name": "blk.34.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "785cc759bfa7ec3878c25d67e9515e6ff8adccf49344049bc85910c68fde8d35"
+    },
+    "layers.61.routed_expert_up_proj.weight": {
+      "maya_name": "layers.61.routed_expert_up_proj.weight",
+      "blk_name": "blk.34.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "9731fb8ed9dd2687f069b375bf57fd3c59d8a600a019d06623ab3c7298fcb9cb"
+    },
+    "layers.61.shared_experts.w1.weight": {
+      "maya_name": "layers.61.shared_experts.w1.weight",
+      "blk_name": "blk.34.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "c0f54be631b596cf9fbb1c466ec0d759e3c8ade3e85b1e148f134e7971242f7d"
+    },
+    "layers.61.shared_experts.w2.weight": {
+      "maya_name": "layers.61.shared_experts.w2.weight",
+      "blk_name": "blk.34.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "1960f3bf609fc9a29fcd65771b1f8712d59a6995a4f3d7053efc60eece19d3f8"
+    },
+    "layers.63.attention.wk.weight": {
+      "maya_name": "layers.63.attention.wk.weight",
+      "blk_name": "blk.35.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "f0e178c1235f7acdabaed863b3c9b9c4d45a204f2bd48bc45000122ca8e4a980"
+    },
+    "layers.63.attention.wo.weight": {
+      "maya_name": "layers.63.attention.wo.weight",
+      "blk_name": "blk.35.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "3ddf6e747b5fd5a1d09037672d5fd10837cc1ad558cc1524b884314321c6a040"
+    },
+    "layers.63.attention.wo_gate.weight": {
+      "maya_name": "layers.63.attention.wo_gate.weight",
+      "blk_name": "blk.35.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "f9b3427280f6c65de354237b58681a93c6e850fb809734db64558a61d3efea9f"
+    },
+    "layers.63.attention.wq.weight": {
+      "maya_name": "layers.63.attention.wq.weight",
+      "blk_name": "blk.35.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "18d860d6468f884a88e83c4ad1a5869f955fae60953d7bb5c94cd6632b599aa6"
+    },
+    "layers.63.attention.wv.weight": {
+      "maya_name": "layers.63.attention.wv.weight",
+      "blk_name": "blk.35.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "c36ab7f59341ccc6a529ade9d13e37b60934d63add191770d72899ac206f591d"
+    },
+    "layers.64.attention.wk.weight": {
+      "maya_name": "layers.64.attention.wk.weight",
+      "blk_name": "blk.36.attn_k.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        256
+      ],
+      "nbytes": 1572864,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "f2d3cb37544b8197182358fedb30d66433957108003bf65164f40f9672aedf07"
+    },
+    "layers.64.attention.wo.weight": {
+      "maya_name": "layers.64.attention.wo.weight",
+      "blk_name": "blk.36.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "51cfa8ba028ce9911d08b7d49c110b4869289f1f22f96602c086d04474027920"
+    },
+    "layers.64.attention.wq.weight": {
+      "maya_name": "layers.64.attention.wq.weight",
+      "blk_name": "blk.36.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "6a3f7a015782f94929b7400ce1aa28098e614d3cb9ea264be0e89f050c92c531"
+    },
+    "layers.64.attention.wv.weight": {
+      "maya_name": "layers.64.attention.wv.weight",
+      "blk_name": "blk.36.attn_v.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        256
+      ],
+      "nbytes": 1572864,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "ced6c5a9526be6b8dab6b146608eda4ab8138c946d0b4f7a4642366bdeaf9559"
+    },
+    "layers.64.routed_expert_down_proj.weight": {
+      "maya_name": "layers.64.routed_expert_down_proj.weight",
+      "blk_name": "blk.36.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "51ff545da61a80e17fcfce76d9af2a34cbedfcdc61e0a90910cbf2bac2dadae8"
+    },
+    "layers.64.routed_expert_up_proj.weight": {
+      "maya_name": "layers.64.routed_expert_up_proj.weight",
+      "blk_name": "blk.36.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "4adf5889b61a5e0e3a96e261d28b08212e51010857e2412b5ef96db4b02b3a39"
+    },
+    "layers.64.shared_experts.w1.weight": {
+      "maya_name": "layers.64.shared_experts.w1.weight",
+      "blk_name": "blk.36.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "33c1db0352c87275af191472cf31d625248c2486482c657733b92fb4e3391a9d"
+    },
+    "layers.64.shared_experts.w2.weight": {
+      "maya_name": "layers.64.shared_experts.w2.weight",
+      "blk_name": "blk.36.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "038eb691f661295e71a6dcc2761d1372a166a1ed5f1e061a1f87e70170787265"
+    },
+    "layers.66.attention.wk.weight": {
+      "maya_name": "layers.66.attention.wk.weight",
+      "blk_name": "blk.37.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "d7e13b0400ebed25032fe1e04ab2e25fae27ed2d2b8c13066a35a44cf8ded69d"
+    },
+    "layers.66.attention.wo.weight": {
+      "maya_name": "layers.66.attention.wo.weight",
+      "blk_name": "blk.37.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "a50a5a27780d9214cf957789d42c3b0fd1f5d78bc269fc015a6cddfb0ec08e99"
+    },
+    "layers.66.attention.wo_gate.weight": {
+      "maya_name": "layers.66.attention.wo_gate.weight",
+      "blk_name": "blk.37.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "105c9a26adba1385cd154c2eeb2f66d633b2574072a4b83fc53e03559e2d7d5e"
+    },
+    "layers.66.attention.wq.weight": {
+      "maya_name": "layers.66.attention.wq.weight",
+      "blk_name": "blk.37.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "ad7debe6b853278f88daa310bbe3f1dc1135f1a831344629a4953ec7602a51e0"
+    },
+    "layers.66.attention.wv.weight": {
+      "maya_name": "layers.66.attention.wv.weight",
+      "blk_name": "blk.37.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "3a0426890f71fb08ce3b1d8f08dd8138c6ba1a8e4ba2e727971c63187237c4b0"
+    },
+    "layers.66.routed_expert_down_proj.weight": {
+      "maya_name": "layers.66.routed_expert_down_proj.weight",
+      "blk_name": "blk.37.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "6b28c1235f39f460cae472d83cbaa4840a8dbfa869c51eb40a5b469340e1933f"
+    },
+    "layers.66.routed_expert_up_proj.weight": {
+      "maya_name": "layers.66.routed_expert_up_proj.weight",
+      "blk_name": "blk.37.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "d2281c830a4f854f42c1fb21ed42c41174169e53c44e6a1e423583a84eaf6183"
+    },
+    "layers.66.shared_experts.w1.weight": {
+      "maya_name": "layers.66.shared_experts.w1.weight",
+      "blk_name": "blk.37.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "64e5d08279b79181283a88af4ee90f93fcd0485f7616beb87b775d248b90cf5a"
+    },
+    "layers.66.shared_experts.w2.weight": {
+      "maya_name": "layers.66.shared_experts.w2.weight",
+      "blk_name": "blk.37.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "1075cd4c7c47e5d02a309b71bca347a8609b970d5882a57cb0525095949b6c63"
+    },
+    "layers.68.attention.wk.weight": {
+      "maya_name": "layers.68.attention.wk.weight",
+      "blk_name": "blk.38.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "7c875b2bd019e5d50c5d1e70c5b9f6f956903006c6e69765d3aad35d67ed7f0a"
+    },
+    "layers.68.attention.wo.weight": {
+      "maya_name": "layers.68.attention.wo.weight",
+      "blk_name": "blk.38.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "f1769fb58b9b10cd41a6a3543a7b03212e8bba93ba7d711cce95b11cc5876159"
+    },
+    "layers.68.attention.wo_gate.weight": {
+      "maya_name": "layers.68.attention.wo_gate.weight",
+      "blk_name": "blk.38.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "6eb7c87326f356a62114c924bdd0fec6a87312fea1b603e1c383592eeeed3055"
+    },
+    "layers.68.attention.wq.weight": {
+      "maya_name": "layers.68.attention.wq.weight",
+      "blk_name": "blk.38.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "ce6ea87814d76f9111c38a04a44b8d0c7b8ea2af797111a225ed96e0bc0b2b6a"
+    },
+    "layers.68.attention.wv.weight": {
+      "maya_name": "layers.68.attention.wv.weight",
+      "blk_name": "blk.38.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "2627db35cf6d75c227de18398050bd65586ce5678fbc5e68ec278b634d1caf87"
+    },
+    "layers.69.ffn.ffn.w1.weight": {
+      "maya_name": "layers.69.ffn.ffn.w1.weight",
+      "blk_name": "blk.38.ffn_up.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        12288
+      ],
+      "nbytes": 40108032,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "d76f891e2e3a800b981cb3e5386feec791b3227610b85ccaecb0e8bea8848e95"
+    },
+    "layers.69.ffn.ffn.w2.weight": {
+      "maya_name": "layers.69.ffn.ffn.w2.weight",
+      "blk_name": "blk.38.ffn_down.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        12288,
+        3072
+      ],
+      "nbytes": 40108032,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "5c70f716f9ed033b5e74988726e38feb460582885357be6290126a1b39533acc"
+    },
+    "layers.7.attention.wk.weight": {
+      "maya_name": "layers.7.attention.wk.weight",
+      "blk_name": "blk.4.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "74bc49223b0fcb23b6eb5956c3700ba54dab7d496fe38e9fee022d62a50351a2"
+    },
+    "layers.7.attention.wo.weight": {
+      "maya_name": "layers.7.attention.wo.weight",
+      "blk_name": "blk.4.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "762b90599458b6db84f06677b7f4f3d79c9c06fe1c3228f66862474449ef1ccd"
+    },
+    "layers.7.attention.wo_gate.weight": {
+      "maya_name": "layers.7.attention.wo_gate.weight",
+      "blk_name": "blk.4.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "f75bf0c38d5fcdde039df083c41e0d228eadc42168149a40baf784e5869d2a7c"
+    },
+    "layers.7.attention.wq.weight": {
+      "maya_name": "layers.7.attention.wq.weight",
+      "blk_name": "blk.4.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "ebe936a969d58653d68a58b307343d7911b4c7952c8505f043bb579822814962"
+    },
+    "layers.7.attention.wv.weight": {
+      "maya_name": "layers.7.attention.wv.weight",
+      "blk_name": "blk.4.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "c217f221247e5ad1d294f7073d6d16e2ac7bf069c54ca67de40afb048fb5cec3"
+    },
+    "layers.7.routed_expert_down_proj.weight": {
+      "maya_name": "layers.7.routed_expert_down_proj.weight",
+      "blk_name": "blk.4.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "f602f0182d225afe2b7f8ade81a3591d1735a3f4956bae84a7234836d33367fa"
+    },
+    "layers.7.routed_expert_up_proj.weight": {
+      "maya_name": "layers.7.routed_expert_up_proj.weight",
+      "blk_name": "blk.4.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "8b414be64a5f3da08d29bf4eda6c10a6a048abb4f305305e2f8561fe00f1cabb"
+    },
+    "layers.7.shared_experts.w1.weight": {
+      "maya_name": "layers.7.shared_experts.w1.weight",
+      "blk_name": "blk.4.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "7a7e007066c0b75eedd1f51445cfc39a0190b4801956265865009caf21b7bba4"
+    },
+    "layers.7.shared_experts.w2.weight": {
+      "maya_name": "layers.7.shared_experts.w2.weight",
+      "blk_name": "blk.4.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "340993cc05115631111ec09d4f0a02e1c96999ef484ed7958ce312fbed4e07fa"
+    },
+    "layers.70.attention.wk.weight": {
+      "maya_name": "layers.70.attention.wk.weight",
+      "blk_name": "blk.39.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "63d89c3db42e26a296e8097bfd898233e27734809067f9196c8df3588e46bc93"
+    },
+    "layers.70.attention.wo.weight": {
+      "maya_name": "layers.70.attention.wo.weight",
+      "blk_name": "blk.39.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "0a44a0c77ab68dfd07af08cde5cd9e7e3ba4c147938b72f60e0c0a40ded93d73"
+    },
+    "layers.70.attention.wo_gate.weight": {
+      "maya_name": "layers.70.attention.wo_gate.weight",
+      "blk_name": "blk.39.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "17483b6d45e8902734d0cb33d8676e58a50adf41a89d14d47ae11fdc1b8929f3"
+    },
+    "layers.70.attention.wq.weight": {
+      "maya_name": "layers.70.attention.wq.weight",
+      "blk_name": "blk.39.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "93156db0b8112b42aaec69b7a606aa681eafd520030231e5f08754f55c947380"
+    },
+    "layers.70.attention.wv.weight": {
+      "maya_name": "layers.70.attention.wv.weight",
+      "blk_name": "blk.39.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "7cd18e32cc575cdfa8d897ae2735a236614db447441725e0b52711d4ccbc3ce0"
+    },
+    "layers.71.ffn.ffn.w1.weight": {
+      "maya_name": "layers.71.ffn.ffn.w1.weight",
+      "blk_name": "blk.39.ffn_up.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        12288
+      ],
+      "nbytes": 40108032,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "cb57fceeca1b259e8090dcabe217b0ad2f7139261e125c87ff08481dbc3620d7"
+    },
+    "layers.71.ffn.ffn.w2.weight": {
+      "maya_name": "layers.71.ffn.ffn.w2.weight",
+      "blk_name": "blk.39.ffn_down.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        12288,
+        3072
+      ],
+      "nbytes": 40108032,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "53e522b23b0f6b92a4ab6c4b1da952c57daa4da767a8c4447b22ebeb7ec43496"
+    },
+    "layers.9.attention.wk.weight": {
+      "maya_name": "layers.9.attention.wk.weight",
+      "blk_name": "blk.5.attn_k.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        9216
+      ],
+      "nbytes": 30081024,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "1c7b95285ff146d490ba1b654dd0398469ad072076a4681ffc62a908af846787"
+    },
+    "layers.9.attention.wo.weight": {
+      "maya_name": "layers.9.attention.wo.weight",
+      "blk_name": "blk.5.attn_output.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        1536,
+        3072
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "73f1dc68b720769ae70ea1b23c862d99b8440163323a3b2ffd83e18fd4aba259"
+    },
+    "layers.9.attention.wo_gate.weight": {
+      "maya_name": "layers.9.attention.wo_gate.weight",
+      "blk_name": "blk.5.attn_gate.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        1536
+      ],
+      "nbytes": 5013504,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "54775fe700745e8f791def99a94364ce20f0e23d12b12ebb3dafccce2d043153"
+    },
+    "layers.9.attention.wq.weight": {
+      "maya_name": "layers.9.attention.wq.weight",
+      "blk_name": "blk.5.attn_q.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        3072
+      ],
+      "nbytes": 10027008,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "70a33267cc5d7fffb3182dffe1090377d728de885ba909c21935650cde6581fd"
+    },
+    "layers.9.attention.wv.weight": {
+      "maya_name": "layers.9.attention.wv.weight",
+      "blk_name": "blk.5.attn_v.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4608
+      ],
+      "nbytes": 15040512,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "ec5d8deb4db6d11e612de4a4ec8c6184819decbeb7095f76cc87e1347b919e93"
+    },
+    "layers.9.routed_expert_down_proj.weight": {
+      "maya_name": "layers.9.routed_expert_down_proj.weight",
+      "blk_name": "blk.5.ffn_latent_down.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        3072,
+        768
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "ee1c7da18b9a0a1de603dabc0be3e74eba6967141a0c0cdd5c66e712fa0d6ed8"
+    },
+    "layers.9.routed_expert_up_proj.weight": {
+      "maya_name": "layers.9.routed_expert_up_proj.weight",
+      "blk_name": "blk.5.ffn_latent_up.weight",
+      "tid": 30,
+      "type": "BF16",
+      "dims": [
+        768,
+        3072
+      ],
+      "nbytes": 4718592,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+      "sha256": "a6d1ce2c5041fe0c0be6c654051cdcc2c59e246b404e8ad5d7e694110184eb4c"
+    },
+    "layers.9.shared_experts.w1.weight": {
+      "maya_name": "layers.9.shared_experts.w1.weight",
+      "blk_name": "blk.5.ffn_up_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        3072,
+        4096
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "00986e30c40f7f5b4f1c077a744f6b27ec6839b95f022c0861a00616a97f75cd"
+    },
+    "layers.9.shared_experts.w2.weight": {
+      "maya_name": "layers.9.shared_experts.w2.weight",
+      "blk_name": "blk.5.ffn_down_shexp.weight",
+      "tid": 8,
+      "type": "Q8_0",
+      "dims": [
+        4096,
+        3072
+      ],
+      "nbytes": 13369344,
+      "gdp_unreorder": false,
+      "source_repo_file": "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf",
+      "sha256": "e227656370fb44478325e92be0b6e1c5afff6eb9d47370ae24a73f62e259ed01"
+    }
+  }
+}

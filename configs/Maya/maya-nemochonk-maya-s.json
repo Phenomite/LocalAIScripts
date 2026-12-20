@@ -1,0 +1,58 @@
+{
+ "exe": "C:\\Users\\Bob\\Documents\\GitHub\\project-maya\\build\\maya-nemochonk.exe",
+ "backend": "cuda",
+ "gpu": [
+  0
+ ],
+ "args": [
+  "--serve",
+  "--backend",
+  "cuda",
+  "--model",
+  "C:\\Users\\Bob\\Documents\\Maya\\Maya-S\\NemoChonk-Nano-95B-A7B-Preview-Maya-S-IQ2_M-Concise-Derisked.gguf",
+  "--max-context",
+  "131072",
+  "--drafting",
+  "mtp+lookup",
+  "--kv",
+  "auto",
+  "--cpu-threads",
+  "23",
+  "--reserve-gb",
+  "0.25"
+ ],
+ "cwd": "C:\\Users\\Bob\\Documents\\GitHub\\project-maya",
+ "tokenizer": "C:\\Users\\Bob\\Documents\\Maya\\Maya-S\\maya-nemochonk\\tokenizer",
+ "chat_template": "C:\\Users\\Bob\\Documents\\Maya\\Maya-S\\maya-nemochonk\\tokenizer\\chat_template.jinja",
+ "model_name": "nemochonk-nano-95b",
+ "port": 8081,
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "min_p": 0.005
+ },
+ "reasoning_effort": "high",
+ "lib_dirs": [
+  "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.5\\bin",
+  "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.5\\bin\\x64"
+ ],
+ "log": "C:\\Users\\Bob\\Documents\\GitHub\\project-maya\\maya-nemochonk-maya-s.log",
+ "installer": {
+  "family": "nemochonk",
+  "quant": "NemoChonk-Nano-95B-A7B-Preview-Maya-S-Concise-Derisked",
+  "nemochonk_quant": "maya-s",
+  "mtp": "builtin",
+  "drafting": "mtp+lookup",
+  "models_dir": "C:\\Users\\Bob\\Documents\\Maya",
+  "model_dir": "C:\\Users\\Bob\\Documents\\Maya\\Maya-S",
+  "written": "2026-12-20 19:42",
+  "ablate": "baked-concise-derisked"
+ },
+ "env": {
+  "MAYA_NO_OPEN": "1",
+  "MAYA_NC_CPU_LANE_CPUS": "0,1,10,11,12,13,22,23,2,6,14,18,3,7,15,19,4,8,16,20,5,9,17,21",
+  "MAYA_NC_IQ_CPU_TIER": "avxvnni-gather",
+  "MAYA_NC_BATCH_MAX": "2048",
+  "MAYA_NC_GDP_WY": "tc"
+ }
+}

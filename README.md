@@ -43,7 +43,7 @@ Needs RTX 3080 (8 GB VRAM), AMD RX 9k+ or better, 32+ GB RAM (96 GB recommended)
     - Copy this repo's bin folder to your `C:\Users\<user>\.local\bin`;
         - This gives you the ability to type `maya start` directly anywhere.
 
-## My best settings
+## My benchmarks
 
 System: RTX 3080 Ti EVGA Ultra 12 GB (headless), Core Ultra 7 270K Plus, 96 GB 6000CL34 DDR5, SN8100 NVMe
 
@@ -62,7 +62,7 @@ Tune: Afterburner 850mV core/pwr curve 2000mhz max, +250mhz memory, 100% power l
 
 ### Mistral 5 Nemochonk Nano
 
-- **Maya (1.2.32) - Small / IQ2_M**
+- **Maya (1.2.32) - Small / IQ2_M (my custom CreeJee subspace patches for Maya in `bin/patches`)**
   - `~105` tok/s decode, `~1560` prefill.
 - **Niko Strata (Engine 0.1.85)- IQ3_XXS (Compact customised by CreeJee)**
   - `57` tok/s decode, `1,920` prefill.
