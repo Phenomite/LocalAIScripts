@@ -96,8 +96,8 @@ compaction:
   keepRecentTokens: 16000
   asyncEnabled: false
 eval:
-  js: false
-  py: false
+  js: true
+  py: true
 dev:
   autoqa: false
 retry:
