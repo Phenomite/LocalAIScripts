@@ -12,6 +12,8 @@
   "C:\\Users\\Bob\\Documents\\Maya\\Maya-S\\NemoChonk-Nano-95B-A7B-Preview-Maya-S-IQ2_M-Concise-Derisked.gguf",
   "--max-context",
   "131072",
+  "--mmproj",
+  "C:\\Users\\Bob\\Documents\\Maya\\Maya-S\\vision\\mmproj-NemoChonk-Nano-95B-A7B-Preview-BF16.gguf",
   "--drafting",
   "mtp+lookup",
   "--kv",
