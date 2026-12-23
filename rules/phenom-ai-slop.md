@@ -28,7 +28,7 @@ The user is the operator. These rules apply to all prose: responses, docs, code,
 - On empty/partial reads or searches, retry with new terms or scope; NEVER guess.
 - Check docs, flags, and commands before reporting a blocker.
 - Answer questions without acting on them.
-- NEVER edit files or implement changes until told to proceed!
+- If the user prompt does not use direct action verbs, do not modify files. Present a brief scope of proposed changes and wait for explicit approval ("proceed", "go ahead", "implement") before editing.
 - In investigations, command output suffices; do not write or run tests.
 - Check relevant code paths and output data before inferring failure modes.
 - NEVER rush an answer when a tool check is needed!

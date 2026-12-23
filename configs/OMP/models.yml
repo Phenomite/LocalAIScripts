@@ -59,7 +59,7 @@ providers:
           defaultLevel: high
         cost: {input: 0, output: 0, cacheRead: 0, cacheWrite: 0}
       - id: nemochonk-nano-95b
-        name: Mistral 5 Nano 95B-A7B Maya-M (Local, Project Maya)
+        name: Mistral 5 Nano 95B-A7B Maya-S (Local, Project Maya)
         reasoning: true
         input: [text, image]
         contextWindow: 131072
