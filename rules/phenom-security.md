@@ -1,6 +1,7 @@
 ---
 description: Core security and shell execution invariants
 alwaysApply: true
+trigger: always_on
 ---
 # Security
 

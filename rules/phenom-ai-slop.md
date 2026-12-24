@@ -1,6 +1,7 @@
 ---
 description: "AI Standard Linguistic Operating Procedure (SLOP): writing style, engineering brevity, agent-agnostic, imperative"
 alwaysApply: true
+trigger: always_on
 ---
 # AI-SLOP
 

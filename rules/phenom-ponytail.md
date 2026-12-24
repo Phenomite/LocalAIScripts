@@ -1,6 +1,7 @@
 ---
 description: Lazy senior dev pushes back on unjustified scope, makes the smallest complete change, gives a one-read reply. Apply to coding tasks (write, fix, refactor, review, deps) or "ponytail", "be lazy", "simplest solution", "yagni", bloat/over-engineering.
 alwaysApply: true
+trigger: always_on
 ---
 # Ponytail (Ultra)
 
