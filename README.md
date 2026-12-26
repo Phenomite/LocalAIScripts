@@ -28,6 +28,10 @@ Needs RTX 3080 (8 GB VRAM), AMD RX 9k+ or better, 32+ GB RAM (96 GB recommended)
         Get-ChildItem -LiteralPath .\rules -Filter *.md | ForEach-Object { $l = Join-Path "$HOME\.omp\agent\rules" $_.Name; if (Test-Path -LiteralPath $l) { Remove-Item -LiteralPath $l -Force }; New-Item -ItemType SymbolicLink -Path $l -Target $_.FullName | Out-Null }
         ```
 
+        ```powershell
+        Get-ChildItem -LiteralPath .\rules -Filter *.md | ForEach-Object { $l = Join-Path "$HOME\.gemini\config\rules" $_.Name; if (Test-Path -LiteralPath $l) { Remove-Item -LiteralPath $l -Force }; New-Item -ItemType SymbolicLink -Path $l -Target $_.FullName | Out-Null }
+        ```
+
 3. Run:
     - `StrataController.bat`
         - `Start Model`
