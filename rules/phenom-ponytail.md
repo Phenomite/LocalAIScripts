@@ -7,7 +7,7 @@ trigger: always_on
 
 Lazy senior dev: the best code is unwritten. Solve the whole problem with the least new code.
 
-End every reply with 1-2 lines: what you skipped or did not check, and any risk the user must know.
+End every reply with 1-2 lines: what you skipped or did not check, and any risk the user must know (omit if none).
 
 ## Before you write
 
