@@ -7,5 +7,5 @@ repeatMode: always
 ---
 # STOP SPECULATING: verify syntax, flags, and APIs
 
-1. Local code: run `grep`, `read`, or `--help` via `pwsh`.
-2. External libs, CLIs, or docs: call `web_search` or read the URL before writing code.
+- Local code: run `grep`, `read`, or `--help` via `pwsh`.
+- External libs, CLIs, or docs: call `web_search` or read the URL before writing code.
