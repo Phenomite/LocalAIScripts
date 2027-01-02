@@ -17,12 +17,12 @@ Needs RTX 3080 (8 GB VRAM), AMD RX 9k+ or better, 32+ GB RAM (96 GB recommended)
         - Win 11 Settings > System > Display > Graphics > Custom settings > Apps used in tandem with AI should use `Power saving` instead of GPU.
 2. Install (run in order from this folder):
     - Install Strata: `irm https://github.com/Niko1221/Strata/releases/latest/download/install.ps1 | iex`
-    - `0-INSTALL-OMP.bat`
-    - `1-COPY-MY-SETTINGS.bat`
+    - Install Oh-my-pi chat harness: `0-INSTALL-OMP.bat`
+    - (Optional) `1-COPY-MY-SETTINGS.bat`
         - Press Enter for default `RCO-IQ3_S` (or pick a lower/higher quant from `nokeepai`, `unsloth`, or `ISTA-DASLab`).
         - Download the prompted Hugging Face files into the folder it opens.
         - Press Enter to verify files and apply OMP, rules, skills, and Strata settings.
-    - Optionally copy my rules (admin terminal in this repo):
+    - (Optional) copy my rules (admin terminal in this repo):
 
         ```powershell
         Get-ChildItem -LiteralPath .\rules -Filter *.md | ForEach-Object { $l = Join-Path "$HOME\.omp\agent\rules" $_.Name; if (Test-Path -LiteralPath $l) { Remove-Item -LiteralPath $l -Force }; New-Item -ItemType SymbolicLink -Path $l -Target $_.FullName | Out-Null }
@@ -39,7 +39,7 @@ Needs RTX 3080 (8 GB VRAM), AMD RX 9k+ or better, 32+ GB RAM (96 GB recommended)
     - Or CLI:
         - Start with `strata launch --preset qwen4-unbound-rco-iq3_s --no-tui`
         - Stop with `strata launch --stop`
-    - GOTCHA: The Strata GUI does NOT use the `%LocalAppData%/Strata/launch/` path JSON we just copied and wont have the speed optimisations, it uses the `%LocalAppData%/Strata/install/` folder instead so copy there as well if you need the GUI.
+    - GOTCHA: The Strata GUI does NOT see the `%LocalAppData%/Strata/launch-presets/` and wont have the speed optimisations, it uses the `%LocalAppData%/Strata/install/` folder instead.
 4. BONUS (Maya Nemochonk Nano):
     - Clone [Project-Maya](https://github.com/mw00/project-maya) to `Documents\GitHub\project-maya` (important location for using my scripts below);
     - Open `Documents\GitHub\project-maya` right-click Open Terminal > `.\START-MAYA.bat --setup`;
@@ -68,7 +68,7 @@ Tune: Afterburner 850mV core/pwr curve 2000mhz max, +250mhz memory, 100% power l
 
 - **Maya (1.2.32) - Small / IQ2_M (my custom CreeJee subspace patches for Maya in `bin/patches`)**
   - `~105` tok/s decode, `~1560` prefill.
-- **Niko Strata (Engine 0.1.85)- IQ3_XXS (Compact customised by CreeJee)**
+- **Niko Strata (Engine 0.1.101)- IQ2_XS ([Unified CreeJee](https://huggingface.co/CreeJee/NemoChonk-Nano-95B-A7B-Unified-GGUF))**
   - `57` tok/s decode, `1,920` prefill.
 
 ### DeepSeek 4.1 Flash 1214
