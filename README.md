@@ -66,10 +66,10 @@ Tune: Afterburner 850mV core/pwr curve 2000mhz max, +250mhz memory, 100% power l
 
 ### Mistral 5 Nemochonk Nano
 
-- **Maya (1.2.32) - Small / IQ2_M (my custom CreeJee subspace patches for Maya in `bin/patches`)**
+- **Maya (2.0) - Small / IQ2_M (my custom CreeJee subspace patches for Maya in `bin/patches`)**
   - `~105` tok/s decode, `~1560` prefill.
 - **Niko Strata (Engine 0.1.101)- IQ2_XS ([Unified CreeJee](https://huggingface.co/CreeJee/NemoChonk-Nano-95B-A7B-Unified-GGUF))**
-  - `57` tok/s decode, `1,920` prefill.
+  - `~102` tok/s decode, `~3000` prefill.
 
 ### DeepSeek 4.1 Flash 1214
 

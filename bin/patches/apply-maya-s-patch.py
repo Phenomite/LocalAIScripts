@@ -79,10 +79,11 @@ def parse_gguf_layout(path: Path) -> tuple[int, dict[str, tuple[int, tuple[int, 
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Apply CreeJee Concise-Derisked 312-tensor trunk patch to Maya-S GGUF.")
+    ap = argparse.ArgumentParser(description="Apply CreeJee Unified-GGUF (2026-12-31) 312-tensor trunk patch to Maya-S GGUF.")
     ap.add_argument("--input", type=Path, required=True, help="Path to unpatched Maya-S GGUF")
     ap.add_argument("--output", type=Path, default=None, help="Output patched GGUF path (copies input first)")
     ap.add_argument("--in-place", action="store_true", help="Patch --input directly in place")
+    ap.add_argument("--dry-run", action="store_true", help="Verify target GGUF header and tensor layout only; write nothing")
     ap.add_argument(
         "--patch-dir",
         type=Path,
@@ -91,8 +92,8 @@ def main() -> None:
     )
     args = ap.parse_args()
 
-    if not args.in_place and args.output is None:
-        raise SystemExit("Specify either --output <path> or --in-place")
+    if not args.dry_run and not args.in_place and args.output is None:
+        raise SystemExit("Specify --output <path>, --in-place, or --dry-run")
     if args.in_place and args.output is not None:
         raise SystemExit("Use either --output or --in-place, not both")
 
@@ -101,9 +102,9 @@ def main() -> None:
     tensors_meta = manifest["tensors"]
     tensors_dir = args.patch_dir / "tensors"
 
-    target = args.input if args.in_place else args.output
+    target = args.input if (args.in_place or args.dry_run) else args.output
     assert target is not None
-    if not args.in_place:
+    if not args.in_place and not args.dry_run:
         target.parent.mkdir(parents=True, exist_ok=True)
         print(f"Copying {args.input} -> {target}...", flush=True)
         shutil.copy2(args.input, target)
@@ -122,6 +123,10 @@ def main() -> None:
         for d in dims:
             ne *= d
         assert (ne // bs) * tb == info["nbytes"], f"Byte-length mismatch on {name}"
+
+    if args.dry_run:
+        print(f"DRY RUN PASS: verified layout for all {len(tensors_meta)} trunk tensors in {target} ({time.time() - t0:.1f}s)", flush=True)
+        return
 
     with target.open("r+b") as fp:
         for i, (name, info) in enumerate(tensors_meta.items(), 1):

@@ -15,9 +15,27 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 TENSORS_DIR = SCRIPT_DIR / "tensors"
 MANIFEST_PATH = SCRIPT_DIR / "manifest.json"
 
-SRC_Q8 = "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-GGUF/Concise-NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-IQ3_XXS.gguf"
-SRC_BF16_1 = "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00001-of-00002.gguf"
-SRC_BF16_2 = "CreeJee/Concise-NemoChonk-Nano-95B-A7B-Derisked-Unsloth-UD-GGUF/UD-Q8_K_XL/Concise-NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf"
+REPO = "CreeJee/NemoChonk-Nano-95B-A7B-Unified-GGUF"
+VARIANTS = {
+    "derisked": {
+        "sources": [
+            f"{REPO}/NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL/NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00001-of-00002.gguf",
+            f"{REPO}/NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL/NemoChonk-Nano-95B-A7B-Derisked-UD-Q8_K_XL-00002-of-00002.gguf",
+            f"{REPO}/NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-MXFP4_MOE/NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-MXFP4_MOE-00001-of-00002.gguf",
+            f"{REPO}/NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-MXFP4_MOE/NemoChonk-Nano-95B-A7B-Derisked-GSQ-RCO-MXFP4_MOE-00002-of-00002.gguf",
+        ],
+        "recipe": "CreeJee NemoChonk-Nano-95B-A7B-Derisked (2026-12-31 Unified-GGUF, 68 surgical writers, zero Concise v2)",
+    },
+    "heretic": {
+        "sources": [
+            f"{REPO}/NemoChonk-Nano-95B-A7B-Heretic-Uncensored-UD-Q8_K_XL/NemoChonk-Nano-95B-A7B-Heretic-Uncensored-UD-Q8_K_XL-00001-of-00002.gguf",
+            f"{REPO}/NemoChonk-Nano-95B-A7B-Heretic-Uncensored-UD-Q8_K_XL/NemoChonk-Nano-95B-A7B-Heretic-Uncensored-UD-Q8_K_XL-00002-of-00002.gguf",
+            f"{REPO}/NemoChonk-Nano-95B-A7B-Heretic-Uncensored-GSQ-RCO-MXFP4_MOE/NemoChonk-Nano-95B-A7B-Heretic-Uncensored-GSQ-RCO-MXFP4_MOE-00001-of-00002.gguf",
+            f"{REPO}/NemoChonk-Nano-95B-A7B-Heretic-Uncensored-GSQ-RCO-MXFP4_MOE/NemoChonk-Nano-95B-A7B-Heretic-Uncensored-GSQ-RCO-MXFP4_MOE-00002-of-00002.gguf",
+        ],
+        "recipe": "CreeJee NemoChonk-Nano-95B-A7B-Heretic-Uncensored (2026-12-31 Unified-GGUF, 53 surgical writers, zero Concise v2)",
+    },
+}
 
 DEFAULT_PATTERN = "M-M-M*EMEMEM*EMEMEMEM*EMEMEMEM*EMEMEMEM*EMEMEMEM*EMEMEMEM*EMEMEM*EMEM-M-"
 SZ = {0: 1, 1: 1, 2: 2, 3: 2, 4: 4, 5: 4, 6: 4, 7: 1, 10: 8, 11: 8, 12: 8}
@@ -146,21 +164,30 @@ def tensor_nbytes(tid: int, dims: tuple[int, ...]) -> int:
     return (ne // bs) * tb
 
 
-def fetch_one(job: dict) -> dict:
+def fetch_one(job: dict, prev_manifest_tensors: dict, force: bool) -> dict:
     dst = TENSORS_DIR / f"{job['maya_name']}.bin"
     tmp = TENSORS_DIR / f"{job['maya_name']}.bin.tmp"
-    if dst.exists() and dst.stat().st_size == job["nbytes"]:
+    prev = prev_manifest_tensors.get(job["maya_name"])
+    if (
+        not force
+        and dst.exists()
+        and isinstance(prev, dict)
+        and prev.get("source_repo_file") == job["src_path"]
+        and prev.get("sha256")
+    ):
         data = dst.read_bytes()
-        return {
-            "maya_name": job["maya_name"],
-            "blk_name": job["blk_name"],
-            "tid": job["tid"],
-            "type": TYPE_NAME[job["tid"]],
-            "dims": list(job["dims"]),
-            "nbytes": job["nbytes"],
-            "source_repo_file": job["src_path"],
-            "sha256": hashlib.sha256(data).hexdigest(),
-        }
+        got_sha = hashlib.sha256(data).hexdigest()
+        if got_sha == prev["sha256"]:
+            return {
+                "maya_name": job["maya_name"],
+                "blk_name": job["blk_name"],
+                "tid": job["tid"],
+                "type": TYPE_NAME[job["tid"]],
+                "dims": list(job["dims"]),
+                "nbytes": job["nbytes"],
+                "source_repo_file": job["src_path"],
+                "sha256": got_sha,
+            }
 
     fs = HfFileSystem()
     with fs.open(job["src_path"], "rb") as f:
@@ -185,14 +212,25 @@ def fetch_one(job: dict) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(
-        description="Fetch CreeJee Concise-Derisked trunk tensor ranges into ./tensors and ./manifest.json alongside this script."
+        description="Fetch CreeJee Unified-GGUF (2026-12-31) trunk tensor HTTP ranges into ./tensors and ./manifest.json."
     )
+    ap.add_argument("--variant", choices=sorted(VARIANTS.keys()), default="derisked", help="CreeJee track (default: derisked)")
     ap.add_argument("--input", type=Path, default=None, help="Optional Maya GGUF to read exact tensor types/pattern from")
     ap.add_argument("--workers", type=int, default=6, help="Parallel HF Range read workers (default: 6)")
+    ap.add_argument("--force", action="store_true", help="Re-fetch all tensors even if already verified in manifest.json")
     ap.add_argument("--dry-run", action="store_true", help="Verify remote headers and tensor plan only; write nothing")
     args = ap.parse_args()
 
     t0 = time.time()
+    vcfg = VARIANTS[args.variant]
+
+    prev_manifest_tensors: dict = {}
+    if MANIFEST_PATH.exists():
+        try:
+            prev_manifest_tensors = json.loads(MANIFEST_PATH.read_text(encoding="utf-8")).get("tensors", {})
+        except Exception:
+            prev_manifest_tensors = {}
+
     local_tensors = None
     pat = DEFAULT_PATTERN
     if args.input is not None:
@@ -201,39 +239,29 @@ def main() -> None:
         pat = kvs.get("nemochonk.hybrid_layer_pattern") or kvs.get("nemochonk.params.hybrid_layer_pattern") or DEFAULT_PATTERN
 
     specs = build_tensor_specs(pat, local_tensors)
-    need_q8 = any(tid == 8 for _, _, tid in specs)
-    need_bf16 = any(tid == 30 for _, _, tid in specs)
 
     fs = HfFileSystem()
-    print("Indexing remote CreeJee GGUF headers...", flush=True)
-    off_q8, idx_q8 = (0, {})
-    off_b1, idx_b1 = (0, {})
-    off_b2, idx_b2 = (0, {})
-    if need_q8:
-        with fs.open(SRC_Q8, "rb") as f:
-            _, off_q8, idx_q8 = parse_gguf_stream(f)
-    if need_bf16:
-        with fs.open(SRC_BF16_1, "rb") as f:
-            _, off_b1, idx_b1 = parse_gguf_stream(f)
-        with fs.open(SRC_BF16_2, "rb") as f:
-            _, off_b2, idx_b2 = parse_gguf_stream(f)
+    print(f"Indexing remote CreeJee {args.variant} GGUF headers via HTTP...", flush=True)
+    remote_indices: list[tuple[str, int, dict]] = []
+    for sp in vcfg["sources"]:
+        with fs.open(sp, "rb") as f:
+            _, data_off, idx = parse_gguf_stream(f)
+        remote_indices.append((sp, data_off, idx))
 
     jobs = []
     for mname, bname, tid in specs:
-        if tid == 8:
-            stid, sdims, soff = idx_q8[bname]
-            src_path = SRC_Q8
-            src_abs_off = off_q8 + soff
-        else:
-            if bname in idx_b1:
-                stid, sdims, soff = idx_b1[bname]
-                src_path = SRC_BF16_1
-                src_abs_off = off_b1 + soff
-            else:
-                stid, sdims, soff = idx_b2[bname]
-                src_path = SRC_BF16_2
-                src_abs_off = off_b2 + soff
-        assert stid == tid, f"Type mismatch {bname}: {stid} != {tid}"
+        found = None
+        seen_tids = []
+        for sp, data_off, idx in remote_indices:
+            if bname in idx:
+                stid, sdims, soff = idx[bname]
+                if stid == tid:
+                    found = (sp, data_off + soff, stid, sdims)
+                    break
+                seen_tids.append((sp.rsplit("/", 1)[-1], stid))
+        if found is None:
+            raise AssertionError(f"No matching type {tid} ({TYPE_NAME.get(tid)}) for {bname}; saw {seen_tids}")
+        src_path, src_abs_off, stid, sdims = found
         dims = tuple(sdims[:2])
         if local_tensors is not None:
             assert local_tensors[mname][1] == dims, f"Shape mismatch {mname}: {local_tensors[mname][1]} != {dims}"
@@ -259,7 +287,7 @@ def main() -> None:
     results = []
     done_bytes = 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
-        futs = [ex.submit(fetch_one, j) for j in jobs]
+        futs = [ex.submit(fetch_one, j, prev_manifest_tensors, args.force) for j in jobs]
         for i, fut in enumerate(concurrent.futures.as_completed(futs), 1):
             res = fut.result()
             results.append(res)
@@ -274,7 +302,8 @@ def main() -> None:
 
     results.sort(key=lambda x: x["maya_name"])
     manifest = {
-        "recipe": "CreeJee Concise-NemoChonk-Nano-95B-A7B-Derisked (beta*=1.00, 100% Concise v2 + 100% Blackfrost arm2 Balanced Derisked + Frozen-GDP)",
+        "recipe": vcfg["recipe"],
+        "variant": args.variant,
         "n_tensors": len(results),
         "total_bytes": total_bytes,
         "tensors": {r["maya_name"]: r for r in results},
