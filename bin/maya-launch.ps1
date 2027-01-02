@@ -1,4 +1,4 @@
-# Phenom Maya Launcher
+# MayaEngine v2.0.0 Launcher
 param(
     [Parameter(ValueFromRemainingArguments = $true)]
     [string[]]$CliArgs
@@ -9,47 +9,75 @@ $userProfile = $env:USERPROFILE
 $repo = Join-Path $userProfile "Documents\GitHub\project-maya"
 $pyExe = Join-Path $repo ".venv\Scripts\python.exe"
 $mayaPy = Join-Path $repo "maya.py"
-$outLog = Join-Path $repo "maya-launcher.out.log"
-$errLog = Join-Path $repo "maya-launcher.err.log"
+$coreBin = Join-Path $repo "build\maya-core.exe"
+$agentBench = Join-Path $repo "tools\agent_bench.py"
+$modelsRoot = Join-Path $userProfile "Documents\Maya"
+$devDataDir = $modelsRoot
+$benchOutDir = Join-Path $devDataDir "bench"
+$outLog = Join-Path $devDataDir "logs\maya-launcher.out.log"
+$errLog = Join-Path $devDataDir "logs\maya-launcher.err.log"
 $pidFile = Join-Path $env:TEMP "maya-8081.pid"
 $stateFile = Join-Path $env:TEMP "maya-8081.state.json"
 $port = 8081
 $strataPort = 8080
-$defaultPreset = "nano-m"
+$defaultPreset = "nano-s"
+
+$ringCpus = "0,1,10,11,12,13,22,23,2,6,14,18,3,7,15,19,4,8,16,20,5,9,17,21"
+$mmprojPath = Join-Path $modelsRoot "mmproj-NemoChonk-Nano-95B-A7B-Preview-BF16.gguf"
 
 $presetCatalog = [ordered]@{
-    deepseek = @{
-        Config = "maya-deepseek-1214-maya-xs.json"
-        Label = "DeepSeek-V4.1-Flash-1214 (Maya-XS)"
-        Aliases = @("ds4", "ds41", "deepseek-1214", "maya-xs")
-    }
-    "nano-m" = @{
-        Config = "maya-nemochonk-maya-m.json"
-        Label = "Mistral 5 Nano 95B-A7B (Maya-M IQ3_S)"
-        Aliases = @("nano", "nemochonk", "mistral5-nano", "maya-m")
-    }
-    "nano-l" = @{
-        Config = "maya-nemochonk-maya-l.json"
-        Label = "Mistral 5 Nano 95B-A7B (Maya-L MXFP4)"
-        Aliases = @("maya-l")
-    }
     "nano-s" = @{
-        Config = "maya-nemochonk-maya-s.json"
-        Label = "Mistral 5 Nano 95B-A7B (Maya-S IQ2_M)"
-        Aliases = @("maya-s")
+        Label = "Mistral 5 Nano 95B-A7B (Maya-S IQ2_M Concise-Derisked)"
+        Aliases = @("nano", "nemochonk", "mistral5-nano", "maya-s")
+        Dialect = "nemochonk"
+        ModelPath = Join-Path $modelsRoot "NemoChonk-Nano-95B-A7B-Preview-Maya-S-IQ2_M-Concise-Derisked.gguf"
+        Mmproj = $mmprojPath
+        ExtraArgs = @("--backend", "cuda", "--max-context", "131072", "--kv", "f16", "--drafting", "mtp+lookup", "--cpu-threads", "23", "--reserve-gb", "0.25")
+        Env = @{
+            MAYA_NC_CPU_LANE_CPUS = $ringCpus
+            MAYA_NC_IQ_CPU_TIER = "avxvnni-gather"
+            MAYA_NC_BATCH_MAX = "2048"
+            MAYA_NC_GDP_WY = "tc"
+        }
+    }
+    "nano-s-stock" = @{
+        Label = "Mistral 5 Nano 95B-A7B (Maya-S IQ2_M Stock)"
+        Aliases = @("maya-s-stock")
+        Dialect = "nemochonk"
+        ModelPath = Join-Path $modelsRoot "NemoChonk-Nano-95B-A7B-Preview-Maya-S-IQ2_M.gguf"
+        Mmproj = $mmprojPath
+        ExtraArgs = @("--backend", "cuda", "--max-context", "131072", "--kv", "f16", "--drafting", "mtp+lookup", "--cpu-threads", "23", "--reserve-gb", "0.25")
+        Env = @{
+            MAYA_NC_CPU_LANE_CPUS = $ringCpus
+            MAYA_NC_IQ_CPU_TIER = "avxvnni-gather"
+            MAYA_NC_BATCH_MAX = "2048"
+            MAYA_NC_GDP_WY = "tc"
+        }
     }
 }
 
-$validActions = @("launch", "stop", "status", "logs", "bench", "report", "presets", "help")
+$validActions = @("launch", "stop", "status", "logs", "bench", "compare", "plan", "presets", "help")
 $Action = $null
 $Preset = $null
 $Swap = $false
 $NoWait = $false
+$PassArgs = [System.Collections.Generic.List[string]]::new()
 
 $i = 0
 while ($i -lt $CliArgs.Count) {
     $tok = [string]$CliArgs[$i]
     $low = $tok.ToLowerInvariant()
+    if ($Action -in @("bench", "compare", "plan")) {
+        $PassArgs.Add($tok)
+        $i++
+        continue
+    }
+    if ($tok -eq "--") {
+        for ($j = $i + 1; $j -lt $CliArgs.Count; $j++) {
+            $PassArgs.Add([string]$CliArgs[$j])
+        }
+        break
+    }
     if ($low -in @("-swap", "--swap")) {
         $Swap = $true
     } elseif ($low -in @("-nowait", "--nowait", "--no-wait")) {
@@ -74,6 +102,14 @@ while ($i -lt $CliArgs.Count) {
 
 if (-not $Action) { $Action = "presets" }
 
+function Ensure-Dirs {
+    foreach ($d in @($devDataDir, (Join-Path $devDataDir "logs"), $benchOutDir)) {
+        if (-not (Test-Path $d)) {
+            New-Item -ItemType Directory -Path $d -Force | Out-Null
+        }
+    }
+}
+
 function Read-MayaState {
     if (-not (Test-Path $stateFile)) { return $null }
     try { return (Get-Content $stateFile -Raw | ConvertFrom-Json) } catch { return $null }
@@ -85,8 +121,9 @@ function Write-MayaState {
         pid = $ProcId
         preset = $Info.Name
         label = $Info.Label
+        model_path = $Info.ModelPath
         config = $Info.ConfigPath
-        log = $Info.LogPath
+        log = $errLog
         port = $port
     }
     $obj | ConvertTo-Json -Depth 4 | Set-Content -Path $stateFile
@@ -97,62 +134,75 @@ function Resolve-MayaPreset {
     param([string]$Requested)
     $key = if ($Requested) { $Requested.Trim().ToLowerInvariant() } else { $defaultPreset }
 
-    $canonical = $null
-    $cfgFile = $null
-    $label = $null
-
     if ($presetCatalog.Contains($key)) {
-        $canonical = $key
-        $cfgFile = $presetCatalog[$key].Config
-        $label = $presetCatalog[$key].Label
-    } else {
-        foreach ($name in $presetCatalog.Keys) {
-            if ($presetCatalog[$name].Aliases -contains $key) {
-                $canonical = $name
-                $cfgFile = $presetCatalog[$name].Config
-                $label = $presetCatalog[$name].Label
-                break
+        $entry = $presetCatalog[$key]
+        return @{
+            Name = $key
+            Label = $entry.Label
+            Dialect = $entry.Dialect
+            ModelPath = $entry.ModelPath
+            Mmproj = $entry.Mmproj
+            ExtraArgs = $entry.ExtraArgs
+            Env = $entry.Env
+            ConfigPath = $null
+        }
+    }
+
+    foreach ($name in $presetCatalog.Keys) {
+        if ($presetCatalog[$name].Aliases -contains $key) {
+            $entry = $presetCatalog[$name]
+            return @{
+                Name = $name
+                Label = $entry.Label
+                Dialect = $entry.Dialect
+                ModelPath = $entry.ModelPath
+                Mmproj = $entry.Mmproj
+                ExtraArgs = $entry.ExtraArgs
+                Env = $entry.Env
+                ConfigPath = $null
             }
         }
     }
 
-    if (-not $canonical) {
-        $candidates = @(
-            $Requested,
-            "$Requested.json",
-            "maya-$Requested.json"
-        ) | Where-Object { $_ }
-        foreach ($cand in $candidates) {
-            $full = if ([System.IO.Path]::IsPathRooted($cand)) { $cand } else { Join-Path $repo $cand }
+    $candidates = @(
+        $Requested,
+        "$Requested.json",
+        "maya-$Requested.json"
+    ) | Where-Object { $_ }
+    $searchDirs = @((Join-Path $devDataDir "config"), (Join-Path $devDataDir "config\models"), $repo)
+    foreach ($cand in $candidates) {
+        if ([System.IO.Path]::IsPathRooted($cand) -and (Test-Path $cand)) {
+            $short = [System.IO.Path]::GetFileNameWithoutExtension($cand) -replace '^maya-', ''
+            return @{
+                Name = $short
+                Label = $short
+                Dialect = $null
+                ModelPath = $null
+                Mmproj = $null
+                ExtraArgs = @()
+                Env = @{}
+                ConfigPath = $cand
+            }
+        }
+        foreach ($dir in $searchDirs) {
+            $full = Join-Path $dir $cand
             if (Test-Path $full) {
-                $canonical = [System.IO.Path]::GetFileNameWithoutExtension($full) -replace '^maya-', ''
-                $cfgFile = $full
-                $label = $canonical
-                break
+                $short = [System.IO.Path]::GetFileNameWithoutExtension($full) -replace '^maya-', ''
+                return @{
+                    Name = $short
+                    Label = $short
+                    Dialect = $null
+                    ModelPath = $null
+                    Mmproj = $null
+                    ExtraArgs = @()
+                    Env = @{}
+                    ConfigPath = $full
+                }
             }
         }
     }
 
-    if (-not $cfgFile) {
-        throw "Unknown Maya preset '$Requested'. Run 'maya presets' to see available presets."
-    }
-
-    $cfgPath = if ([System.IO.Path]::IsPathRooted($cfgFile)) { $cfgFile } else { Join-Path $repo $cfgFile }
-    $logPath = Join-Path $repo ("maya-$canonical.log")
-    if (Test-Path $cfgPath) {
-        try {
-            $cfgObj = Get-Content $cfgPath -Raw | ConvertFrom-Json
-            if ($cfgObj.log) { $logPath = [string]$cfgObj.log }
-            if ($cfgObj.model_name -and -not $label) { $label = [string]$cfgObj.model_name }
-        } catch { }
-    }
-
-    return @{
-        Name = $canonical
-        Label = $label
-        ConfigPath = $cfgPath
-        LogPath = $logPath
-    }
+    throw "Unknown Maya preset '$Requested'. Run 'maya presets' to see available presets."
 }
 
 function Get-PortOwners {
@@ -162,7 +212,7 @@ function Get-PortOwners {
 }
 
 function Get-MayaEngineProcesses {
-    Get-Process -Name "maya-*" -ErrorAction SilentlyContinue | Where-Object {
+    Get-Process -Name "maya-core","maya-*" -ErrorAction SilentlyContinue | Where-Object {
         $_.Path -and $_.Path.StartsWith($repo, [System.StringComparison]::OrdinalIgnoreCase)
     }
 }
@@ -188,7 +238,11 @@ function Stop-MayaServer {
 
     if (@(Get-PortOwners -TargetPort $port).Count -gt 0) {
         try {
-            Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:$port/models/unload" -Body '{}' -ContentType "application/json" -TimeoutSec 45 -ErrorAction Stop | Out-Null
+            $sess = Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:$port/api/session" -TimeoutSec 10 -ErrorAction Stop
+            $hdrs = @{}
+            if ($sess.session_token) { $hdrs["X-Maya-Session"] = [string]$sess.session_token }
+            if ($sess.csrf_token) { $hdrs["X-Maya-CSRF"] = [string]$sess.csrf_token }
+            Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:$port/models/unload" -Headers $hdrs -TimeoutSec 45 -ErrorAction Stop | Out-Null
             $deadline = [DateTime]::UtcNow.AddSeconds(15)
             while ([DateTime]::UtcNow -lt $deadline -and @(Get-MayaEngineProcesses).Count -gt 0) {
                 Start-Sleep -Milliseconds 250
@@ -253,11 +307,66 @@ function Stop-StrataIfNeeded {
     Write-Host "Cleared port :$strataPort." -ForegroundColor Cyan
 }
 
+function Invoke-AgentBench {
+    param([string]$Subcommand, [string[]]$ForwardArgs)
+    if (-not (Test-Path $pyExe)) { throw "Python venv not found: $pyExe" }
+    if (-not (Test-Path $agentBench)) { throw "Upstream agent_bench.py not found: $agentBench" }
+    Ensure-Dirs
+
+    $benchArgs = [System.Collections.Generic.List[string]]::new()
+    $benchArgs.Add($agentBench)
+    $benchArgs.Add($Subcommand)
+
+    if ($Subcommand -eq "run") {
+        $hasUrl = $false
+        $hasLabel = $false
+        $hasOut = $false
+        foreach ($a in $ForwardArgs) {
+            if ($a -eq "--url" -or $a.StartsWith("--url=")) { $hasUrl = $true }
+            if ($a -eq "--label" -or $a.StartsWith("--label=")) { $hasLabel = $true }
+            if ($a -eq "--out" -or $a.StartsWith("--out=")) { $hasOut = $true }
+        }
+        $state = Read-MayaState
+        $label = if ($state -and $state.preset) { [string]$state.preset } else { "maya-v2" }
+        if (-not $hasUrl) {
+            $benchArgs.Add("--url")
+            $benchArgs.Add("http://127.0.0.1:$port")
+        }
+        if (-not $hasLabel) {
+            $benchArgs.Add("--label")
+            $benchArgs.Add($label)
+        }
+        if (-not $hasOut) {
+            $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
+            $benchArgs.Add("--out")
+            $benchArgs.Add((Join-Path $benchOutDir "$label-$stamp.json"))
+        }
+    }
+
+    foreach ($a in $ForwardArgs) {
+        $benchArgs.Add($a)
+    }
+
+    Push-Location $repo
+    try {
+        & $pyExe @benchArgs
+        exit $LASTEXITCODE
+    } finally {
+        Pop-Location
+    }
+}
+
 switch ($Action) {
     "launch" {
+        if (-not (Test-Path $pyExe)) { throw "Python venv not found: $pyExe" }
+        if (-not (Test-Path $coreBin)) { throw "maya-core binary not found: $coreBin" }
+        Ensure-Dirs
+
         $info = Resolve-MayaPreset -Requested $Preset
-        if (-not (Test-Path $info.ConfigPath)) {
-            throw "Config not found for preset '$($info.Name)': $($info.ConfigPath)"
+        if ($info.ConfigPath) {
+            if (-not (Test-Path $info.ConfigPath)) { throw "Config not found: $($info.ConfigPath)" }
+        } else {
+            if (-not (Test-Path $info.ModelPath)) { throw "Model file not found: $($info.ModelPath)" }
         }
 
         $state = Read-MayaState
@@ -286,17 +395,49 @@ switch ($Action) {
 
         Stop-StrataIfNeeded
         Remove-Item $outLog, $errLog -Force -ErrorAction SilentlyContinue
+
         $env:MAYA_NO_OPEN = "1"
-        $env:MAYA_LOOP_GUARD_MEMO = "1"
-        if ($info.Name -eq "deepseek") {
-            $env:MAYA_DS4_REPLY_REUSE = "1"
-        } else {
-            Remove-Item Env:MAYA_DS4_REPLY_REUSE -ErrorAction SilentlyContinue
+        foreach ($kv in $info.Env.GetEnumerator()) {
+            Set-Item -Path ("Env:" + $kv.Key) -Value ([string]$kv.Value)
         }
 
-        $argStr = "`"$mayaPy`" --config `"$($info.ConfigPath)`" --port $port"
+        $serveArgs = [System.Collections.Generic.List[string]]::new()
+        $serveArgs.Add($mayaPy)
+        $serveArgs.Add("serve")
+        $serveArgs.Add("--core-bin")
+        $serveArgs.Add($coreBin)
+        $serveArgs.Add("--allow-dev-binary")
+        $serveArgs.Add("--data-dir")
+        $serveArgs.Add($devDataDir)
+        $serveArgs.Add("--ready-timeout")
+        $serveArgs.Add("180")
+        $serveArgs.Add("--port")
+        $serveArgs.Add([string]$port)
+
+        if ($info.ConfigPath) {
+            $serveArgs.Add("--config")
+            $serveArgs.Add($info.ConfigPath)
+        } else {
+            if ($info.Dialect) {
+                $serveArgs.Add("--dialect")
+                $serveArgs.Add($info.Dialect)
+            }
+            $serveArgs.Add("--model-path")
+            $serveArgs.Add($info.ModelPath)
+            if ($info.Mmproj -and (Test-Path $info.Mmproj)) {
+                $serveArgs.Add("--mmproj")
+                $serveArgs.Add($info.Mmproj)
+            }
+            foreach ($ea in $info.ExtraArgs) {
+                $serveArgs.Add([string]$ea)
+            }
+        }
+        foreach ($pa in $PassArgs) {
+            $serveArgs.Add($pa)
+        }
+
         $proc = Start-Process -FilePath $pyExe `
-            -ArgumentList $argStr `
+            -ArgumentList $serveArgs `
             -WorkingDirectory $repo `
             -WindowStyle Hidden `
             -RedirectStandardOutput $outLog `
@@ -310,7 +451,7 @@ switch ($Action) {
             return
         }
 
-        Write-Host "Starting Maya [$($info.Name)] ($($info.Label)) in background (PID $($proc.Id))..." -ForegroundColor Cyan
+        Write-Host "Starting Maya v2.0.0 [$($info.Name)] ($($info.Label)) in background (PID $($proc.Id))..." -ForegroundColor Cyan
         $sw = [System.Diagnostics.Stopwatch]::StartNew()
         $timeoutSec = 180
 
@@ -324,8 +465,8 @@ switch ($Action) {
 
             if ($proc.HasExited) {
                 Write-Host "Maya [$($info.Name)] exited early (code $($proc.ExitCode)). Last launcher output:" -ForegroundColor Red
-                if (Test-Path $errLog) { Get-Content $errLog -Tail 20 }
-                if (Test-Path $outLog) { Get-Content $outLog -Tail 20 }
+                if (Test-Path $errLog) { Get-Content $errLog -Tail 30 }
+                if (Test-Path $outLog) { Get-Content $outLog -Tail 30 }
                 Remove-Item $pidFile, $stateFile -Force -ErrorAction SilentlyContinue
                 exit 1
             }
@@ -363,74 +504,62 @@ switch ($Action) {
         } | Format-List
     }
     "logs" {
-        $logTarget = $null
-        if ($Preset) {
-            $logTarget = (Resolve-MayaPreset -Requested $Preset).LogPath
-        } else {
-            $state = Read-MayaState
-            if ($state -and $state.log) { $logTarget = [string]$state.log }
-            else { $logTarget = (Resolve-MayaPreset -Requested $defaultPreset).LogPath }
+        if (Test-Path $errLog) {
+            Write-Host "=== stderr ($errLog) ===" -ForegroundColor Cyan
+            Get-Content $errLog -Tail 40
         }
-        if ($logTarget -and (Test-Path $logTarget)) { Get-Content $logTarget -Tail 40 }
-        elseif (Test-Path $outLog) { Get-Content $outLog -Tail 40 }
-        else { Write-Host "No Maya logs found yet." -ForegroundColor Yellow }
+        if (Test-Path $outLog) {
+            Write-Host "=== stdout ($outLog) ===" -ForegroundColor Cyan
+            Get-Content $outLog -Tail 20
+        }
+        if (-not (Test-Path $errLog) -and -not (Test-Path $outLog)) {
+            Write-Host "No Maya logs found yet." -ForegroundColor Yellow
+        }
     }
     "bench" {
-        $info = Resolve-MayaPreset -Requested $Preset
-        if (-not (Test-Path $info.ConfigPath)) {
-            throw "Config not found for preset '$($info.Name)': $($info.ConfigPath)"
+        $sub = "run"
+        $fwd = $PassArgs.ToArray()
+        if ($fwd.Length -gt 0 -and $fwd[0] -in @("run", "plan", "compare")) {
+            $sub = $fwd[0]
+            $fwd = if ($fwd.Length -gt 1) { $fwd[1..($fwd.Length - 1)] } else { @() }
         }
-        Stop-MayaServer
-        Stop-StrataIfNeeded
-        Push-Location $repo
-        try {
-            & $pyExe $mayaPy --config $info.ConfigPath --bench
-        } finally {
-            Pop-Location
-        }
+        Invoke-AgentBench -Subcommand $sub -ForwardArgs $fwd
     }
-    "report" {
-        $info = Resolve-MayaPreset -Requested $Preset
-        if (-not (Test-Path $info.ConfigPath)) {
-            throw "Config not found for preset '$($info.Name)': $($info.ConfigPath)"
-        }
-        Push-Location $repo
-        try {
-            & $pyExe $mayaPy --config $info.ConfigPath --report
-        } finally {
-            Pop-Location
-        }
+    "compare" {
+        Invoke-AgentBench -Subcommand "compare" -ForwardArgs ($PassArgs.ToArray())
+    }
+    "plan" {
+        Invoke-AgentBench -Subcommand "plan" -ForwardArgs ($PassArgs.ToArray())
     }
     "presets" {
         $state = Read-MayaState
         $liveOwners = @(Get-PortOwners -TargetPort $port)
         $active = if ($liveOwners.Count -gt 0 -and $state -and $state.preset) { $state.preset } else { "" }
-        $seenConfigs = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
         $list = [System.Collections.Generic.List[object]]::new()
 
         foreach ($name in $presetCatalog.Keys) {
             $entry = $presetCatalog[$name]
-            $full = Join-Path $repo $entry.Config
-            [void]$seenConfigs.Add($entry.Config)
             $list.Add([PSCustomObject]@{
                 Active = if ($active -eq $name) { "*" } else { "" }
                 Preset = $name
                 Aliases = ($entry.Aliases -join ", ")
-                Config = $entry.Config
-                Ready = if (Test-Path $full) { "Yes" } else { "Missing" }
+                Model = [System.IO.Path]::GetFileName($entry.ModelPath)
+                Ready = if (Test-Path $entry.ModelPath) { "Yes" } else { "Missing" }
             })
         }
 
-        Get-ChildItem $repo -Filter "maya-*.json" -File -ErrorAction SilentlyContinue | ForEach-Object {
-            if (-not $seenConfigs.Contains($_.Name)) {
-                $short = [System.IO.Path]::GetFileNameWithoutExtension($_.Name) -replace '^maya-', ''
-                $list.Add([PSCustomObject]@{
-                    Active = if ($active -eq $short) { "*" } else { "" }
-                    Preset = $short
-                    Aliases = ""
-                    Config = $_.Name
-                    Ready = "Yes"
-                })
+        foreach ($cfgDir in @((Join-Path $devDataDir "config"), (Join-Path $devDataDir "config\models"))) {
+            if (Test-Path $cfgDir) {
+                Get-ChildItem $cfgDir -Filter "*.json" -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne "settings.json" } | ForEach-Object {
+                    $short = [System.IO.Path]::GetFileNameWithoutExtension($_.Name) -replace '^maya-', ''
+                    $list.Add([PSCustomObject]@{
+                        Active = if ($active -eq $short) { "*" } else { "" }
+                        Preset = $short
+                        Aliases = ""
+                        Model = $_.Name
+                        Ready = "Yes"
+                    })
+                }
             }
         }
 
@@ -438,22 +567,24 @@ switch ($Action) {
     }
     "help" {
         @"
-Usage: maya <action> [--preset <name>] [--swap] [--no-wait]
+Usage: maya <action> [options]
 
 Actions:
-  launch [--preset <name>] [--swap] [--no-wait]   Start preset on :8081 (default: $defaultPreset)
-  stop                                            Cleanly unload engine (saving .nc_eprof) and stop :8081
-  status                                          Show active preset, :8081 status, engine RAM, GPU
-  logs [--preset <name>]                          Show last 40 lines of active (or named) preset log
-  presets                                         List available Maya presets and configs
-  bench [--preset <name>]                         Run Project Maya built-in benchmark for preset
-  report [--preset <name>]                        Generate maya-report.txt for preset
+  launch [--preset <name>] [--swap] [--no-wait] [-- <extra serve args>]
+                                    Start MayaEngine v2.0.0 on :8081 (default: $defaultPreset)
+  stop                              Cleanly unload engine (/models/unload) and stop :8081
+  status                            Show active preset, :8081 status, engine RAM, GPU
+  logs                              Show recent launcher stderr/stdout logs
+  presets                           List available presets and readiness
+  bench [run|plan|compare] [args]   Run upstream mw00/MayaEngine tools/agent_bench.py
+  compare <json...>                 Shortcut for tools/agent_bench.py compare
+  plan [args]                       Shortcut for tools/agent_bench.py plan
 
 Examples:
-  maya launch --preset nano-m --swap
-  maya launch nano-m -Swap
-  maya launch --preset deepseek --swap
-  maya status
+  maya launch --preset nano-s --swap
+  maya bench --clients 1 --duration 300 --warmup 60 --label maya-v2-s
+  maya bench --url http://127.0.0.1:8080 --clients 1 --duration 300 --warmup 60 --label strata-iq2xs
+  maya compare C:\Users\Bob\Documents\Maya\bench\*.json
   maya stop
 "@ | Write-Host
     }
