@@ -32,9 +32,9 @@ spotlight:
     enabled: false
     scoreFree: 1
     holdout: 0
-defaultThinkingLevel: xhigh
+defaultThinkingLevel: max
 providers:
-  autoThinkingMaxEffort: xhigh
+  autoThinkingMaxEffort: max
   openai-codex:
     daybreak: true
   maxInFlightRequests:
@@ -53,8 +53,8 @@ snapcompact:
   systemPrompt: none
   toolResults: false
 temperature: -1
-topP: 0.95
-topK: 20
+topP: -1
+topK: -1
 minP: -1
 presencePenalty: -1
 repetitionPenalty: -1
@@ -66,8 +66,7 @@ browser:
   enabled: true
   relayBrowser: brave
 task:
-  maxEffort: xhigh
-modelRoles: { default: strata/qwen4-unbound-rco-iq3_s:xhigh }
+  maxEffort: max
 personality: none
 recap:
   enabled: false
@@ -87,7 +86,7 @@ display:
 compaction:
   enabled: true
   idleEnabled: false
-  thresholdTokens: 96000
+  thresholdTokens: 95000
   methodOrder:
     - shake
     - soft
@@ -100,5 +99,3 @@ eval:
   py: true
 dev:
   autoqa: false
-retry:
-  fallbackChains: { "gateway/*": [ "strata/qwen4-unbound-rco-iq3_s" ] }
