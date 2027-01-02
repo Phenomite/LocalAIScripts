@@ -11,7 +11,7 @@ setupVersion: 3
 read:
   summarize:
     prose: false
-  defaultLimit: 300
+  defaultLimit: 500
 tools:
   artifactSpillThreshold: 50
   artifactHeadBytes: 20
@@ -99,3 +99,10 @@ eval:
   py: true
 dev:
   autoqa: false
+todo:
+  enabled: true
+  eager: preferred # switch to default if trivial prompts trigger unnecessary init calls
+  reminders: true
+  remindersMax: 2 # trims stop-time retries below OMP's default 3 for local models
+  midRunNudges: capped
+  backend: native
